@@ -1,0 +1,78 @@
+@font-face{font-family:"IBM Plex Mono";src:url(/assets/fonts/IBMPlexMono-600.woff2) format("woff2");font-weight:600;font-display:swap}
+/* Wspólne style wariantów SLOY: tokeny KV, krój marki + krój techniczny (mono) na etykiety */
+@font-face{font-family:M;src:url(/assets/fonts/Montserrat-300.woff2);font-weight:300;font-display:swap}
+@font-face{font-family:M;src:url(/assets/fonts/Montserrat-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:M;src:url(/assets/fonts/Montserrat-600.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:M;src:url(/assets/fonts/Montserrat-800.woff2);font-weight:800;font-display:swap}
+:root{
+  --navy:#18243E;--page:#FFFFFF;--soft:#F6F3EE;--line:#E7E1D6;--sand:#EDE5D6;--grid:#DED4C2;--orange:#FF850C;
+  --k60:#3CC4A6;--k70:#FF850C;--k80:#B49CF0;--k90:#E8508C;--k00:#8EC1E6;--kno:#FCD857;
+  --ease:cubic-bezier(.32,.72,0,1);--gut:16px;
+  /* krój techniczny: na prototypie systemowy mono; na produkcję np. IBM Plex Mono (self-host) */
+  /* font techniczny marki: IBM Plex Mono (decyzja 2026-11-24); w produkcji hostowany lokalnie jako WOFF2, przycięty do potrzebnych znaków */
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--navy);font:400 16px/1.5 M,system-ui,sans-serif;font-synthesis:none}
+/* IBM Plex Mono wczytany tylko w grubości 600: każdy tekst mono wygląda tak samo, a strona pobiera 1 plik zamiast 3 (decyzja 23.11.2026) */
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase} /* etykiety mono zawsze 600 (decyzja 23.11.2026) */
+.paper{background-color:var(--sand);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:30px 30px}
+.hl{background-image:linear-gradient(transparent 74%,var(--c,#FCD857) 74%,var(--c,#FCD857) 94%,transparent 94%);background-repeat:no-repeat;background-size:0% 100%;animation:hlin .8s cubic-bezier(.33,1,.68,1) .5s forwards}
+@keyframes hlin{to{background-size:100% 100%}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:var(--navy);
+  box-shadow:inset 0 0 0 2px var(--navy);font:600 16px M,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.main{background:var(--orange);box-shadow:none}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+/* nagłówek wspólny */
+html{scroll-padding-top:84px} /* fokus nigdy pod paskiem (WCAG 2.4.11) */
+html:has(.top :focus){scroll-padding-top:0!important} /* Tab po przyklejonym nagłówku nie przewija strony; !important bije styl z JS Dziennika */
+html .txt h2,html .doc h2,html .doc h3,html .ch{scroll-margin-top:6px} /* bez podwójnego odstępu przy kotwicach */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--page) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:12px;height:72px;padding:0 var(--gut);max-width:1360px;margin:0 auto}
+.top .logo img{height:52px;width:auto}
+img[src$="logo-pelne.webp"]{aspect-ratio:520/249} /* logo bez width/height w HTML: miejsce zarezerwowane przed wczytaniem (testy 26.11) */
+.top nav{margin-left:auto;display:none;gap:22px}
+.top nav a{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.top .logo{flex-shrink:0}
+.top .ic{margin-left:auto;display:flex;gap:4px}
+.top .ic button{width:44px;height:44px;border:0;background:none;border-radius:8px;display:grid;place-items:center;color:inherit}
+.top .ic a{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;color:inherit}
+/* przełączniki język / waluta (menu.js): w pasku od 600 px (laptop i tablet), na telefonie w menu pod hamburgerem */
+.cur{display:inline-flex;border:1.5px solid var(--navy);border-radius:999px;overflow:hidden;flex:none}
+.cur button{min-width:44px;min-height:40px;padding:0 9px;border:0;background:#fff;color:var(--navy);font:600 12px var(--mono);letter-spacing:.06em;cursor:pointer}
+.cur button:hover{text-decoration:underline;text-underline-offset:3px}
+.cur button[aria-pressed=true]{background:var(--navy);color:#fff}
+.cur button:focus-visible{outline-offset:-5px}.cur button[aria-pressed=true]:focus-visible{outline-color:#fff}
+.top .tg{display:none;align-items:center;gap:8px;margin:0 6px}
+.top .mmenu .tg.mtg{display:flex;margin:12px 0 4px}
+@media(min-width:600px){.top .ic .tg{display:flex}.top .mmenu .tg.mtg{display:none}}
+.top .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+/* menu pod hamburgerem (menu.js): panel nad treścią, pod paskiem */
+.top .mmenu{position:absolute;left:0;right:0;top:100%;display:flex;flex-direction:column;gap:0;margin:0;padding:4px var(--gut) 12px;background:var(--page);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(24,36,62,.12)}
+.top .mmenu[hidden]{display:none}
+.top .mmenu a{font-size:18px;min-height:52px;display:flex;border-bottom:1px solid var(--line)}
+.top .mmenu a:last-child{border-bottom:0}
+.top .mmenu a:hover{text-decoration:underline}
+@media(min-width:960px){.top .mmenu{display:none!important}.top .logo img{height:60px}}
+@media(min-width:960px){.top nav:not(.mmenu){display:flex}.top .ic{margin-left:16px}.top .ic .burger{display:none}}
+/* menu zawsze w jednej linii (właściciel 2.12): na wąskim laptopie ciaśniej, bez hamburgera */
+@media(min-width:960px) and (max-width:1100px){.top nav:not(.mmenu){gap:13px}.top nav:not(.mmenu) a{font-size:14px}.top .logo img{height:48px}.top .ic{margin-left:8px}}
+/* odbitka przedmiotu: rysunek (sylwetka) → kolor (wycięcie z cieniem) */
+.obj{position:relative}
+.obj img,.obj .sil{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.obj img{filter:drop-shadow(0 14px 14px rgba(24,36,62,.18));clip-path:circle(0% at 50% 55%);transition:clip-path .9s cubic-bezier(.33,1,.68,1)}
+.obj .sil path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s var(--ease),opacity .4s}
+.obj.drawn .sil path{stroke-dashoffset:0}
+.obj.colored img{clip-path:circle(75% at 50% 55%)}
+.obj.colored .sil path{opacity:0;transition-delay:.35s}
+@media (prefers-reduced-motion:reduce){.obj img,.obj .sil path{transition:none!important}.hl{animation:none;background-size:100% 100%}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* stopka: rząd dokumentów prawnych (26.11.2026) */
+footer .flegal{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:28px;padding-top:8px;border-top:1px solid var(--line);font-size:14px}
+footer .flegal a{font-weight:400}

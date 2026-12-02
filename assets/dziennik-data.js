@@ -1,0 +1,106 @@
+/* DZIENNIK — dane wpisów (prototyp). Docelowo każdy wpis = plik Markdown z nagłówkiem (frontmatter) w repo:
+   /dziennik/<slug>.md  → build generuje stronę wpisu, hub, sitemap.xml (lastmod), RSS, llms.txt i dane strukturalne.
+   SERIE = te same co w filmach (README toolkitu: F:\Filmy SLOY\_SLOY_video_toolkit\README.md, znaki z scripts/series_kv.py).
+   Jedna rodzina SLOY: seria = koło w kolorze serii + granatowy znak; dekada przedmiotu = kropka + tekst (decyzja właściciela 24.11.2026).
+   Format (film / tekst) to cecha wpisu, nie seria: film należy do swojej serii.
+   Film NIGDY nie jest sam: zawsze powstaje z niego wpis blogowy o tym, co dzieje się na filmie (transkrypcja to tylko dodatek).
+   real:true = wpis istniejący na sloy.pl (daty publikacji do potwierdzenia); real:false = przykład pokazujący skalę. */
+(function () {
+  // znaki serii przeniesione 1:1 z series_kv.icon_paths (współrzędne w polu [-1,1], skala 0.52 promienia koła)
+  const arc = (cx, cy, r, a0, a1, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+  const R_ = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]];
+  const ICONS = {
+    tv: [R_(-0.82, -0.55, 0.82, 0.45), R_(-0.62, -0.38, 0.32, 0.28), arc(0.58, -0.2, 0.08, 0, 360, 10), arc(0.58, 0.08, 0.08, 0, 360, 10),
+      [[-0.5, 0.45], [-0.66, 0.86]], [[0.5, 0.45], [0.66, 0.86]], [[-0.36, -0.95], [0, -0.55], [0.36, -0.95]]],
+    targi: [[[-0.18, -0.85], [0.18, -0.85], [0.12, -0.62], [0.42, -0.3], [0.45, 0.05], [0.28, 0.42], [-0.28, 0.42], [-0.45, 0.05], [-0.42, -0.3], [-0.12, -0.62], [-0.18, -0.85]],
+      R_(-0.85, 0.42, 0.85, 0.92), [[-0.85, 0.67], [0.85, 0.67]]],
+    wystawy: [R_(-0.85, -0.75, 0.85, 0.75), R_(-0.6, -0.5, 0.6, 0.5), [[-0.6, 0.38], [-0.2, -0.05], [0.05, 0.2], [0.28, 0.0], [0.6, 0.32]], arc(0.25, -0.24, 0.12, 0, 360)],
+    block: [R_(-0.95, -0.55, 0.95, 0.2), [[-0.95, -0.3], [0.95, -0.3]], [[-0.95, -0.05], [0.95, -0.05]]]
+      .concat([-0.5, 0, 0.5].map(x => [[x, -0.55], [x, 0.2]])).concat([-0.7, -0.23, 0.23, 0.7].map(x => [[x, 0.2], [x, 0.65]])).concat([[[-1.05, 0.65], [1.05, 0.65]]]),
+    meble: [[[-0.42, -0.85], [-0.25, 0.05]], [[-0.36, 0.05], [0.6, 0.05]], [[-0.3, 0.05], [-0.5, 0.85]], [[0.52, 0.05], [0.7, 0.85]], [[-0.4, 0.45], [0.6, 0.45]]],
+  };
+  const SERIES = {
+    formy:    { name: 'Formy zastane',    kv: '#FF850C', icon: 'tv',      about: 'wywiady o designie i architekturze' },
+    starocie: { name: 'Starocie',         kv: '#FCD857', icon: 'targi',   about: 'co zobaczyliśmy na targach i w sklepach ze starociami' },
+    sztuka:   { name: 'Sztuka',           kv: '#E8508C', icon: 'wystawy', about: 'wystawy i oglądanie sztuki' },
+    arch:     { name: 'Architektura',     kv: '#3CC4A6', icon: 'block',   about: 'miejsca, które odwiedziliśmy' },
+    design:   { name: 'Historie designu', kv: '#8EC1E6', icon: 'meble',   about: 'historie przedmiotów i projektantów' },
+    sloy:     { name: 'SLOY',             kv: '#B49CF0', icon: 'sloy',    about: 'marka, nowości, współprace' },
+  };
+  // koło serii jako SVG (granatowa linia na kole w kolorze serii); SLOY: Ø z logo
+  function disc(key, size = 22) {
+    const s = SERIES[key], k = 0.52, sw = size < 30 ? 0.13 : 0.09;
+    const ink = s.icon === 'sloy'
+      ? `<ellipse cx="0" cy="0" rx=".4" ry=".44" fill="none" stroke="#18243E" stroke-width=".14"/><path d="M-.5 .62L.5 -.62" stroke="#18243E" stroke-width=".14" stroke-linecap="round"/>`
+      : ICONS[s.icon].map(p => `<path d="M${p.map(([x, y]) => (x * k).toFixed(3) + ' ' + (y * k).toFixed(3)).join('L')}" fill="none" stroke="#18243E" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+    return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
+  }
+  const POSTS = [
+    { slug: 'veranda-magistretti-cassina', mini: '/assets/dziennik-foto/miniatura-sofa-cassina-veranda-czerwona.webp', series: 'design', real: true, date: '2026-12-02', min: 5, href: '/dziennik/veranda-magistretti-cassina/',
+      title: 'Cassina Veranda: sofa Magistrettiego, która zmienia kształt',
+      lead: 'Vico Magistretti zaprojektował Verandę dla Cassiny w 1983 roku. Jedna sofa, kilka ustawień.',
+      item: 'sofa-veranda-vico-magistretti-cassina', tags: ['Vico Magistretti', 'Cassina'] },
+    { slug: 'pantone-kolor-roku-jak-wybierany', mini: '/assets/dziennik-foto/miniatura-pantone-wzornik-kolorow.webp', mfot: 'Fot. Hannes Grobe, CC BY-SA 4.0 (tło dopełnione)', series: 'design', real: true, date: '2026-12-02', min: 4, href: '/dziennik/pantone-kolor-roku-jak-wybierany/',
+      title: 'Kolor roku 2027 Pantone: kto go wybiera i dlaczego Aqua Splash',
+      lead: 'Kto wybiera kolor roku, na co patrzy i dlaczego część środowiska nie jest przekonana. Z filmem.',
+      img: '/assets/dek-112/looped-glass-candle-holder-jagoda-glassworks-attributed-to-eugeniusz-dek-112-1.webp', tags: ['Pantone', 'Kolor roku'] },
+    { slug: 'formy-zastane-ukryty-format', mini: '/assets/dziennik-foto/miniatura-ukryty-format.webp', series: 'formy', real: true, date: '2026-12-02', min: 4, href: '/dziennik/formy-zastane-ukryty-format/',
+      title: 'Ukryty Format: ośrodek z PRL-u, w którym niczego nie trzeba było zmieniać',
+      lead: 'Las, jezioro i biały budynek z lat 70. Z filmem.',
+      img: '/assets/dziennik-foto/ukryty-format-fasada.webp', tags: ['Formy zastane', 'Architektura PRL'] },
+    { slug: 'luigi-colani', mini: '/assets/dziennik-foto/miniatura-luigi-colani.webp', mfot: 'Fot. Lukas Plewnia, CC BY-SA 2.0 (kadr)', series: 'design', real: true, date: '2026-12-02', min: 6, href: '/dziennik/luigi-colani/',
+      title: 'Luigi Colani: projektant wszystkiego, oprócz linii prostych',
+      lead: 'Wanna, ciężarówka, rower, fortepian i samolot na tysiąc pasażerów.',
+      img: '/assets/meb-004/luigi-colani-desk-for-flototto-with-wila-lamp-meb-004-1.webp', tags: ['Luigi Colani', 'Space age'] },
+    { slug: 'kintsugi', mini: '/assets/dziennik-foto/miniatura-kintsugi-naczynie.webp', mfot: 'Fot. Vanderbilt University, domena publiczna', series: 'design', real: true, date: '2026-12-02', min: 3, href: '/dziennik/kintsugi/',
+      title: 'Kintsugi: złoto w miejscu pęknięcia',
+      lead: 'Stłuczona miska zwykle kończy w koszu. W Japonii może dostać złote szwy.',
+      img: '/assets/ser-134/danish-bangholm-ceramic-bowl-with-blue-glaze-ser-134-1.webp', tags: ['Kintsugi', 'Ceramika'] },
+    { slug: 'jak-myc-stara-ceramike', mini: '/assets/dziennik-foto/miniatura-miska-ceramiczna-pomaranczowa.webp', series: 'sloy', real: true, date: '2026-12-02', min: 3, href: '/dziennik/jak-myc-stara-ceramike/',
+      title: 'Jak myć starą ceramikę i czy można w zmywarce?',
+      lead: 'Co można śmiało umyć, co lepiej tylko odkurzyć, a co zrobić z pęknięciem.',
+      img: '/assets/ser-189/knabstrup-ceramic-bowl-with-red-glaze-denmark-1970s-ser-189-1.webp', tags: ['Ceramika', 'Pielęgnacja'] },
+    { slug: 'jak-dbac-o-drewniane-meble', mini: '/assets/dziennik-foto/miniatura-stolik-alburette.webp', series: 'sloy', real: true, date: '2026-12-02', min: 3, href: '/dziennik/jak-dbac-o-drewniane-meble/',
+      title: 'Jak dbać o drewniane meble? Kurz, wosk i spray',
+      lead: 'Miękka ściereczka, spokojne miejsce i wosk raz w roku. A spray? Zależy.',
+      img: '/assets/meb-093/alburette-table-with-a-patterned-black-glass-top-brass-trim-and-meb-093-1.webp', tags: ['Drewno', 'Pielęgnacja'] },
+    { slug: 'kasia-sobala-meble-z-powrotem-tufting', mini: '/assets/dziennik-foto/miniatura-krzeslo-labofa-tufting.webp', series: 'sloy', real: true, date: '2026-12-02', min: 8, page: '/dziennik/kasia-sobala-meble-z-powrotem-tufting/',
+      title: 'Tufting na krześle Labofa: SLOY × Kasia Sobala z „Meble z Powrotem”',
+      lead: 'Krzesło obrotowe Labofa z lat 60. w ręcznie tuftowanym obiciu Kasi Sobali. Jak powstało obicie i co zostało z duńskiego oryginału.',
+      img: '/assets/meb-164/labofa-swivel-chair-with-hand-tufted-upholstery-by-kasia-sobala-meb-164-1.webp', tags: ['Tufting', 'Labofa', 'Kasia Sobala', 'Meble z Powrotem'] },
+    { slug: 'fat-lava-jak-rozpoznac', mini: '/assets/dziennik-foto/miniatura-roth-keramik-dzbanek.webp', mfot: 'Fot. Joostik, CC0', series: 'design', real: true, date: '2026-12-02', min: 7, href: '/dziennik/fat-lava-jak-rozpoznac/',
+      title: 'Fat lava: jak rozpoznać zachodnioniemiecką ceramikę?',
+      lead: 'Fat lava to ceramika z RFN o grubym, chropowatym szkliwie. Szkliwo, spód, numer wzoru i stan.',
+      item: 'kinkiet-ceramiczny-pan-leuchten-fat-lava', tags: ['Fat lava', 'Ceramika RFN', 'Pan Leuchten'] },
+    { slug: 'memphis-postmodernizm-design', mini: '/assets/dziennik-foto/miniatura-valentine-olivetti.webp', mfot: 'Fot. Sailko, CC BY 3.0 (kadr)', series: 'design', real: true, date: '2026-12-02', min: 6, href: '/dziennik/memphis-postmodernizm-design/',
+      title: 'Memphis i postmodernizm: design, który miał drażnić',
+      lead: 'Grupa Memphis powstała w Mediolanie w grudniu 1980 roku wokół Ettore Sottsassa. Co z niej zostało w meblach lat 80. i 90.?',
+      item: 'zestaw-krzesla-lord-yo', tags: ['Memphis', 'Ettore Sottsass', 'Postmodernizm'] },
+    { slug: 'heico-messow-lampki-misie', mini: '/assets/dziennik-foto/miniatura-lampka-mis-heico.webp', series: 'design', real: true, date: '2026-12-02', min: 4, href: '/dziennik/heico-messow-lampki-misie/',
+      title: 'Lampka miś Heico czy Messow? Historia i jak je odróżnić',
+      lead: 'Heico i Messow: co mówią oznaczenia, opakowanie i wygląd.',
+      item: 'lampka-nocna-mis-heico-pomaranczowa', tags: ['Heico', 'Messow', 'Lumibär'] },
+  ];
+  const KV = { 1960: '#3CC4A6', 1970: '#FF850C', 1980: '#B49CF0', 1990: '#E8508C', 2000: '#8EC1E6', none: '#FCD857' };
+  const DEC = { 1960: 'lata 60.', 1970: 'lata 70.', 1980: 'lata 80.', 1990: 'lata 90.', 2000: 'po 2000', none: 'bez daty' };
+  const B = '/assets/strona-glowna/';
+  POSTS.forEach(p => {
+    const it = p.item && (window.ITEMS || []).find(i => i.slug.startsWith(p.item));
+    p.it = it || null;
+    p.dec = it && it.year ? Math.max(1960, Math.min(2000, Math.floor(it.year / 10) * 10)) : null;
+    p.kv = KV[p.dec ?? 'none']; p.decName = it ? DEC[p.dec ?? 'none'] : null; // wpis bez przedmiotu: bez dekady
+    p.cut = it ? B + 'cut/' + it.slug + '.webp' : null;
+    p.photo = it && it.photo ? B + 'photo/' + it.slug + '.webp' : (p.img || p.cut);
+    p.fmt = p.fmt || 'tekst';
+    p.s = SERIES[p.series];
+    p.href = p.href || p.page || '/dziennik/';
+    p.dateLabel = new Date(p.date).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+    // każdy film ma pełny wpis o tym, co dzieje się na filmie (zasada właściciela 24.11.2026), więc też czas czytania
+    p.min = p.min || 3;
+    p.meta = p.fmt === 'film' ? '▶ ' + p.dur + ' · ' + p.min + ' min czytania' : p.min + ' min czytania';
+  });
+  POSTS.sort((a, b) => b.date.localeCompare(a.date));
+  const tags = {};
+  POSTS.forEach(p => p.tags.forEach(t => (tags[t] = (tags[t] || 0) + 1)));
+  window.DZ = { SERIES, disc, POSTS, KV, DEC, tags };
+})();

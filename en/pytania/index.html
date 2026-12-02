@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLOY · Questions: buying vintage design from Kraków</title>
+<meta name="description" content="Answers about SLOY vintage furniture and lighting: condition and electrical checks, originality, payment in PLN or EUR, invoices, delivery within Poland, international on request, and returns.">
+
+<link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/shared.css?v=11dc8c26">
+<style>
+/* PYTANIA — osobna strona (decyzja 23.11.2026, zbudowana 25.11.2026)
+   Układ jak na sloy.pl/o-nas#pytania: cztery zakładki tematów, pod nimi rozwijane pytania.
+   Teksty ze starej strony; poprawione: koszt przeglądu (bez „wszystko w cenie”) i darmowa dostawa (tylko większość lamp i dodatków w Krakowie).
+   Link „Pytania” w stopce każdej podstrony; na Naszej opowieści zostają 3 pytania o jakość + link tutaj.
+   Bez JS widać wszystkie grupy jedna pod drugą. Adres z #transport otwiera od razu tę zakładkę. */
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--gut)}
+[hidden]{display:none!important}
+.k{background:linear-gradient(transparent 58%,var(--c,var(--kno)) 58%,var(--c,var(--kno)) 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h1 .k{font-weight:600;background-image:linear-gradient(transparent 70%,var(--c) 70%,var(--c) 96%,transparent 96%)}
+
+.ohead{padding:40px 0 26px}
+.ohead h1{font-weight:300;font-size:clamp(34px,4.6vw,60px);letter-spacing:-.02em;line-height:1.08}
+.ohead p{margin-top:14px;max-width:38em;font-size:17px}
+
+/* zakładki: żetony jak rodzaj w formularzu Dla firm; wybrana = pełny granat */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:22px;border-bottom:1.5px solid var(--navy)}
+.tab{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--navy);border-radius:22px;background:#fff;color:var(--navy);font:600 15px M,sans-serif;cursor:pointer}
+.tab .n{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.tab:hover{text-decoration:underline;text-underline-offset:4px}
+.tab[aria-selected=true]{background:var(--navy);color:#fff}
+
+.panel{max-width:46em;padding-bottom:8px}
+.panel h2{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:26px 0 6px}
+.js .panel h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.panel details{border-bottom:1px solid var(--line)}
+.panel summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;font-weight:600;font-size:17px;cursor:pointer;list-style:none}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary::after{content:"+";font-family:var(--mono);font-size:20px;flex:0 0 auto}
+.panel details[open] summary::after{content:"−"}
+.panel summary:hover{text-decoration:underline;text-underline-offset:4px}
+.panel details p{padding:0 0 16px;font-size:16px;max-width:40em}
+.panel details a{font-weight:600;text-underline-offset:4px}
+
+/* formularz pytania: arkusz rysunkowy jak „Napisz do nas” na głównej i zapytanie na Dla firm (25.11.2026) */
+.ask-sec{margin-top:44px;border-top:1.5px solid var(--navy);padding:44px 0 80px}
+.a-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px;align-items:start}
+.a-grid h2{font-weight:300;font-size:clamp(28px,3.4vw,46px);letter-spacing:-.02em;line-height:1.08}
+h2 .k{font-weight:600;background-image:linear-gradient(transparent 70%,var(--c) 70%,var(--c) 96%,transparent 96%)}
+.intro p{margin-top:12px;max-width:26em}
+.c-info{margin:26px 0 0;display:grid;border-bottom:1px solid var(--navy)}
+.c-info > div{border-top:1px solid var(--navy);padding:12px 0 14px}
+.c-info dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.c-info dd{margin:0;font-family:var(--mono);font-size:17px;font-weight:600}.c-info dd a{text-underline-offset:4px}
+.sheet{position:relative;padding:40px 22px 24px 40px;background:var(--sand);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;
+  box-shadow:0 1px 0 rgba(24,36,62,.08),0 18px 32px rgba(24,36,62,.16)}
+.rule{position:absolute;pointer-events:none;opacity:.55}
+.rule.t{left:40px;right:12px;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--navy) 0 1px,transparent 1px 50px) top/100% 14px no-repeat,repeating-linear-gradient(90deg,var(--navy) 0 1px,transparent 1px 10px) top/100% 7px no-repeat}
+.rule.l{top:40px;bottom:12px;left:0;width:14px;background:repeating-linear-gradient(180deg,var(--navy) 0 1px,transparent 1px 50px) left/14px 100% no-repeat,repeating-linear-gradient(180deg,var(--navy) 0 1px,transparent 1px 10px) left/7px 100% no-repeat}
+.f-head{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:0 0 8px}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--navy);border:1.5px solid var(--navy)}
+.c{margin:0;display:flex;flex-direction:column;background:#fff;padding:9px 12px 4px;min-width:0}
+.c.w{grid-column:1/-1}
+.c > label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.c label b{font-weight:600;margin-right:8px}
+.c label i{font-style:normal;text-transform:none;letter-spacing:.02em;opacity:.75;margin-left:6px}
+.c input,.c textarea{font-family:var(--mono);font-size:16px;color:var(--navy);background:transparent;border:0;border-radius:0;padding:6px 0 10px;min-height:44px;width:100%;resize:vertical}
+.c input:focus-visible,.c textarea:focus-visible{outline:none}
+.c:focus-within{box-shadow:inset 0 0 0 3px var(--navy);background:var(--soft)}
+.c input::placeholder,.c textarea::placeholder{color:#6B7385}
+.c.bad{background:#FDECEA}
+.err{color:#B3261E;font-family:var(--mono);font-size:12px;font-weight:600;padding-bottom:8px}
+.c-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:12px!important;flex-direction:row!important}
+.rodo{font-size:13px;margin:0;flex:1 1 220px}
+.send{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 20px;background:var(--k60);color:var(--navy);border:1.5px solid var(--navy);border-radius:0;
+  font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.send .ar{display:inline-block;width:28px;height:1px;background:var(--navy);position:relative}
+.send .ar::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border:solid var(--navy);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.send:hover .tx{text-decoration:underline;text-underline-offset:5px}
+.ok{margin:0;padding:18px 16px;font-family:var(--mono);font-size:14px;font-weight:600;background:#fff;border:1.5px solid var(--navy)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:900px){.a-grid{grid-template-columns:1fr;gap:28px}.sheet{padding:30px 10px 14px 24px}.rule.t{left:24px}.rule.l{top:30px}.cells{grid-template-columns:1fr}.send{width:100%;justify-content:center}}
+
+footer{border-top:1.5px solid var(--navy);padding:40px 0 60px;background:var(--soft)}
+.fgrid{display:grid;grid-template-columns:1fr .8fr .9fr 1.4fr;gap:24px;align-items:start}
+footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+.fsoc{display:flex}.fsoc a{justify-content:flex-start;min-width:44px}.fsoc svg{margin-left:-3px}
+.fmap{display:block;text-decoration:none;max-width:360px}.fmap img{display:block;width:100%;height:auto}
+.fmap span{display:block;font-size:11px;margin-top:6px;line-height:1.5}
+.fmap:hover span,.fmap:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr}}
+</style>
+<link rel="canonical" href="https://sloy.pl/en/pytania/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="pl" href="https://sloy.pl/pytania/">
+<link rel="alternate" hreflang="en" href="https://sloy.pl/en/pytania/">
+<link rel="alternate" hreflang="x-default" href="https://sloy.pl/pytania/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SLOY">
+<meta property="og:title" content="SLOY · Questions: buying vintage design from Kraków">
+<meta property="og:url" content="https://sloy.pl/en/pytania/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:description" content="Answers about SLOY vintage furniture and lighting: condition and electrical checks, originality, payment in PLN or EUR, invoices, delivery within Poland, international on request, and returns.">
+<meta property="og:image" content="https://sloy.pl/assets/strona-glowna/photo/sofa-veranda-vico-magistretti-cassina-wlochy-1983.webp">
+<link rel="stylesheet" href="/assets/zgody/zgody.css?v=6e3744eb">
+<script defer src="/assets/zgody/zgody.js?v=92a555c5" data-polityka="/en/polityka-prywatnosci/#cookies"></script>
+</head>
+<body>
+<a class="skip" href="#tresc">Skip to content</a>
+<header class="top"><div class="in">
+  <a class="logo" href="/en/"><img src="/assets/strona-glowna/logo-pelne.webp" alt="SLOY · Seems Like Only Yesterday, home"></a>
+  <nav aria-label="Main"><a href="/en/kolekcja/">Collection</a><a href="/en/na-zamowienie/">Sourcing</a><a href="/en/dla-firm/">Business</a><a href="/en/nasza-opowiesc/">Our story</a><a href="/en/dziennik/">Journal</a></nav>
+  <div class="ic"><button aria-label="Basket"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button><button class="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+
+<main id="tresc"><div class="wrap">
+<div class="ohead">
+  <h1>Got a <span class="k" style="--c:var(--kno)">question?</span></h1>
+  <p>Have a look at the answers below. Pick a topic, then a question.</p>
+</div>
+
+<div class="tabs" role="tablist" aria-label="Question topics" id="tabs" hidden></div>
+
+<section class="panel" id="jakosc" aria-labelledby="h-jakosc">
+  <h2 id="h-jakosc">SLOY quality</h2>
+  <details><summary>Is the furniture sturdy and clean?</summary><p>Yes. Every piece is cleaned, technically checked and ready to use the moment it arrives.</p></details>
+  <details><summary>Are the lamps safe?</summary><p>Yes. Every lamp gets a full electrical check-up. The one exception is new old stock: vintage lighting that has never been used and is still in its factory packaging. We unpack and test those only if you ask us to.</p></details>
+  <details><summary>What do cleaning and the lamp check-up cost?</summary><p>Nothing extra. Cleaning the furniture and the electrical check-up on lamps come with the price of the object. Delivery is charged separately.</p></details>
+  <details><summary>Do the photos show the actual piece?</summary><p>Yes. The photos show the exact piece of furniture, lamp or object that will arrive.</p></details>
+  <details><summary>What condition are the pieces in?</summary><p>The vast majority are in very good condition, though some show clear signs of use or age. Every SLOY piece is checked and described in detail, so you know exactly what you are paying for and what will arrive.</p></details>
+  <details><summary>Are the pieces original?</summary><p>We research each object’s history as fully as we can and put everything we learn, such as maker, model and designer, into the description. If we ever sell a replica, we say so.</p></details>
+</section>
+
+<section class="panel" id="zamowienia" aria-labelledby="h-zamowienia">
+  <h2 id="h-zamowienia">Orders</h2>
+  <details><summary>Is everything in stock?</summary><p>Yes. We only sell furniture, lamps and objects that are physically in our Kraków warehouse.</p></details>
+  <details><summary>Where can I buy from SLOY?</summary><p>Here on sloy.pl, and on Instagram, Facebook, OLX (Poland’s biggest classifieds site), Vinted, Etsy and Pamono.</p></details>
+  <details><summary>Can I see a piece before buying?</summary><p>Yes, we’re happy to show you any piece by appointment. Our warehouse is at ul.&nbsp;Przewóz 34 in Kraków.</p></details>
+  <details><summary>Can I reserve a piece?</summary><p>No, we don’t take reservations.</p></details>
+  <details><summary>Do you have more than one of the same item?</summary><p>Most pieces are one of a kind. If we have more, the description will say so.</p></details>
+  <details><summary>Can I order furniture with new upholstery?</summary><p>Yes, but only where the original upholstery has to be replaced. We always try to keep the original covering. Individual sourcing orders run on a written agreement and a deposit.</p></details>
+  <details><summary>I want a specific piece of furniture. How do I order it?</summary><p>Send a <a href="/en/na-zamowienie/">sourcing brief</a> with the maker, model, designer, colour, any other key details and your budget. It takes from a few weeks to a few months. Sourcing orders run on a written agreement and a deposit. Extra costs (taxes, customs duty, transport to our Kraków warehouse and on to you) are paid by the buyer.</p></details>
+  <details><summary>How do I return something?</summary><p>Purchases can be returned within 14 calendar days, in the same condition they were sent. Return postage is paid by the sender. Start a return with the <a href="/en/dostawa-i-zwroty/">form on the Delivery and returns page</a>.</p></details>
+</section>
+
+<section class="panel" id="platnosci" aria-labelledby="h-platnosci">
+  <h2 id="h-platnosci">Payment and invoices</h2>
+  <details><summary>Can I pay on delivery?</summary><p>No, payment is taken when the order is placed.</p></details>
+  <details><summary>Do you issue invoices?</summary><p>Yes. Every sale comes with a VAT margin scheme invoice, the standard for second-hand goods, so VAT is not shown separately. Buying for a company? Add the company details when you order.</p></details>
+  <details><summary>Can I pay in instalments?</summary><p>Not at the moment.</p></details>
+  <details><summary>Can I pay in euros?</summary><p>Online purchases are for delivery within Poland and paid in PLN. Orders from abroad are quoted individually, and those can be paid in EUR.</p></details>
+</section>
+
+<section class="panel" id="transport" aria-labelledby="h-transport">
+  <h2 id="h-transport">Delivery</h2>
+  <details><summary>How much is delivery?</summary><p>It depends on the destination, the delivery method and the object’s type, size and weight. The cost is shown on each product page, and furniture delivery is quoted individually. All options and prices are on the <a href="/en/dostawa-i-zwroty/">Delivery and returns</a> page. Can’t see a price? Drop us a line.</p></details>
+  <details><summary>Can I collect my order in person?</summary><p>Yes. Any order can be collected in Kraków by appointment.</p></details>
+  <details><summary>How quickly do you ship?</summary><p>We ship orders within 2–7 working days of payment clearing, unless we agree on a different date.</p></details>
+  <details><summary>Are parcels insured?</summary><p>Yes, every parcel SLOY sends is insured.</p></details>
+  <details><summary>Do you ship outside Poland?</summary><p>We ship within Poland as standard; international delivery is on request. Write to us before buying and we’ll quote for your address. Outside the EU we ship only through Pamono, the online marketplace for vintage design.</p></details>
+  <details><summary>Something arrived damaged. What now?</summary><p>Take photos of the object and the packaging and send them to <a href="mailto:hello@sloy.pl">hello@sloy.pl</a>.</p></details>
+  <details><summary>Do you offer free delivery?</summary><p>We deliver most lamps and accessories free of charge in Kraków and up to 15&nbsp;km from the city. Otherwise delivery is paid by the buyer. Now and then, when we head out on a route across Poland, we announce free delivery for towns along the way, on Instagram and Facebook.</p></details>
+</section>
+
+</div>
+<section class="ask-sec" id="zadaj-pytanie" aria-labelledby="ask-h"><div class="wrap a-grid">
+  <div class="intro">
+    <h2 id="ask-h">Something <span class="k" style="--c:var(--k60)">else</span>?</h2>
+    <p>Ask here. We’ll reply to the email address you give.</p>
+    <dl class="c-info">
+      <div><dt>We reply</dt><dd>on average within 24&nbsp;hours</dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+48690640002">+48&nbsp;690&nbsp;640&nbsp;002</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:hello@sloy.pl">hello@sloy.pl</a></dd></div>
+    </dl>
+  </div>
+  <form class="sheet" id="qform" method="post" action="/wyslij.php" novalidate aria-labelledby="ask-h">
+    <span class="rule t" aria-hidden="true"></span><span class="rule l" aria-hidden="true"></span>
+    <div class="f-head mono" aria-hidden="true"><span>Question</span><span>Sheet Q</span></div>
+    <div class="cells" id="q-cells">
+      <p class="c"><label for="q-name"><b>01</b>First name</label><input id="q-name" name="name" autocomplete="given-name"></p>
+      <p class="c"><label for="q-mail"><b>02</b>Email<i>required</i></label><input id="q-mail" name="email" type="email" autocomplete="email" required aria-describedby="q-e-mail"><span class="err" id="q-e-mail" hidden>Enter an email address so we can reply.</span></p>
+      <p class="c"><label for="q-tel"><b>03</b>Phone<i>optional</i></label><input id="q-tel" name="phone" type="tel" autocomplete="tel"></p>
+      <p class="c w"><label for="q-msg"><b>04</b>Question<i>required</i></label><textarea id="q-msg" name="message" rows="5" required aria-describedby="q-e-msg" placeholder="What would you like to know?"></textarea><span class="err" id="q-e-msg" hidden>Type your question.</span></p>
+      <div class="c w c-foot"><p class="rodo">We use these details only to answer your question. <a href="/en/polityka-prywatnosci/">Privacy policy</a></p><button class="send" type="submit"><span class="tx">Send question</span><span class="ar" aria-hidden="true"></span></button></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="ok" id="q-ok" role="status" tabindex="-1" hidden>Thank you, your question is with us. We’ll reply to the email address you gave, on average within 24&nbsp;hours.</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap fgrid">
+  <div><img src="/assets/strona-glowna/logo-pelne.webp" alt="SLOY · Seems Like Only Yesterday" style="height:96px;width:auto"></div>
+  <div><a href="/en/kolekcja/">Collection</a><a href="/en/na-zamowienie/">Sourcing</a><a href="/en/dla-firm/">Business</a><a href="/en/dziennik/">Journal</a><a href="/en/dostawa-i-zwroty/">Delivery and returns</a><a href="/en/pytania/" aria-current="page">Questions</a></div>
+  <div><a href="mailto:hello@sloy.pl">hello@sloy.pl</a><a href="tel:+48690640002">+48&nbsp;690&nbsp;640&nbsp;002</a><div class="fsoc">
+    <a href="https://www.instagram.com/sloy_pl/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.facebook.com/profile.php?id=61583947125266" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a>
+    <a href="https://www.tiktok.com/@sloypl" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16.6 3h-3.1v12.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.5a5.8 5.8 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-4.3-4.4z"/></svg></a>
+    <a href="https://www.linkedin.com/company/135677460" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h2.9v1.7c.4-.8 1.4-1.9 3.3-1.9 3.1 0 3.8 2 3.8 4.7V21h-3v-6.6c0-1.6 0-3.5-2.1-3.5-2.2 0-2.5 1.7-2.5 3.4V21H9z"/></svg></a>
+    <a href="https://www.youtube.com/@sloy_pl" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8l5.4 3.2z"/></svg></a>
+  </div></div>
+  <div><a class="fmap" href="https://maps.google.com/?cid=6932175115155097903" target="_blank" rel="noopener">
+    <img src="/assets/mapa-przewoz-biala.svg" width="720" height="400" loading="lazy" alt="How to find us: SLOY warehouse, ul. Przewóz 34, Kraków">
+    <span class="mono">ul.&nbsp;Przewóz 34 (entrance from ul.&nbsp;Myśliwska), Kraków · visits by appointment · navigate to the pin, not the address: Google Maps ↗</span></a></div>
+</div><nav class="wrap flegal" aria-label="Legal"><a href="/en/regulamin/">Terms and conditions</a><a href="/en/polityka-prywatnosci/">Privacy and cookies</a><a href="/en/zwroty/">Returns and complaints</a><button type="button" class="zgody-otworz" data-cookie-settings>Cookie settings</button></nav></footer>
+
+<script>
+// zakładki budowane z sekcji (nazwa = nagłówek h2, liczba = ile pytań); strzałki przełączają, #adres otwiera temat
+document.documentElement.classList.add('js');
+const P=[...document.querySelectorAll('.panel')],tl=document.getElementById('tabs');
+tl.innerHTML=P.map(p=>`<button class="tab" role="tab" id="t-${p.id}" aria-controls="${p.id}" aria-selected="false" tabindex="-1">${p.querySelector('h2').innerHTML}<span class="n">${p.querySelectorAll('details').length}</span></button>`).join('');
+tl.hidden=false;
+const T=[...tl.children];
+P.forEach(p=>{p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t-'+p.id)});
+function show(id,focus){if(!P.some(p=>p.id===id))id=P[0].id;
+  T.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+  P.forEach(p=>p.hidden=p.id!==id)}
+T.forEach((t,i)=>{
+  t.addEventListener('click',()=>{const id=t.getAttribute('aria-controls');show(id);history.replaceState(null,'','#'+id)});
+  t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();
+    const n=T[(i+d+T.length)%T.length];show(n.getAttribute('aria-controls'),true);history.replaceState(null,'','#'+n.getAttribute('aria-controls'))})});
+show(location.hash.slice(1));
+// formularz pytania: wymagane e-mail i treść; prototyp — tu pójdzie wysyłka (usługa formularzy / funkcja przy hostingu)
+const qf=document.getElementById('qform'),$=id=>document.getElementById(id);
+function bad(el,err,isBad){$(err).hidden=!isBad;el.closest('.c').classList.toggle('bad',isBad);el.setAttribute('aria-invalid',String(isBad));return isBad}
+qf.addEventListener('submit',e=>{e.preventDefault();const m=$('q-mail'),q=$('q-msg');
+  const bm=bad(m,'q-e-mail',!(m.value.trim()&&m.checkValidity())),bq=bad(q,'q-e-msg',!q.value.trim());
+  if(bm){m.focus();return}if(bq){q.focus();return}
+  if(!window.sloySend){location.href='mailto:hello@sloy.pl';return}
+  sloySend(qf,'pytanie',qf.querySelector('.send'),()=>{$('q-cells').hidden=true;$('q-ok').hidden=false;$('q-ok').focus()})});
+</script>
+<script src="/assets/formularze.js?v=87920fd0"></script>
+<script src="/assets/en/menu.js?v=41b4f783"></script>
+</body>
+</html>

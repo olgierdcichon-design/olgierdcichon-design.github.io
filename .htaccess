@@ -1,89 +1,363 @@
-# ---------------------------------------------------------------------------
-# SLOY – Apache (Hostinger) configuration
-# 301 redirects from the old Shopify URL structure to the new site.
-# ---------------------------------------------------------------------------
-
+# SLOY: Apache (Hostinger). Plik generowany przez build/zbuduj.py, nie edytuj ręcznie.
 ErrorDocument 404 /404.html
-Options -MultiViews
+Options -MultiViews -Indexes
 AddDefaultCharset UTF-8
 DirectorySlash On
 
-# helper scripts are not part of the website
-RedirectMatch 404 ^/(tools/|\.sloy-postbuild)
-
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+</IfModule>
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# let SSL certificate validation (Let's Encrypt) through without redirect
-RewriteRule ^\.well-known/ - [L]
+# BASE: na sloy.pl stare adresy idą od razu na https://sloy.pl/... (jeden skok, bez łańcucha przez https/www); staging: adres względny
+RewriteCond %{HTTP_HOST} ^(www\.)?sloy\.pl$ [NC]
+RewriteRule ^ - [E=BASE:https://sloy.pl]
 
-# --- one canonical host: https://sloy.pl -----------------------------------
-# (only for the sloy.pl domain, so a staging/temporary domain is not affected)
+# stare adresy (Next.js /lot/, Shopify) -> nowe strony; mapa: build/stare-adresy.csv
+RewriteRule ^lot/2\-kinkiety\-ceramiczne\-pan\-leuchten\-fat\-lava\-lata\-70/?$ %{ENV:BASE}/lot/para-ceramicznych-kinkietow-pan-leuchten-ze-szkliwem-fat-lava-lmp-110/ [R=301,L,NE,NC]
+RewriteRule ^lot/2\-kinkiety\-lumina\-emi\-tommaso\-cimini\-wlochy\-lata\-80/?$ %{ENV:BASE}/lot/para-niebieskich-kinkietow-lumina-emi-proj-tommaso-cimini-lmp-086/ [R=301,L,NE,NC]
+RewriteRule ^lot/azurowa\-patera\-ceramiczna\-vallauris\-francja\-lata\-50/?$ %{ENV:BASE}/lot/azurowa-ceramiczna-patera-z-vallauris-szmaragdowe-szkliwo-ser-167/ [R=301,L,NE,NC]
+RewriteRule ^lot/bialo\-szary\-kinkiet\-ceramiczny\-ufo\-pan\-leuchten\-niemcy\-lata\-70/?$ %{ENV:BASE}/lot/kinkiet-ceramiczny-ufo-pan-leuchten-bialo-szary-lmp-029/ [R=301,L,NE,NC]
+RewriteRule ^lot/brutalistyczna\-plaskorzezba\-dantoft\-dunska\-rzezba\-ze\-szkla\-i\-metalu/?$ %{ENV:BASE}/lot/brutalistyczna-plaskorzezba-scienna-dantoft-ze-szkla-i-metalu-dek-120/ [R=301,L,NE,NC]
+RewriteRule ^lot/brutalistyczny\-swiecznik\-fat\-lava\-na\-5\-swiec\-niemcy\-lata\-70/?$ %{ENV:BASE}/lot/brutalistyczny-ceramiczny-swiecznik-fat-lava-na-piec-swiec-czarno-dek-100/ [R=301,L,NE,NC]
+RewriteRule ^lot/czerwona\-lampka\-artemide\-microlight\-ernesto\-gismondi/?$ %{ENV:BASE}/lot/czerwona-lampka-biurkowa-artemide-microlight-proj-ernesto-gismondi-lmp-097/ [R=301,L,NE,NC]
+RewriteRule ^lot/czerwona\-skarbonka\-mis/?$ %{ENV:BASE}/lot/czerwony-plastikowy-mis-skarbonka-z-kluczykiem-akc-199/ [R=301,L,NE,NC]
+RewriteRule ^lot/czerwony\-stojak\-na\-plyty\-winylowe\-ksztalt\-l/?$ %{ENV:BASE}/lot/czerwony-plastikowy-stojak-na-plyty-winylowe-w-ksztalcie-litery-l-akc-196/ [R=301,L,NE,NC]
+RewriteRule ^lot/fob\-sosnowiec\-dog\-tray\-poland\-1970s\-1980s/?$ %{ENV:BASE}/lot/taca-z-psami-fob-sosnowiec-znaczki-proj-janusz-grabianski-ser-135/ [R=301,L,NE,NC]
+RewriteRule ^lot/fotel\-zen\-claude\-brisson\-ligne\-roset\-francja\-1984/?$ %{ENV:BASE}/lot/niebieski-fotel-ligne-roset-zen-proj-claude-brisson-meb-068/ [R=301,L,NE,NC]
+RewriteRule ^lot/fotel\-zen\-claude\-brisson\-ligne\-roset\-francja\-lata\-80/?$ %{ENV:BASE}/lot/pomaranczowy-fotel-zen-proj-claude-brisson-dla-ligne-roset-meb-067/ [R=301,L,NE,NC]
+RewriteRule ^lot/fotele\-hestra\-tord\-bjorklund\-ikea\-postmodernizm\-1991/?$ %{ENV:BASE}/lot/para-skladanych-foteli-ikea-hestra-proj-tord-bjorklund-meb-084/ [R=301,L,NE,NC]
+RewriteRule ^lot/kinkiet\-ceramiczny\-hustadt\-leuchten\-fat\-lava\-lata\-70/?$ %{ENV:BASE}/lot/ceramiczny-kinkiet-fat-lava-hustadt-leuchten-lmp-261/ [R=301,L,NE,NC]
+RewriteRule ^lot/kinkiet\-ceramiczny\-lampa\-ufo\-pan\-leuchten\-lata\-70/?$ %{ENV:BASE}/lot/bialy-ceramiczny-kinkiet-ufo-pan-leuchten-lmp-216/ [R=301,L,NE,NC]
+RewriteRule ^lot/kinkiet\-ceramiczny\-pan\-leuchten\-fat\-lava\-new\-old\-stock/?$ %{ENV:BASE}/lot/kinkiet-ceramiczny-fat-lava-pan-leuchten-lmp-077/ [R=301,L,NE,NC]
+RewriteRule ^lot/lampa\-biurkowa\-elidus\-hans\-agne\-jakobsson\-szwecja\-lata\-70/?$ %{ENV:BASE}/lot/brazowa-lampa-biurkowa-elidus-proj-hans-agne-jakobsson-lmp-253/ [R=301,L,NE,NC]
+RewriteRule ^lot/lampa\-biurkowa\-haba\-szlaban\-kolejowy\-niemcy\-lata\-90/?$ %{ENV:BASE}/lot/lampa-biurkowa-haba-signal-w-ksztalcie-szlabanu-kolejowego-lmp-037/ [R=301,L,NE,NC]
+RewriteRule ^lot/lampa\-podlogowa\-ettore\-sottsass\-id\-s\-zumtobel\-staff\-austria\-1987/?$ %{ENV:BASE}/lot/biala-lampa-podlogowa-zumtobel-staff-id-s-proj-ettore-sottsass-lmp-034/ [R=301,L,NE,NC]
+RewriteRule ^lot/lampa\-podlogowa\-luigi\-colani\-wofi\-leuchten\-space\-age\-lata\-70/?$ %{ENV:BASE}/kolekcja/?kat=oswietlenie [R=301,L,NE,NC]
+RewriteRule ^lot/lampa\-podlogowa\-mis\-messow\-niebieska\-lata\-80/?$ %{ENV:BASE}/lot/niebieska-lampa-podlogowa-messow-w-ksztalcie-misia-lmp-215/ [R=301,L,NE,NC]
+RewriteRule ^lot/lampa\-podlogowa\-mis\-messow\-zielona\-lata\-80/?$ %{ENV:BASE}/lot/zielona-lampa-podlogowa-w-ksztalcie-misia-messow-73-cm-lmp-078/ [R=301,L,NE,NC]
+RewriteRule ^lot/lampa\-podlogowa\-richard\-sapper\-tizio\-terra\-artemide\-wlochy\-1972/?$ %{ENV:BASE}/lot/lampa-podlogowa-artemide-tizio-terra-proj-richard-sapper-lmp-013/ [R=301,L,NE,NC]
+RewriteRule ^lot/lampa\-stolowa\-energy\-light\-samuel\-parker\-slamp\-wlochy/?$ %{ENV:BASE}/lot/lampa-stolowa-slamp-energy-light-proj-samuel-parker-lmp-123/ [R=301,L,NE,NC]
+RewriteRule ^lot/lampa\-stolowa\-kot\-z\-klebkiem\-welny\-heico\-niemcy\-lata\-80/?$ %{ENV:BASE}/lot/lampka-heico-w-ksztalcie-kremowego-kota-z-niebieskim-klebkiem-welny-lmp-146/ [R=301,L,NE,NC]
+RewriteRule ^lot/lampka\-heico\-w\-ksztalcie\-krowy\-niemcy\-lata\-80/?$ %{ENV:BASE}/lot/lampka-nocna-heico-w-ksztalcie-krowy-z-dzwonkiem-i-niebieskimi-latami-lmp-137/ [R=301,L,NE,NC]
+RewriteRule ^lot/lampka\-nocna\-heico\-w\-ksztalcie\-misia\-niemcy\-lata\-80/?$ %{ENV:BASE}/lot/pomaranczowa-lampka-nocna-heico-w-ksztalcie-misia-lmp-072/ [R=301,L,NE,NC]
+RewriteRule ^lot/lampka\-nocna\-mis\-heico\-pomaranczowa\-lata\-80/?$ %{ENV:BASE}/lot/mis-heico-swiecacy-na-pomaranczowo-lampka-stolowa-29-cm-lmp-182/ [R=301,L,NE,NC]
+RewriteRule ^lot/lampka\-nocna\-mis\-messow\-zielona\-lata\-80/?$ %{ENV:BASE}/lot/zielona-lampka-messow-w-ksztalcie-misia-zelka-lmp-214/ [R=301,L,NE,NC]
+RewriteRule ^lot/messow\-blue\-gummy\-bear\-floor\-lamp\-1970s\-germany/?$ %{ENV:BASE}/lot/niebieska-lampa-podlogowa-messow-w-ksztalcie-misia-zelka-wys-73-cm-lmp-022/ [R=301,L,NE,NC]
+RewriteRule ^lot/metalowy\-model\-wiezy\-ostankino\-moskwa\-lata\-70/?$ %{ENV:BASE}/lot/radziecki-metalowy-model-wiezy-ostankino-na-kamiennej-podstawie-dek-119/ [R=301,L,NE,NC]
+RewriteRule ^lot/miedziane\-podstawki\-picasso\-twarz\-pokoju\-polska\-lata\-70/?$ %{ENV:BASE}/lot/szesc-miedzianych-podstawek-z-obliczem-pokoju-picassa-spoldzielnia-ser-202/ [R=301,L,NE,NC]
+RewriteRule ^lot/misa\-ceramiczna\-knabstrup\-dania\-lata\-70/?$ %{ENV:BASE}/lot/misa-ceramiczna-knabstrup-z-czerwonym-szkliwem-dania-lata-70-ser-189/ [R=301,L,NE,NC]
+RewriteRule ^lot/niebieska\-lampka\-artemide\-microlight\-ernesto\-gismondi/?$ %{ENV:BASE}/lot/niebieska-lampka-artemide-microlight-w-oryginalnym-pudelku-proj-lmp-059/ [R=301,L,NE,NC]
+RewriteRule ^lot/niebieski\-kinkiet\-belid\-szwecja/?$ %{ENV:BASE}/lot/niebieski-metalowy-kinkiet-belid-z-kremowa-kratka-lmp-264/ [R=301,L,NE,NC]
+RewriteRule ^lot/organizer\-na\-biurko\-herlitz\-big\-butler\-niemcy\-lata\-80\-90/?$ %{ENV:BASE}/lot/zielony-organizer-na-biurko-herlitz-big-butler-akc-136/ [R=301,L,NE,NC]
+RewriteRule ^lot/para\-lamp\-louis\-poulsen\-unispot\-dania\-lata\-70/?$ %{ENV:BASE}/lot/para-lamp-sufitowych-louis-poulsen-unispot-zolto-czarne-proj-przyp-lmp-267/ [R=301,L,NE,NC]
+RewriteRule ^lot/pomaranczowa\-lampka\-artemide\-microlight\-ernesto\-gismondi/?$ %{ENV:BASE}/lot/pomaranczowa-lampka-biurkowa-artemide-microlight-proj-ernesto-gismondi-lmp-012/ [R=301,L,NE,NC]
+RewriteRule ^lot/pomaranczowa\-skarbonka\-mis/?$ %{ENV:BASE}/lot/pomaranczowa-plastikowa-skarbonka-w-ksztalcie-misia-z-kluczykiem-akc-200/ [R=301,L,NE,NC]
+RewriteRule ^lot/pomaranczowy\-stojak\-na\-plyty\-winylowe\-ksztalt\-l/?$ %{ENV:BASE}/lot/pomaranczowy-plastikowy-uchwyt-scienny-na-plyty-winylowe-w-ksztalcie-akc-197/ [R=301,L,NE,NC]
+RewriteRule ^lot/pomaranczowy\-zestaw\-tacek\-deserowych\-polska\-1973/?$ %{ENV:BASE}/lot/pomaranczowy-zestaw-tacek-deserowych-z-chemicznej-spoldzielni-pracy-w-ser-179/ [R=301,L,NE,NC]
+RewriteRule ^lot/popielniczka\-fat\-lava\-ze\-szklem\-spekanym\-niemcy\-lata\-60/?$ %{ENV:BASE}/lot/ceramiczna-popielniczka-fat-lava-z-czerwonym-brazowym-miodowym-i-dek-133/ [R=301,L,NE,NC]
+RewriteRule ^lot/popielniczka\-pamiatka\-z\-chicago\-usa\-lata\-70/?$ %{ENV:BASE}/lot/ceramiczna-popielniczka-pamiatka-z-chicago-z-nadrukiem-ohare-john-dek-250/ [R=301,L,NE,NC]
+RewriteRule ^lot/pottestuen\-keramik\-desk\-organizer\-frederikshavn\-denmark\-1960s/?$ %{ENV:BASE}/lot/niebieski-ceramiczny-organizer-na-biurko-pottestuen-keramik-dek-150/ [R=301,L,NE,NC]
+RewriteRule ^lot/prazkowany\-dunski\-klosz\-ceramiczny\-lata\-60/?$ %{ENV:BASE}/lot/prazkowany-ceramiczny-klosz-z-czarnymi-wypustkami-dania-lata-60-lmp-132/ [R=301,L,NE,NC]
+RewriteRule ^lot/pufa\-sushi\-donut\-edward\-van\-vliet\-moroso\-blue\-edition/?$ %{ENV:BASE}/lot/pufa-moroso-sushi-donut-blue-edition-proj-edward-van-vliet-meb-066/ [R=301,L,NE,NC]
+RewriteRule ^lot/siedzisko\-lowland\-patricia\-urquiola\-moroso\-wlochy\-lata\-2000/?$ %{ENV:BASE}/lot/siedzisko-lowland-proj-patricia-urquiola-dla-moroso-meb-104/ [R=301,L,NE,NC]
+RewriteRule ^lot/skarbonka\-skotten\-czerwona\-stig\-lindberg\-szwecja\-1961/?$ %{ENV:BASE}/lot/czerwona-skarbonka-skotten-w-ksztalcie-szkockiego-teriera-proj-stig-akc-222/ [R=301,L,NE,NC]
+RewriteRule ^lot/skarbonka\-skotten\-niebieska\-stig\-lindberg\-szwecja\-1961/?$ %{ENV:BASE}/lot/niebieska-skarbonka-bankowa-skotten-stiga-lindberga-dla-handelsbanken-akc-223/ [R=301,L,NE,NC]
+RewriteRule ^lot/sofa\-veranda\-vico\-magistretti\-cassina\-wlochy\-1983/?$ %{ENV:BASE}/lot/czerwona-sofa-dwuosobowa-cassina-veranda-proj-vico-magistretti-meb-003/ [R=301,L,NE,NC]
+RewriteRule ^lot/sofa\-vico\-magistretti\-veranda\-3\-osobowa\-cassina\-wlochy\-1984/?$ %{ENV:BASE}/lot/niebieska-trzyosobowa-sofa-cassina-veranda-proj-vico-magistretti-meb-060/ [R=301,L,NE,NC]
+RewriteRule ^lot/sofa\-vico\-magistretti\-veranda\-portovenere\-cassina\-wlochy\-1989/?$ %{ENV:BASE}/lot/malinowa-sofa-cassina-portovenere-proj-vico-magistretti-meb-105/ [R=301,L,NE,NC]
+RewriteRule ^lot/stojak\-na\-plyty\-winylowe\-drewniana\-podstawa\-czerwony/?$ %{ENV:BASE}/lot/stojak-na-plyty-winylowe-z-drutu-pokrytego-czerwonym-tworzywem-na-akc-231/ [R=301,L,NE,NC]
+RewriteRule ^lot/stojak\-na\-plyty\-winylowe\-odeon\-szwecja\-lata\-60\-70/?$ %{ENV:BASE}/lot/szwedzki-stojak-na-plyty-odeon-z-drewniana-podstawa-i-drutami-w-akc-221/ [R=301,L,NE,NC]
+RewriteRule ^lot/stolik\-kawowy\-albert\-busch\-alburette\-niemcy\-lata\-60/?$ %{ENV:BASE}/lot/stolik-alburette-czarny-szklany-blat-ze-wzorem-mosiezna-listwa-meb-093/ [R=301,L,NE,NC]
+RewriteRule ^lot/stolik\-kawowy\-albert\-busch\-alburette\-wzor\-lisci\-niemcy\-lata\-60/?$ %{ENV:BASE}/lot/stolik-kawowy-alburette-ze-zlotymi-liscmi-albert-busch-meb-094/ [R=301,L,NE,NC]
+RewriteRule ^lot/stolik\-kawowy\-waterfall\-fredrikson\-stallard\-driade/?$ %{ENV:BASE}/lot/niebieski-stolik-kawowy-waterfall-fredrikson-stallard-dla-driade-meb-142/ [R=301,L,NE,NC]
+RewriteRule ^lot/swiecznik\-erik\-hoglund\-bo\-svensk\-szwecja\-lata\-60/?$ %{ENV:BASE}/lot/swiecznik-na-cztery-swiece-z-bursztynowym-szklem-na-drewnianej-arch-dek-003/ [R=301,L,NE,NC]
+RewriteRule ^lot/taca\-psychodeliczna\-elite\-trays\-wielka\-brytania\-lata\-70\-80/?$ %{ENV:BASE}/lot/psychodeliczna-metalowa-taca-elite-trays-pomarancz-i-fiolet-ser-219/ [R=301,L,NE,NC]
+RewriteRule ^lot/talerz\-dekoracyjny\-steninge\-slott\-sofia\-wiberg\-szwecja/?$ %{ENV:BASE}/lot/szklany-talerz-dekoracyjny-z-psem-steninge-slott-proj-sofia-wiberg-ser-251/ [R=301,L,NE,NC]
+RewriteRule ^lot/talerz\-kamionkowy\-brutalistyczny\-axella\-dania\-lata\-70/?$ %{ENV:BASE}/lot/talerz-kamionkowy-axella-o-surowej-fakturze-dania-ser-191/ [R=301,L,NE,NC]
+RewriteRule ^lot/talerz\-okolicznosciowy\-kaiser\-pfalzbau\-ludwigshafen\-niemcy\-1968/?$ %{ENV:BASE}/lot/porcelanowy-talerz-kaiser-z-widokiem-pfalzbau-w-ludwigshafen-dek-166/ [R=301,L,NE,NC]
+RewriteRule ^lot/vintage\-europaturm\-model\-frankfurt\-tv\-tower\-replica\-germany\-1970s/?$ %{ENV:BASE}/lot/metalowy-model-wiezy-telewizyjnej-europaturm-we-frankfurcie-dek-111/ [R=301,L,NE,NC]
+RewriteRule ^lot/vintage\-modular\-vinyl\-record\-holder\-zzg\-veritas\-poland\-1970s/?$ %{ENV:BASE}/lot/modulowy-stojak-na-plyty-zzg-veritas-w-kolorach-pomaranczowym-zoltym-akc-173-8/ [R=301,L,NE,NC]
+RewriteRule ^lot/waga\-kuchenna\-skladana\-soehnle\-bezowa/?$ %{ENV:BASE}/lot/bezowo-brazowa-skladana-waga-kuchenna-soehnle-do-zawieszenia-na-ser-211/ [R=301,L,NE,NC]
+RewriteRule ^lot/wazon\-optyczny\-bullet\-nr\-914\-rudolf\-schrotter\-sklo\-union\-rosice/?$ %{ENV:BASE}/lot/wazon-optyczny-bullet-nr-914-proj-rudolf-schroter-sklo-union-dek-148/ [R=301,L,NE,NC]
+RewriteRule ^lot/wazon\-soholm\-maria\-philippi\-seria\-nordlys\-dania\-lata\-60/?$ %{ENV:BASE}/lot/wazon-z-kamionki-sholm-seria-nordlys-proj-maria-philippi-dek-149/ [R=301,L,NE,NC]
+RewriteRule ^lot/wieszak\-brutalistyczny\-adam\-lozykowski\-szklo\-fusingowe/?$ %{ENV:BASE}/lot/wieszak-scienny-adama-lozykowskiego-ze-szkla-fusingowego-trzy-haczyki-akc-151/ [R=301,L,NE,NC]
+RewriteRule ^lot/zestaw\-krzesla\-lord\-yo\-stol\-lord\-yi\-philippe\-starck\-driade\-wlochy\-lata\-90/?$ %{ENV:BASE}/lot/cztery-krzesla-lord-yo-i-stol-lord-yi-proj-philippe-starck-dla-driade-meb-020/ [R=301,L,NE,NC]
+RewriteRule ^lot/zielona\-skarbonka\-mis/?$ %{ENV:BASE}/lot/zielona-plastikowa-skarbonka-w-ksztalcie-misia-z-kluczykiem-akc-198/ [R=301,L,NE,NC]
+RewriteRule ^lot/zielony\-stojak\-na\-plyty\-winylowe\-ksztalt\-l/?$ %{ENV:BASE}/lot/zielona-plastikowa-polka-na-plyty-winylowe-w-ksztalcie-litery-l-akc-201/ [R=301,L,NE,NC]
+RewriteRule ^lot/zielony\-stojak\-na\-plyty\-winylowe\-z\-przegrodkami/?$ %{ENV:BASE}/lot/stojak-na-plyty-z-przegrodkami-z-drutu-pokrytego-zielonym-tworzywem-akc-229/ [R=301,L,NE,NC]
+RewriteRule ^lot/zolty\-stojak\-plattofix\-na\-single\-niemcy\-lata\-70\-80/?$ %{ENV:BASE}/lot/zolty-stojak-plattofix-na-single-7-cali-z-drutu-pokrytego-tworzywem-akc-232/ [R=301,L,NE,NC]
+RewriteRule ^lot/taca\-worcester\-ware/?$ %{ENV:BASE}/lot/okragla-metalowa-taca-worcester-ware-w-kwiaty-lata-70-ser-287/ [R=301,L,NE,NC]
+RewriteRule ^meble/?$ %{ENV:BASE}/kolekcja/?kat=meble [R=301,L,NE,NC]
+RewriteRule ^oswietlenie/?$ %{ENV:BASE}/kolekcja/?kat=oswietlenie [R=301,L,NE,NC]
+RewriteRule ^dodatki/?$ %{ENV:BASE}/kolekcja/?kat=dodatki [R=301,L,NE,NC]
+RewriteRule ^archiwum/?$ %{ENV:BASE}/kolekcja/archiwum/ [R=301,L,NE,NC]
+RewriteRule ^o\-nas/?$ %{ENV:BASE}/nasza-opowiesc/ [R=301,L,NE,NC]
+RewriteRule ^kontakt/?$ %{ENV:BASE}/#kontakt [R=301,L,NE,NC]
+RewriteRule ^dostawa/?$ %{ENV:BASE}/dostawa-i-zwroty/ [R=301,L,NE,NC]
+RewriteRule ^odstapienie\-od\-umowy/?$ %{ENV:BASE}/zwroty/ [R=301,L,NE,NC]
+RewriteRule ^cookies/?$ %{ENV:BASE}/polityka-prywatnosci/ [R=301,L,NE,NC]
+RewriteRule ^katalog/?$ %{ENV:BASE}/kolekcja/ [R=301,L,NE,NC]
+RewriteRule ^koszyk/?$ %{ENV:BASE}/kolekcja/ [R=301,L,NE,NC]
+RewriteRule ^dziennik/energy\-light\-slamp/?$ %{ENV:BASE}/dziennik/ [R=301,L,NE,NC]
+RewriteRule ^dziennik/fat\-lava\-pan\-leuchten/?$ %{ENV:BASE}/dziennik/ [R=301,L,NE,NC]
+RewriteRule ^dziennik/sloy\-kasia\-sobala/?$ %{ENV:BASE}/dziennik/ [R=301,L,NE,NC]
+RewriteRule ^pages/about\-us/?$ %{ENV:BASE}/nasza-opowiesc/ [R=301,L,NE,NC]
+RewriteRule ^pages/contact\-us/?$ %{ENV:BASE}/#kontakt [R=301,L,NE,NC]
+RewriteRule ^pages/faq/?$ %{ENV:BASE}/pytania/ [R=301,L,NE,NC]
+RewriteRule ^pages/regulations\-of\-the\-sloy\-online\-store/?$ %{ENV:BASE}/regulamin/ [R=301,L,NE,NC]
+RewriteRule ^pages/information\-on\-the\-protection\-of\-personal\-data\-gdpr/?$ %{ENV:BASE}/polityka-prywatnosci/ [R=301,L,NE,NC]
+RewriteRule ^pages/personal\-data\-requests/?$ %{ENV:BASE}/polityka-prywatnosci/ [R=301,L,NE,NC]
+RewriteRule ^pages/wnioski\-rodo\-o\-prywatnosc/?$ %{ENV:BASE}/polityka-prywatnosci/ [R=301,L,NE,NC]
+RewriteRule ^pages/informacion\-on\-the\-use\-of\-cookies/?$ %{ENV:BASE}/polityka-prywatnosci/ [R=301,L,NE,NC]
+RewriteRule ^pages/withdrawal\-form/?$ %{ENV:BASE}/zwroty/ [R=301,L,NE,NC]
+RewriteRule ^policies/terms\-of\-service/?$ %{ENV:BASE}/regulamin/ [R=301,L,NE,NC]
+RewriteRule ^policies/privacy\-policy/?$ %{ENV:BASE}/polityka-prywatnosci/ [R=301,L,NE,NC]
+RewriteRule ^policies/refund\-policy/?$ %{ENV:BASE}/zwroty/ [R=301,L,NE,NC]
+RewriteRule ^policies/shipping\-policy/?$ %{ENV:BASE}/dostawa-i-zwroty/ [R=301,L,NE,NC]
+RewriteRule ^policies/contact\-information/?$ %{ENV:BASE}/#kontakt [R=301,L,NE,NC]
+RewriteRule ^blogs/?$ %{ENV:BASE}/dziennik/ [R=301,L,NE,NC]
+RewriteRule ^collections/lighting/?$ %{ENV:BASE}/kolekcja/?kat=oswietlenie [R=301,L,NE,NC]
+RewriteRule ^collections/furniture/?$ %{ENV:BASE}/kolekcja/?kat=meble [R=301,L,NE,NC]
+RewriteRule ^collections/objects/?$ %{ENV:BASE}/kolekcja/?kat=dodatki [R=301,L,NE,NC]
+RewriteRule ^collections/?$ %{ENV:BASE}/kolekcja/ [R=301,L,NE,NC]
+RewriteRule ^collections/all/?$ %{ENV:BASE}/kolekcja/ [R=301,L,NE,NC]
+RewriteRule ^en/pages/about\-us/?$ %{ENV:BASE}/en/nasza-opowiesc/ [R=301,L,NE,NC]
+RewriteRule ^en/pages/contact\-us/?$ %{ENV:BASE}/en/#kontakt [R=301,L,NE,NC]
+RewriteRule ^en/pages/faq/?$ %{ENV:BASE}/en/pytania/ [R=301,L,NE,NC]
+RewriteRule ^en/pages/regulations\-of\-the\-sloy\-online\-store/?$ %{ENV:BASE}/en/regulamin/ [R=301,L,NE,NC]
+RewriteRule ^en/pages/information\-on\-the\-protection\-of\-personal\-data\-gdpr/?$ %{ENV:BASE}/en/polityka-prywatnosci/ [R=301,L,NE,NC]
+RewriteRule ^en/pages/personal\-data\-requests/?$ %{ENV:BASE}/en/polityka-prywatnosci/ [R=301,L,NE,NC]
+RewriteRule ^en/pages/wnioski\-rodo\-o\-prywatnosc/?$ %{ENV:BASE}/en/polityka-prywatnosci/ [R=301,L,NE,NC]
+RewriteRule ^en/pages/informacion\-on\-the\-use\-of\-cookies/?$ %{ENV:BASE}/en/polityka-prywatnosci/ [R=301,L,NE,NC]
+RewriteRule ^en/pages/withdrawal\-form/?$ %{ENV:BASE}/en/zwroty/ [R=301,L,NE,NC]
+RewriteRule ^en/policies/terms\-of\-service/?$ %{ENV:BASE}/en/regulamin/ [R=301,L,NE,NC]
+RewriteRule ^en/policies/privacy\-policy/?$ %{ENV:BASE}/en/polityka-prywatnosci/ [R=301,L,NE,NC]
+RewriteRule ^en/policies/refund\-policy/?$ %{ENV:BASE}/en/zwroty/ [R=301,L,NE,NC]
+RewriteRule ^en/policies/shipping\-policy/?$ %{ENV:BASE}/en/dostawa-i-zwroty/ [R=301,L,NE,NC]
+RewriteRule ^en/policies/contact\-information/?$ %{ENV:BASE}/en/#kontakt [R=301,L,NE,NC]
+RewriteRule ^en/blogs/?$ %{ENV:BASE}/en/dziennik/ [R=301,L,NE,NC]
+RewriteRule ^en/collections/lighting/?$ %{ENV:BASE}/en/kolekcja/?kat=oswietlenie [R=301,L,NE,NC]
+RewriteRule ^en/collections/furniture/?$ %{ENV:BASE}/en/kolekcja/?kat=meble [R=301,L,NE,NC]
+RewriteRule ^en/collections/objects/?$ %{ENV:BASE}/en/kolekcja/?kat=dodatki [R=301,L,NE,NC]
+RewriteRule ^en/collections/?$ %{ENV:BASE}/en/kolekcja/ [R=301,L,NE,NC]
+RewriteRule ^en/collections/all/?$ %{ENV:BASE}/en/kolekcja/ [R=301,L,NE,NC]
+RewriteRule ^search/?$ %{ENV:BASE}/kolekcja/ [R=301,L,NE,NC]
+RewriteRule ^cart/?$ %{ENV:BASE}/kolekcja/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/2\-kinkiety\-ceramiczne\-pan\-leuchten\-fat\-lava\-lata\-70/?$ %{ENV:BASE}/lot/para-ceramicznych-kinkietow-pan-leuchten-ze-szkliwem-fat-lava-lmp-110/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/2\-kinkiety\-ceramiczne\-pan\-leuchten\-fat\-lava\-lata\-70/?$ %{ENV:BASE}/en/lot/pair-of-pan-leuchten-fat-lava-ceramic-wall-lights-lmp-110/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/2\-kinkiety\-lumina\-emi\-tommaso\-cimini\-wlochy\-lata\-80/?$ %{ENV:BASE}/lot/para-niebieskich-kinkietow-lumina-emi-proj-tommaso-cimini-lmp-086/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/2\-kinkiety\-lumina\-emi\-tommaso\-cimini\-wlochy\-lata\-80/?$ %{ENV:BASE}/en/lot/pair-of-blue-lumina-emi-wall-lights-by-tommaso-cimini-lmp-086/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/azurowa\-patera\-ceramiczna\-vallauris\-francja\-lata\-50/?$ %{ENV:BASE}/lot/azurowa-ceramiczna-patera-z-vallauris-szmaragdowe-szkliwo-ser-167/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/azurowa\-patera\-ceramiczna\-vallauris\-francja\-lata\-50/?$ %{ENV:BASE}/en/lot/openwork-vallauris-ceramic-platter-emerald-glaze-ser-167/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/bialo\-szary\-kinkiet\-ceramiczny\-ufo\-pan\-leuchten\-niemcy\-lata\-70/?$ %{ENV:BASE}/lot/kinkiet-ceramiczny-ufo-pan-leuchten-bialo-szary-lmp-029/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/bialo\-szary\-kinkiet\-ceramiczny\-ufo\-pan\-leuchten\-niemcy\-lata\-70/?$ %{ENV:BASE}/en/lot/pan-leuchten-ceramic-ufo-wall-light-white-and-grey-lmp-029/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/brutalistyczna\-plaskorzezba\-dantoft\-dunska\-rzezba\-ze\-szkla\-i\-metalu/?$ %{ENV:BASE}/lot/brutalistyczna-plaskorzezba-scienna-dantoft-ze-szkla-i-metalu-dek-120/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/brutalistyczna\-plaskorzezba\-dantoft\-dunska\-rzezba\-ze\-szkla\-i\-metalu/?$ %{ENV:BASE}/en/lot/brutalist-dantoft-wall-relief-in-glass-and-metal-dek-120/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/brutalistyczny\-swiecznik\-fat\-lava\-na\-5\-swiec\-niemcy\-lata\-70/?$ %{ENV:BASE}/lot/brutalistyczny-ceramiczny-swiecznik-fat-lava-na-piec-swiec-czarno-dek-100/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/brutalistyczny\-swiecznik\-fat\-lava\-na\-5\-swiec\-niemcy\-lata\-70/?$ %{ENV:BASE}/en/lot/brutalist-ceramic-fat-lava-candle-holder-for-five-candles-black-and-dek-100/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/czerwona\-lampka\-artemide\-microlight\-ernesto\-gismondi/?$ %{ENV:BASE}/lot/czerwona-lampka-biurkowa-artemide-microlight-proj-ernesto-gismondi-lmp-097/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/czerwona\-lampka\-artemide\-microlight\-ernesto\-gismondi/?$ %{ENV:BASE}/en/lot/red-artemide-microlight-desk-lamp-by-ernesto-gismondi-lmp-097/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/czerwona\-skarbonka\-mis/?$ %{ENV:BASE}/lot/czerwony-plastikowy-mis-skarbonka-z-kluczykiem-akc-199/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/czerwona\-skarbonka\-mis/?$ %{ENV:BASE}/en/lot/red-plastic-teddy-bear-coin-bank-with-key-akc-199/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/czerwony\-stojak\-na\-plyty\-winylowe\-ksztalt\-l/?$ %{ENV:BASE}/lot/czerwony-plastikowy-stojak-na-plyty-winylowe-w-ksztalcie-litery-l-akc-196/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/czerwony\-stojak\-na\-plyty\-winylowe\-ksztalt\-l/?$ %{ENV:BASE}/en/lot/red-plastic-l-shaped-vinyl-record-holder-akc-196/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/fob\-sosnowiec\-dog\-tray\-poland\-1970s\-1980s/?$ %{ENV:BASE}/lot/taca-z-psami-fob-sosnowiec-znaczki-proj-janusz-grabianski-ser-135/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/fob\-sosnowiec\-dog\-tray\-poland\-1970s\-1980s/?$ %{ENV:BASE}/en/lot/fob-sosnowiec-dog-tray-with-stamps-designed-by-janusz-grabianski-ser-135/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/fotel\-zen\-claude\-brisson\-ligne\-roset\-francja\-1984/?$ %{ENV:BASE}/lot/niebieski-fotel-ligne-roset-zen-proj-claude-brisson-meb-068/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/fotel\-zen\-claude\-brisson\-ligne\-roset\-francja\-1984/?$ %{ENV:BASE}/en/lot/blue-ligne-roset-zen-armchair-by-claude-brisson-meb-068/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/fotel\-zen\-claude\-brisson\-ligne\-roset\-francja\-lata\-80/?$ %{ENV:BASE}/lot/pomaranczowy-fotel-zen-proj-claude-brisson-dla-ligne-roset-meb-067/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/fotel\-zen\-claude\-brisson\-ligne\-roset\-francja\-lata\-80/?$ %{ENV:BASE}/en/lot/orange-zen-lounge-chair-by-claude-brisson-for-ligne-roset-meb-067/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/fotele\-hestra\-tord\-bjorklund\-ikea\-postmodernizm\-1991/?$ %{ENV:BASE}/lot/para-skladanych-foteli-ikea-hestra-proj-tord-bjorklund-meb-084/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/fotele\-hestra\-tord\-bjorklund\-ikea\-postmodernizm\-1991/?$ %{ENV:BASE}/en/lot/pair-of-folding-ikea-hestra-lounge-chairs-by-tord-bjorklund-meb-084/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/kinkiet\-ceramiczny\-hustadt\-leuchten\-fat\-lava\-lata\-70/?$ %{ENV:BASE}/lot/ceramiczny-kinkiet-fat-lava-hustadt-leuchten-lmp-261/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/kinkiet\-ceramiczny\-hustadt\-leuchten\-fat\-lava\-lata\-70/?$ %{ENV:BASE}/en/lot/hustadt-leuchten-fat-lava-ceramic-wall-light-lmp-261/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/kinkiet\-ceramiczny\-lampa\-ufo\-pan\-leuchten\-lata\-70/?$ %{ENV:BASE}/lot/bialy-ceramiczny-kinkiet-ufo-pan-leuchten-lmp-216/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/kinkiet\-ceramiczny\-lampa\-ufo\-pan\-leuchten\-lata\-70/?$ %{ENV:BASE}/en/lot/pan-leuchten-white-ceramic-ufo-wall-light-lmp-216/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/kinkiet\-ceramiczny\-pan\-leuchten\-fat\-lava\-new\-old\-stock/?$ %{ENV:BASE}/lot/kinkiet-ceramiczny-fat-lava-pan-leuchten-lmp-077/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/kinkiet\-ceramiczny\-pan\-leuchten\-fat\-lava\-new\-old\-stock/?$ %{ENV:BASE}/en/lot/pan-leuchten-fat-lava-ceramic-wall-light-lmp-077/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampa\-biurkowa\-elidus\-hans\-agne\-jakobsson\-szwecja\-lata\-70/?$ %{ENV:BASE}/lot/brazowa-lampa-biurkowa-elidus-proj-hans-agne-jakobsson-lmp-253/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampa\-biurkowa\-elidus\-hans\-agne\-jakobsson\-szwecja\-lata\-70/?$ %{ENV:BASE}/en/lot/brown-elidus-desk-lamp-designed-by-hans-agne-jakobsson-lmp-253/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampa\-biurkowa\-haba\-szlaban\-kolejowy\-niemcy\-lata\-90/?$ %{ENV:BASE}/lot/lampa-biurkowa-haba-signal-w-ksztalcie-szlabanu-kolejowego-lmp-037/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampa\-biurkowa\-haba\-szlaban\-kolejowy\-niemcy\-lata\-90/?$ %{ENV:BASE}/en/lot/haba-signal-desk-lamp-shaped-like-a-railway-crossing-barrier-lmp-037/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampa\-podlogowa\-ettore\-sottsass\-id\-s\-zumtobel\-staff\-austria\-1987/?$ %{ENV:BASE}/lot/biala-lampa-podlogowa-zumtobel-staff-id-s-proj-ettore-sottsass-lmp-034/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampa\-podlogowa\-ettore\-sottsass\-id\-s\-zumtobel\-staff\-austria\-1987/?$ %{ENV:BASE}/en/lot/white-zumtobel-staff-id-s-floor-lamp-by-ettore-sottsass-lmp-034/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampa\-podlogowa\-luigi\-colani\-wofi\-leuchten\-space\-age\-lata\-70/?$ %{ENV:BASE}/kolekcja/?kat=oswietlenie [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampa\-podlogowa\-luigi\-colani\-wofi\-leuchten\-space\-age\-lata\-70/?$ %{ENV:BASE}/en/kolekcja/?kat=oswietlenie [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampa\-podlogowa\-mis\-messow\-niebieska\-lata\-80/?$ %{ENV:BASE}/lot/niebieska-lampa-podlogowa-messow-w-ksztalcie-misia-lmp-215/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampa\-podlogowa\-mis\-messow\-niebieska\-lata\-80/?$ %{ENV:BASE}/en/lot/blue-messow-bear-floor-lamp-lmp-215/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampa\-podlogowa\-mis\-messow\-zielona\-lata\-80/?$ %{ENV:BASE}/lot/zielona-lampa-podlogowa-w-ksztalcie-misia-messow-73-cm-lmp-078/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampa\-podlogowa\-mis\-messow\-zielona\-lata\-80/?$ %{ENV:BASE}/en/lot/green-messow-bear-shaped-floor-lamp-73-cm-lmp-078/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampa\-podlogowa\-richard\-sapper\-tizio\-terra\-artemide\-wlochy\-1972/?$ %{ENV:BASE}/lot/lampa-podlogowa-artemide-tizio-terra-proj-richard-sapper-lmp-013/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampa\-podlogowa\-richard\-sapper\-tizio\-terra\-artemide\-wlochy\-1972/?$ %{ENV:BASE}/en/lot/artemide-tizio-terra-floor-lamp-by-richard-sapper-lmp-013/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampa\-stolowa\-energy\-light\-samuel\-parker\-slamp\-wlochy/?$ %{ENV:BASE}/lot/lampa-stolowa-slamp-energy-light-proj-samuel-parker-lmp-123/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampa\-stolowa\-energy\-light\-samuel\-parker\-slamp\-wlochy/?$ %{ENV:BASE}/en/lot/slamp-energy-light-table-lamp-by-samuel-parker-lmp-123/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampa\-stolowa\-kot\-z\-klebkiem\-welny\-heico\-niemcy\-lata\-80/?$ %{ENV:BASE}/lot/lampka-heico-w-ksztalcie-kremowego-kota-z-niebieskim-klebkiem-welny-lmp-146/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampa\-stolowa\-kot\-z\-klebkiem\-welny\-heico\-niemcy\-lata\-80/?$ %{ENV:BASE}/en/lot/heico-lamp-shaped-like-a-cream-kitten-with-a-blue-ball-of-yarn-lmp-146/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampka\-heico\-w\-ksztalcie\-krowy\-niemcy\-lata\-80/?$ %{ENV:BASE}/lot/lampka-nocna-heico-w-ksztalcie-krowy-z-dzwonkiem-i-niebieskimi-latami-lmp-137/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampka\-heico\-w\-ksztalcie\-krowy\-niemcy\-lata\-80/?$ %{ENV:BASE}/en/lot/vintage-heico-cow-night-light-with-a-bell-and-blue-patches-lmp-137/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampka\-nocna\-heico\-w\-ksztalcie\-misia\-niemcy\-lata\-80/?$ %{ENV:BASE}/lot/pomaranczowa-lampka-nocna-heico-w-ksztalcie-misia-lmp-072/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampka\-nocna\-heico\-w\-ksztalcie\-misia\-niemcy\-lata\-80/?$ %{ENV:BASE}/en/lot/orange-heico-bear-night-light-lmp-072/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampka\-nocna\-mis\-heico\-pomaranczowa\-lata\-80/?$ %{ENV:BASE}/lot/mis-heico-swiecacy-na-pomaranczowo-lampka-stolowa-29-cm-lmp-182/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampka\-nocna\-mis\-heico\-pomaranczowa\-lata\-80/?$ %{ENV:BASE}/en/lot/heico-bear-glowing-orange-29-cm-table-lamp-lmp-182/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/lampka\-nocna\-mis\-messow\-zielona\-lata\-80/?$ %{ENV:BASE}/lot/zielona-lampka-messow-w-ksztalcie-misia-zelka-lmp-214/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/lampka\-nocna\-mis\-messow\-zielona\-lata\-80/?$ %{ENV:BASE}/en/lot/green-messow-gummy-bear-lamp-lmp-214/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/messow\-blue\-gummy\-bear\-floor\-lamp\-1970s\-germany/?$ %{ENV:BASE}/lot/niebieska-lampa-podlogowa-messow-w-ksztalcie-misia-zelka-wys-73-cm-lmp-022/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/messow\-blue\-gummy\-bear\-floor\-lamp\-1970s\-germany/?$ %{ENV:BASE}/en/lot/giant-blue-messow-gummy-bear-floor-lamp-73-cm-tall-lmp-022/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/metalowy\-model\-wiezy\-ostankino\-moskwa\-lata\-70/?$ %{ENV:BASE}/lot/radziecki-metalowy-model-wiezy-ostankino-na-kamiennej-podstawie-dek-119/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/metalowy\-model\-wiezy\-ostankino\-moskwa\-lata\-70/?$ %{ENV:BASE}/en/lot/soviet-metal-model-of-the-ostankino-tower-on-a-stone-base-dek-119/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/miedziane\-podstawki\-picasso\-twarz\-pokoju\-polska\-lata\-70/?$ %{ENV:BASE}/lot/szesc-miedzianych-podstawek-z-obliczem-pokoju-picassa-spoldzielnia-ser-202/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/miedziane\-podstawki\-picasso\-twarz\-pokoju\-polska\-lata\-70/?$ %{ENV:BASE}/en/lot/six-copper-coasters-with-picassos-face-of-peace-spoldzielnia-warta-ser-202/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/misa\-ceramiczna\-knabstrup\-dania\-lata\-70/?$ %{ENV:BASE}/lot/misa-ceramiczna-knabstrup-z-czerwonym-szkliwem-dania-lata-70-ser-189/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/misa\-ceramiczna\-knabstrup\-dania\-lata\-70/?$ %{ENV:BASE}/en/lot/knabstrup-ceramic-bowl-with-red-glaze-denmark-1970s-ser-189/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/niebieska\-lampka\-artemide\-microlight\-ernesto\-gismondi/?$ %{ENV:BASE}/lot/niebieska-lampka-artemide-microlight-w-oryginalnym-pudelku-proj-lmp-059/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/niebieska\-lampka\-artemide\-microlight\-ernesto\-gismondi/?$ %{ENV:BASE}/en/lot/blue-artemide-microlight-desk-lamp-by-ernesto-gismondi-in-its-lmp-059/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/niebieski\-kinkiet\-belid\-szwecja/?$ %{ENV:BASE}/lot/niebieski-metalowy-kinkiet-belid-z-kremowa-kratka-lmp-264/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/niebieski\-kinkiet\-belid\-szwecja/?$ %{ENV:BASE}/en/lot/blue-belid-metal-wall-light-with-a-cream-grille-lmp-264/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/organizer\-na\-biurko\-herlitz\-big\-butler\-niemcy\-lata\-80\-90/?$ %{ENV:BASE}/lot/zielony-organizer-na-biurko-herlitz-big-butler-akc-136/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/organizer\-na\-biurko\-herlitz\-big\-butler\-niemcy\-lata\-80\-90/?$ %{ENV:BASE}/en/lot/green-herlitz-big-butler-desk-organiser-akc-136/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/para\-lamp\-louis\-poulsen\-unispot\-dania\-lata\-70/?$ %{ENV:BASE}/lot/para-lamp-sufitowych-louis-poulsen-unispot-zolto-czarne-proj-przyp-lmp-267/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/para\-lamp\-louis\-poulsen\-unispot\-dania\-lata\-70/?$ %{ENV:BASE}/en/lot/pair-of-yellow-and-black-louis-poulsen-unispot-ceiling-lamps-lmp-267/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/pomaranczowa\-lampka\-artemide\-microlight\-ernesto\-gismondi/?$ %{ENV:BASE}/lot/pomaranczowa-lampka-biurkowa-artemide-microlight-proj-ernesto-gismondi-lmp-012/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/pomaranczowa\-lampka\-artemide\-microlight\-ernesto\-gismondi/?$ %{ENV:BASE}/en/lot/orange-artemide-microlight-desk-lamp-by-ernesto-gismondi-lmp-012/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/pomaranczowa\-skarbonka\-mis/?$ %{ENV:BASE}/lot/pomaranczowa-plastikowa-skarbonka-w-ksztalcie-misia-z-kluczykiem-akc-200/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/pomaranczowa\-skarbonka\-mis/?$ %{ENV:BASE}/en/lot/orange-plastic-teddy-bear-money-box-with-key-akc-200/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/pomaranczowy\-stojak\-na\-plyty\-winylowe\-ksztalt\-l/?$ %{ENV:BASE}/lot/pomaranczowy-plastikowy-uchwyt-scienny-na-plyty-winylowe-w-ksztalcie-akc-197/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/pomaranczowy\-stojak\-na\-plyty\-winylowe\-ksztalt\-l/?$ %{ENV:BASE}/en/lot/orange-plastic-l-shaped-wall-mounted-vinyl-record-holder-akc-197/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/pomaranczowy\-zestaw\-tacek\-deserowych\-polska\-1973/?$ %{ENV:BASE}/lot/pomaranczowy-zestaw-tacek-deserowych-z-chemicznej-spoldzielni-pracy-w-ser-179/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/pomaranczowy\-zestaw\-tacek\-deserowych\-polska\-1973/?$ %{ENV:BASE}/en/lot/orange-plastic-dessert-tray-set-by-the-lukow-cooperative-poland-1973-ser-179/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/popielniczka\-fat\-lava\-ze\-szklem\-spekanym\-niemcy\-lata\-60/?$ %{ENV:BASE}/lot/ceramiczna-popielniczka-fat-lava-z-czerwonym-brazowym-miodowym-i-dek-133/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/popielniczka\-fat\-lava\-ze\-szklem\-spekanym\-niemcy\-lata\-60/?$ %{ENV:BASE}/en/lot/west-german-fat-lava-ceramic-ashtray-with-red-brown-honey-and-celadon-dek-133/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/popielniczka\-pamiatka\-z\-chicago\-usa\-lata\-70/?$ %{ENV:BASE}/lot/ceramiczna-popielniczka-pamiatka-z-chicago-z-nadrukiem-ohare-john-dek-250/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/popielniczka\-pamiatka\-z\-chicago\-usa\-lata\-70/?$ %{ENV:BASE}/en/lot/chicago-souvenir-ceramic-ashtray-printed-with-ohare-the-john-hancock-dek-250/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/pottestuen\-keramik\-desk\-organizer\-frederikshavn\-denmark\-1960s/?$ %{ENV:BASE}/lot/niebieski-ceramiczny-organizer-na-biurko-pottestuen-keramik-dek-150/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/pottestuen\-keramik\-desk\-organizer\-frederikshavn\-denmark\-1960s/?$ %{ENV:BASE}/en/lot/blue-pottestuen-keramik-ceramic-desk-organiser-dek-150/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/prazkowany\-dunski\-klosz\-ceramiczny\-lata\-60/?$ %{ENV:BASE}/lot/prazkowany-ceramiczny-klosz-z-czarnymi-wypustkami-dania-lata-60-lmp-132/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/prazkowany\-dunski\-klosz\-ceramiczny\-lata\-60/?$ %{ENV:BASE}/en/lot/ribbed-danish-ceramic-lampshade-with-black-studs-1960s-lmp-132/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/pufa\-sushi\-donut\-edward\-van\-vliet\-moroso\-blue\-edition/?$ %{ENV:BASE}/lot/pufa-moroso-sushi-donut-blue-edition-proj-edward-van-vliet-meb-066/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/pufa\-sushi\-donut\-edward\-van\-vliet\-moroso\-blue\-edition/?$ %{ENV:BASE}/en/lot/moroso-sushi-donut-pouf-blue-edition-by-edward-van-vliet-meb-066/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/siedzisko\-lowland\-patricia\-urquiola\-moroso\-wlochy\-lata\-2000/?$ %{ENV:BASE}/lot/siedzisko-lowland-proj-patricia-urquiola-dla-moroso-meb-104/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/siedzisko\-lowland\-patricia\-urquiola\-moroso\-wlochy\-lata\-2000/?$ %{ENV:BASE}/en/lot/moroso-lowland-seat-by-patricia-urquiola-meb-104/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/skarbonka\-skotten\-czerwona\-stig\-lindberg\-szwecja\-1961/?$ %{ENV:BASE}/lot/czerwona-skarbonka-skotten-w-ksztalcie-szkockiego-teriera-proj-stig-akc-222/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/skarbonka\-skotten\-czerwona\-stig\-lindberg\-szwecja\-1961/?$ %{ENV:BASE}/en/lot/red-skotten-scottish-terrier-money-box-by-stig-lindberg-akc-222/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/skarbonka\-skotten\-niebieska\-stig\-lindberg\-szwecja\-1961/?$ %{ENV:BASE}/lot/niebieska-skarbonka-bankowa-skotten-stiga-lindberga-dla-handelsbanken-akc-223/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/skarbonka\-skotten\-niebieska\-stig\-lindberg\-szwecja\-1961/?$ %{ENV:BASE}/en/lot/blue-skotten-piggy-bank-by-stig-lindberg-for-handelsbanken-akc-223/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/sofa\-veranda\-vico\-magistretti\-cassina\-wlochy\-1983/?$ %{ENV:BASE}/lot/czerwona-sofa-dwuosobowa-cassina-veranda-proj-vico-magistretti-meb-003/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/sofa\-veranda\-vico\-magistretti\-cassina\-wlochy\-1983/?$ %{ENV:BASE}/en/lot/red-cassina-veranda-two-seater-sofa-by-vico-magistretti-meb-003/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/sofa\-vico\-magistretti\-veranda\-3\-osobowa\-cassina\-wlochy\-1984/?$ %{ENV:BASE}/lot/niebieska-trzyosobowa-sofa-cassina-veranda-proj-vico-magistretti-meb-060/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/sofa\-vico\-magistretti\-veranda\-3\-osobowa\-cassina\-wlochy\-1984/?$ %{ENV:BASE}/en/lot/blue-cassina-veranda-three-seater-sofa-by-vico-magistretti-meb-060/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/sofa\-vico\-magistretti\-veranda\-portovenere\-cassina\-wlochy\-1989/?$ %{ENV:BASE}/lot/malinowa-sofa-cassina-portovenere-proj-vico-magistretti-meb-105/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/sofa\-vico\-magistretti\-veranda\-portovenere\-cassina\-wlochy\-1989/?$ %{ENV:BASE}/en/lot/raspberry-cassina-portovenere-sofa-by-vico-magistretti-meb-105/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/stojak\-na\-plyty\-winylowe\-drewniana\-podstawa\-czerwony/?$ %{ENV:BASE}/lot/stojak-na-plyty-winylowe-z-drutu-pokrytego-czerwonym-tworzywem-na-akc-231/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/stojak\-na\-plyty\-winylowe\-drewniana\-podstawa\-czerwony/?$ %{ENV:BASE}/en/lot/vinyl-record-rack-in-red-plastic-coated-wire-on-a-wooden-base-akc-231/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/stojak\-na\-plyty\-winylowe\-odeon\-szwecja\-lata\-60\-70/?$ %{ENV:BASE}/lot/szwedzki-stojak-na-plyty-odeon-z-drewniana-podstawa-i-drutami-w-akc-221/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/stojak\-na\-plyty\-winylowe\-odeon\-szwecja\-lata\-60\-70/?$ %{ENV:BASE}/en/lot/swedish-odeon-record-rack-with-a-wooden-base-and-textile-wrapped-wire-akc-221/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/stolik\-kawowy\-albert\-busch\-alburette\-niemcy\-lata\-60/?$ %{ENV:BASE}/lot/stolik-alburette-czarny-szklany-blat-ze-wzorem-mosiezna-listwa-meb-093/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/stolik\-kawowy\-albert\-busch\-alburette\-niemcy\-lata\-60/?$ %{ENV:BASE}/en/lot/alburette-table-with-a-patterned-black-glass-top-brass-trim-and-meb-093/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/stolik\-kawowy\-albert\-busch\-alburette\-wzor\-lisci\-niemcy\-lata\-60/?$ %{ENV:BASE}/lot/stolik-kawowy-alburette-ze-zlotymi-liscmi-albert-busch-meb-094/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/stolik\-kawowy\-albert\-busch\-alburette\-wzor\-lisci\-niemcy\-lata\-60/?$ %{ENV:BASE}/en/lot/alburette-coffee-table-with-gold-leaf-motifs-by-albert-busch-meb-094/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/stolik\-kawowy\-waterfall\-fredrikson\-stallard\-driade/?$ %{ENV:BASE}/lot/niebieski-stolik-kawowy-waterfall-fredrikson-stallard-dla-driade-meb-142/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/stolik\-kawowy\-waterfall\-fredrikson\-stallard\-driade/?$ %{ENV:BASE}/en/lot/blue-waterfall-coffee-table-by-fredrikson-stallard-for-driade-meb-142/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/swiecznik\-erik\-hoglund\-bo\-svensk\-szwecja\-lata\-60/?$ %{ENV:BASE}/lot/swiecznik-na-cztery-swiece-z-bursztynowym-szklem-na-drewnianej-arch-dek-003/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/swiecznik\-erik\-hoglund\-bo\-svensk\-szwecja\-lata\-60/?$ %{ENV:BASE}/en/lot/four-candle-holder-with-amber-glass-shades-on-a-wooden-base-arch-dek-003/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/taca\-psychodeliczna\-elite\-trays\-wielka\-brytania\-lata\-70\-80/?$ %{ENV:BASE}/lot/psychodeliczna-metalowa-taca-elite-trays-pomarancz-i-fiolet-ser-219/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/taca\-psychodeliczna\-elite\-trays\-wielka\-brytania\-lata\-70\-80/?$ %{ENV:BASE}/en/lot/psychedelic-elite-trays-metal-tray-orange-and-purple-ser-219/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/talerz\-dekoracyjny\-steninge\-slott\-sofia\-wiberg\-szwecja/?$ %{ENV:BASE}/lot/szklany-talerz-dekoracyjny-z-psem-steninge-slott-proj-sofia-wiberg-ser-251/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/talerz\-dekoracyjny\-steninge\-slott\-sofia\-wiberg\-szwecja/?$ %{ENV:BASE}/en/lot/steninge-slott-decorative-glass-dog-plate-by-sofia-wiberg-ser-251/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/talerz\-kamionkowy\-brutalistyczny\-axella\-dania\-lata\-70/?$ %{ENV:BASE}/lot/talerz-kamionkowy-axella-o-surowej-fakturze-dania-ser-191/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/talerz\-kamionkowy\-brutalistyczny\-axella\-dania\-lata\-70/?$ %{ENV:BASE}/en/lot/axella-stoneware-plate-with-a-raw-texture-denmark-ser-191/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/talerz\-okolicznosciowy\-kaiser\-pfalzbau\-ludwigshafen\-niemcy\-1968/?$ %{ENV:BASE}/lot/porcelanowy-talerz-kaiser-z-widokiem-pfalzbau-w-ludwigshafen-dek-166/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/talerz\-okolicznosciowy\-kaiser\-pfalzbau\-ludwigshafen\-niemcy\-1968/?$ %{ENV:BASE}/en/lot/kaiser-porcelain-plate-with-a-view-of-the-pfalzbau-in-ludwigshafen-dek-166/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/vintage\-europaturm\-model\-frankfurt\-tv\-tower\-replica\-germany\-1970s/?$ %{ENV:BASE}/lot/metalowy-model-wiezy-telewizyjnej-europaturm-we-frankfurcie-dek-111/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/vintage\-europaturm\-model\-frankfurt\-tv\-tower\-replica\-germany\-1970s/?$ %{ENV:BASE}/en/lot/metal-model-of-the-europaturm-tv-tower-in-frankfurt-dek-111/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/vintage\-modular\-vinyl\-record\-holder\-zzg\-veritas\-poland\-1970s/?$ %{ENV:BASE}/lot/modulowy-stojak-na-plyty-zzg-veritas-w-kolorach-pomaranczowym-zoltym-akc-173-8/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/vintage\-modular\-vinyl\-record\-holder\-zzg\-veritas\-poland\-1970s/?$ %{ENV:BASE}/en/lot/zzg-veritas-modular-record-stand-in-orange-yellow-green-white-and-akc-173-8/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/waga\-kuchenna\-skladana\-soehnle\-bezowa/?$ %{ENV:BASE}/lot/bezowo-brazowa-skladana-waga-kuchenna-soehnle-do-zawieszenia-na-ser-211/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/waga\-kuchenna\-skladana\-soehnle\-bezowa/?$ %{ENV:BASE}/en/lot/beige-and-brown-folding-soehnle-kitchen-scale-for-wall-mounting-ser-211/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/wazon\-optyczny\-bullet\-nr\-914\-rudolf\-schrotter\-sklo\-union\-rosice/?$ %{ENV:BASE}/lot/wazon-optyczny-bullet-nr-914-proj-rudolf-schroter-sklo-union-dek-148/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/wazon\-optyczny\-bullet\-nr\-914\-rudolf\-schrotter\-sklo\-union\-rosice/?$ %{ENV:BASE}/en/lot/bullet-optical-glass-vase-no-914-by-rudolf-schroter-sklo-union-dek-148/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/wazon\-soholm\-maria\-philippi\-seria\-nordlys\-dania\-lata\-60/?$ %{ENV:BASE}/lot/wazon-z-kamionki-sholm-seria-nordlys-proj-maria-philippi-dek-149/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/wazon\-soholm\-maria\-philippi\-seria\-nordlys\-dania\-lata\-60/?$ %{ENV:BASE}/en/lot/sholm-nordlys-stoneware-vase-by-maria-philippi-dek-149/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/wieszak\-brutalistyczny\-adam\-lozykowski\-szklo\-fusingowe/?$ %{ENV:BASE}/lot/wieszak-scienny-adama-lozykowskiego-ze-szkla-fusingowego-trzy-haczyki-akc-151/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/wieszak\-brutalistyczny\-adam\-lozykowski\-szklo\-fusingowe/?$ %{ENV:BASE}/en/lot/adam-lozykowski-fused-glass-wall-coat-rack-with-three-hooks-akc-151/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/zestaw\-krzesla\-lord\-yo\-stol\-lord\-yi\-philippe\-starck\-driade\-wlochy\-lata\-90/?$ %{ENV:BASE}/lot/cztery-krzesla-lord-yo-i-stol-lord-yi-proj-philippe-starck-dla-driade-meb-020/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/zestaw\-krzesla\-lord\-yo\-stol\-lord\-yi\-philippe\-starck\-driade\-wlochy\-lata\-90/?$ %{ENV:BASE}/en/lot/four-lord-yo-chairs-and-a-lord-yi-table-by-philippe-starck-for-driade-meb-020/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/zielona\-skarbonka\-mis/?$ %{ENV:BASE}/lot/zielona-plastikowa-skarbonka-w-ksztalcie-misia-z-kluczykiem-akc-198/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/zielona\-skarbonka\-mis/?$ %{ENV:BASE}/en/lot/green-plastic-teddy-bear-money-box-with-key-akc-198/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/zielony\-stojak\-na\-plyty\-winylowe\-ksztalt\-l/?$ %{ENV:BASE}/lot/zielona-plastikowa-polka-na-plyty-winylowe-w-ksztalcie-litery-l-akc-201/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/zielony\-stojak\-na\-plyty\-winylowe\-ksztalt\-l/?$ %{ENV:BASE}/en/lot/green-plastic-l-shaped-vinyl-record-shelf-akc-201/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/zielony\-stojak\-na\-plyty\-winylowe\-z\-przegrodkami/?$ %{ENV:BASE}/lot/stojak-na-plyty-z-przegrodkami-z-drutu-pokrytego-zielonym-tworzywem-akc-229/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/zielony\-stojak\-na\-plyty\-winylowe\-z\-przegrodkami/?$ %{ENV:BASE}/en/lot/vintage-lp-stand-with-dividers-in-green-plastic-coated-wire-on-a-akc-229/ [R=301,L,NE,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products/zolty\-stojak\-plattofix\-na\-single\-niemcy\-lata\-70\-80/?$ %{ENV:BASE}/lot/zolty-stojak-plattofix-na-single-7-cali-z-drutu-pokrytego-tworzywem-akc-232/ [R=301,L,NE,NC]
+RewriteRule ^(?:en|en-eu)/(?:(?:collections/[^/]+/)?products|lot)/zolty\-stojak\-plattofix\-na\-single\-niemcy\-lata\-70\-80/?$ %{ENV:BASE}/en/lot/yellow-plattofix-7-inch-singles-rack-in-plastic-coated-wire-akc-232/ [R=301,L,NE,NC]
+RewriteRule ^en/o\-nas/?$ %{ENV:BASE}/en/nasza-opowiesc/ [R=301,L,NE,NC]
+RewriteRule ^en/kontakt/?$ %{ENV:BASE}/en/#kontakt [R=301,L,NE,NC]
+RewriteRule ^en/dostawa/?$ %{ENV:BASE}/en/dostawa-i-zwroty/ [R=301,L,NE,NC]
+RewriteRule ^en/cookies/?$ %{ENV:BASE}/en/polityka-prywatnosci/ [R=301,L,NE,NC]
+RewriteRule ^en/odstapienie\-od\-umowy/?$ %{ENV:BASE}/en/zwroty/ [R=301,L,NE,NC]
+RewriteRule ^en/archiwum/?$ %{ENV:BASE}/en/kolekcja/archiwum/ [R=301,L,NE,NC]
+RewriteRule ^en/oswietlenie/?$ %{ENV:BASE}/en/kolekcja/?kat=oswietlenie [R=301,L,NE,NC]
+RewriteRule ^en/meble/?$ %{ENV:BASE}/en/kolekcja/?kat=meble [R=301,L,NE,NC]
+RewriteRule ^en/dodatki/?$ %{ENV:BASE}/en/kolekcja/?kat=dodatki [R=301,L,NE,NC]
+RewriteRule ^en/katalog/?$ %{ENV:BASE}/en/kolekcja/ [R=301,L,NE,NC]
+RewriteRule ^en/koszyk/?$ %{ENV:BASE}/en/kolekcja/ [R=301,L,NE,NC]
+RewriteRule ^en/dziennik/fat\-lava\-pan\-leuchten/?$ %{ENV:BASE}/en/dziennik/ [R=301,L,NE,NC]
+RewriteRule ^en/dziennik/sloy\-kasia\-sobala/?$ %{ENV:BASE}/en/dziennik/ [R=301,L,NE,NC]
+RewriteRule ^en/dziennik/energy\-light\-slamp/?$ %{ENV:BASE}/en/dziennik/ [R=301,L,NE,NC]
+RewriteRule ^agents\.md/?$ %{ENV:BASE}/ [R=301,L,NE,NC]
+RewriteRule ^en/lot/taca\-worcester\-ware/?$ %{ENV:BASE}/en/lot/round-worcester-ware-floral-metal-tray-1970s-ser-287/ [R=301,L,NE,NC]
+
+# reguły ogólne dla reszty starych adresów Shopify; /en, /en-eu -> wersja EN, bez prefiksu i /pl-eu -> PL
+RewriteRule ^(?:en|en-eu)/(?:collections/[^/]+/)?products(?:/.*)?$ %{ENV:BASE}/en/kolekcja/ [R=301,L,NC]
+RewriteRule ^(?:en|en-eu)/collections(?:/.*)?$ %{ENV:BASE}/en/kolekcja/ [R=301,L,NC]
+RewriteRule ^(?:en|en-eu)/(?:pages|policies|account)(?:/.*)?$ %{ENV:BASE}/en/ [R=301,L,NC]
+RewriteRule ^(?:en|en-eu)/blogs(?:/.*)?$ %{ENV:BASE}/en/dziennik/ [R=301,L,NC]
+RewriteRule ^(?:en|en-eu)/(?:cart|checkout|checkouts|search)(?:/.*)?$ %{ENV:BASE}/en/kolekcja/ [R=301,L,NC]
+RewriteRule ^(?:pl-eu/)?(?:collections/[^/]+/)?products(?:/.*)?$ %{ENV:BASE}/kolekcja/ [R=301,L,NC]
+RewriteRule ^(?:pl-eu/)?collections(?:/.*)?$ %{ENV:BASE}/kolekcja/ [R=301,L,NC]
+RewriteRule ^(?:pl-eu/)?(?:pages|policies|account)(?:/.*)?$ %{ENV:BASE}/ [R=301,L,NC]
+RewriteRule ^(?:pl-eu/)?blogs(?:/.*)?$ %{ENV:BASE}/dziennik/ [R=301,L,NC]
+RewriteRule ^(?:pl-eu/)?(?:cart|checkout|checkouts|search)(?:/.*)?$ %{ENV:BASE}/kolekcja/ [R=301,L,NC]
+RewriteRule ^sitemap_[a-z_0-9]+\.xml$ %{ENV:BASE}/sitemap.xml [R=301,L,NC]
+RewriteRule ^en-eu/?$ %{ENV:BASE}/en/ [R=301,L,NC]
+RewriteRule ^pl-eu/?$ %{ENV:BASE}/ [R=301,L,NC]
+# nieistniejący produkt pod /lot/ lub /en/lot/ -> kolekcja w tym samym języku
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^en/lot/.+$ %{ENV:BASE}/en/kolekcja/ [R=301,L,NC]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^lot/.+$ %{ENV:BASE}/kolekcja/ [R=301,L,NC]
+
+# jeden adres: https://sloy.pl (po starych adresach, żeby nie było dwóch skoków; staging na innej domenie bez zmian)
 RewriteCond %{HTTP_HOST} ^(www\.)?sloy\.pl$ [NC]
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://sloy.pl%{REQUEST_URI} [R=301,L,NE]
-
-# Shopify market / language prefixes (/en, /en-eu, /pl-eu) are stripped by
-# the optional (?:(?:en|en-eu|pl-eu)/)? group in every rule below.
-
-# --- products ---------------------------------------------------------------
-# /products/<slug>  and  /collections/<any>/products/<slug>  ->  /lot/<slug>/
-RewriteCond %{DOCUMENT_ROOT}/lot/$1 -d
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?(?:collections/[^/]+/)?products/([^/.]+)(?:\.[a-z]+)?/?$ /lot/$1/ [R=301,L]
-# product that no longer exists -> collection
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?(?:collections/[^/]+/)?products(?:/.*)?$ /kolekcja/ [R=301,L]
-
-# --- collections ------------------------------------------------------------
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?collections/lighting(?:/.*)?$ /oswietlenie/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?collections/furniture(?:/.*)?$ /meble/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?collections/objects(?:/.*)?$ /dodatki/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?collections(?:/.*)?$ /kolekcja/ [R=301,L]
-
-# --- pages ------------------------------------------------------------------
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?pages/(?:about-us|contact-us)/?$ /o-nas/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?pages/faq/?$ /o-nas/#pytania [R=301,L,NE]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?pages/regulations-of-the-sloy-online-store/?$ /regulamin/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?pages/(?:information-on-the-protection-of-personal-data-gdpr|personal-data-requests|wnioski-rodo-o-prywatnosc)/?$ /polityka-prywatnosci/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?pages/informacion-on-the-use-of-cookies/?$ /cookies/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?pages/withdrawal-form/?$ /odstapienie-od-umowy/ [R=301,L]
-# contest rules (SLOY x Balkon na Miodowej) – no page on the new site yet
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?pages/regulamin-konkursu-[^/]*/?$ /regulamin/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?pages(?:/.*)?$ / [R=301,L]
-
-# --- policies ---------------------------------------------------------------
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?policies/terms-of-service/?$ /regulamin/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?policies/privacy-policy/?$ /polityka-prywatnosci/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?policies/refund-policy/?$ /odstapienie-od-umowy/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?policies/shipping-policy/?$ /dostawa/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?policies/contact-information/?$ /o-nas/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?policies(?:/.*)?$ /regulamin/ [R=301,L]
-
-# --- blog -------------------------------------------------------------------
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?blogs(?:/.*)?$ /dziennik/ [R=301,L]
-
-# --- cart, account, search, misc Shopify endpoints --------------------------
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?cart(?:/.*)?$ /koszyk/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?(?:checkout|checkouts)(?:/.*)?$ /koszyk/ [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?account(?:/.*)?$ / [R=301,L]
-RewriteRule ^(?:(?:en|en-eu|pl-eu)/)?search/?$ /kolekcja/ [R=301,L]
-RewriteRule ^sitemap_[a-z_0-9]+\.xml$ /sitemap.xml [R=301,L]
-RewriteRule ^agents\.md$ / [R=301,L]
-
-# --- anything else under a language prefix -> same path without it ----------
-RewriteRule ^(?:en|en-eu|pl-eu)/?$ / [R=301,L]
-RewriteRule ^(?:en|en-eu|pl-eu)/(.*)$ /$1 [R=301,L]
 </IfModule>
 
-# --- caching: hashed Next.js assets never change --------------------------
+# kompresja
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# cache: HTML zawsze świeży; css/js mają ?v=<hash>, więc rok; zdjęcia miesiąc
 <IfModule mod_headers.c>
-  <FilesMatch "\.(js|css|woff2)$">
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-</IfModule>
-<IfModule mod_headers.c>
-  <FilesMatch "^(consent\.js|sloy-extra\.css)$">
-    Header set Cache-Control "public, max-age=3600"
+  <FilesMatch "\.(webp|avif|svg|png|jpg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>
