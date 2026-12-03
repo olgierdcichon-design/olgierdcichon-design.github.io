@@ -19,7 +19,7 @@
 .btn.kv{background:var(--b);box-shadow:none}
 /* ---------- 01 WIELKI GEST ---------- */
 /* pierwszy ekran = hero + pasek zaufania; tekst rozłożony: hasła u góry, przedmiot w środku, cena i zaufanie na dole */
-.first{height:calc(100svh - 72px);min-height:540px;display:flex;flex-direction:column}
+.first{min-height:max(540px,calc(100svh - 72px));display:flex;flex-direction:column}
 .hero{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:pan-y;user-select:none}
 .layer{position:absolute;inset:0}.layer.draw{z-index:1}.layer.col{z-index:2;clip-path:inset(0 0 0 var(--cut,50%))}
 .box{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:min(52vw,54svh);aspect-ratio:1/1}
