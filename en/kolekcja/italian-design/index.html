@@ -154,7 +154,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .lbl .nm{white-space:normal;font-size:17px}
   .lbl .r2{flex-direction:column;align-items:flex-start;gap:4px}
 }
-a.chip{text-decoration:none}.kstyl{margin-left:24px}.fpanel.open .kstyl{margin:16px 0 0}.fpanel.open .kstyl .gl{float:none;display:block;width:100%;margin-bottom:8px}</style>
+a.chip{text-decoration:none}.fbar{align-items:flex-start}@media(min-width:901px){.fpanel{display:flex;flex-wrap:wrap;gap:14px 40px;flex:1 1 0;min-width:0}.fpanel .fgroup legend,.fpanel .fgroup .gl{margin-right:12px}}.fpanel.open .kstyl{margin:16px 0 0}.fpanel.open .kstyl .gl{float:none;display:block;width:100%;margin-bottom:8px}</style>
 <link rel="canonical" href="https://sloy.pl/en/kolekcja/italian-design/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -318,7 +318,7 @@ function render(){
   const rest=n-S.shown;$('more').hidden=rest<=0;if(rest>0)$('morebtn').textContent=`Show ${Math.min(PAGE,rest)} more (of ${rest})`;
   $('cnt').textContent=S.v==='mag'?`${n} ${pl(n,'object','objects')} in stock`:`${n} sold`;
   const act=[S.dec!=null&&DECN[S.dec],S.cat&&cn(CATS.find(c=>slug(c)===S.cat))].filter(Boolean);
-  $('act').textContent=act.length?'· '+act.join(' · '):'';$('clear').hidden=!act.length;
+  $('act').textContent=act.length?'· '+act.join(' · '):'';$('clear').hidden=!act.length;{let m=$('katmore');const k=S.v==='mag'&&S.cat&&(window.KATPAGE||{})[S.cat];if(k&&!m){m=document.createElement('a');m.id='katmore';m.className='linkbtn';$('res').appendChild(m)}if(m){m.hidden=!k;if(k){m.href=k[0];m.textContent=k[1]}}} /* 3.12 właściciel: filtr Meble/Oświetlenie prowadzi do strony kategorii z opisem */
   const fc=[S.cat].filter(Boolean).length;$('fopen').textContent=fc?`Filters (${fc})`:'Filters';
   $('fshow').textContent=`Show ${n} ${pl(n,'object','objects')}`;
   // adres = stan (da się podlinkować, „wstecz” z karty produktu wraca do tych samych filtrów)

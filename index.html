@@ -619,9 +619,9 @@ const hero=$('hero'),rng=$('rng');let hc=0;const setCut=v=>{hero.style.setProper
 const END=matchMedia('(max-width:900px)').matches?55:45; // na telefonie start z przewagą rysunku, żeby pierwszy był claim
 let tipTok=0;function hshow(k){hc=(k+H.length)%H.length;const it=H[hc];
   $('dbox').innerHTML=silhouette(it,'#18243E',1.6);{const sv=$('dbox').querySelector('svg'),pa=sv&&sv.querySelector('path');if(pa&&!reduce){/* 3.12 właściciel: pomarańczowa kropka prowadzi rysowanie szkicu, jak na kartach produktów */
-    const L=pa.getTotalLength(),c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',(9*it.w/400).toFixed(1));c.style.fill='var(--orange)';{const q0=pa.getPointAtLength(0);c.setAttribute('cx',q0.x);c.setAttribute('cy',q0.y)}sv.appendChild(c);
-    const my=++tipTok;let t0=null;const f=now=>{if(my!==tipTok||!c.isConnected)return;if(!t0)t0=now;const k=(now-t0-100)/1100;if(k>=1){c.remove();return}
-      const e=k<0?0:1-Math.pow(1-k,3),q=pa.getPointAtLength(e*L);c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);requestAnimationFrame(f)};requestAnimationFrame(f)}}$('cbox').innerHTML=`<img src="${it.cut}" alt="${it.short}">`;$('col').style.background=it.bg||'#fff';
+    const L=pa.getTotalLength(),c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',(4*it.w/400).toFixed(1));pa.style.animation='none';pa.style.strokeDashoffset=1;c.style.fill='var(--orange)';{const q0=pa.getPointAtLength(0);c.setAttribute('cx',q0.x);c.setAttribute('cy',q0.y)}sv.appendChild(c);
+    const my=++tipTok;let t0=null;const f=now=>{if(my!==tipTok||!c.isConnected)return;if(!t0)t0=now;const k=(now-t0-100)/1100;if(k>=1){c.remove();pa.style.strokeDashoffset=0;return}
+      const e=k<0?0:1-Math.pow(1-k,3),q=pa.getPointAtLength(e*L);pa.style.strokeDashoffset=1-e;/* linia i kropka z jednego zegara: kropka nie zostaje w tyle */c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);requestAnimationFrame(f)};requestAnimationFrame(f)}}$('cbox').innerHTML=`<img src="${it.cut}" alt="${it.short}">`;$('col').style.background=it.bg||'#fff';
   $('hyr').textContent='[ '+it.yearLabel+' ]';$('hnm').textContent=it.short;$('hpr').innerHTML=plnTag(it.priceNum,it.price);
   const lot=(window.LOTS||[]).find(l=>l.sku===HK[hc]);if(lot)$('hgo').href=lot.href;
   $('r1').textContent=HS[hc][0];$('r2').textContent=HS[hc][1];
