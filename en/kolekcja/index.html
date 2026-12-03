@@ -36,7 +36,7 @@ h1 .k,h2 .k{font-weight:600;background-image:linear-gradient(transparent 70%,var
 /* każdy przedmiot to kreska na miarce; odcinek dekady rośnie z liczbą przedmiotów (jak na głównej), ale mieści się w szerokości ekranu */
 .ruler-wrap{border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);background:var(--sand);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
-.segs{display:flex;max-width:1360px;margin:0 auto;padding:0 var(--gut);min-height:112px}#lead:not([hidden]){min-height:48px}.res{height:51px;flex-wrap:nowrap;white-space:nowrap}.res .cnt{flex:none}.res .act{overflow:hidden;text-overflow:ellipsis;min-width:0}.res .linkbtn{min-height:0;flex:none}#katmore{margin-left:auto}#res{display:flex;align-items:baseline;flex-wrap:nowrap;white-space:nowrap}@media(max-width:600px){#katmore{display:none}} /* 3.12: linijka wyników zawsze jednej wysokości — wybór filtra nie przesuwa listy */ /* 3.12: miejsce zarezerwowane przed skryptem — strona nie skacze przy wczytaniu */
+.segs{display:flex;max-width:1360px;margin:0 auto;padding:0 var(--gut);min-height:112px}#lead:not([hidden]){min-height:48px}.fgroup .chip{position:relative;padding:0 21px}.fgroup .chip .x{position:absolute;right:7px;visibility:hidden}.fgroup .chip[aria-pressed="true"] .x,.fgroup .chip[aria-current] .x{visibility:visible} /* 3.12: miejsce na × zawsze zarezerwowane — wybór nie przesuwa rzędu */.res{height:51px;flex-wrap:nowrap;white-space:nowrap}.res .cnt{flex:none}.res .act{overflow:hidden;text-overflow:ellipsis;min-width:0}.res .linkbtn{min-height:0;flex:none}#katmore{margin-left:auto}#res{display:flex;align-items:baseline;flex-wrap:nowrap;white-space:nowrap}@media(max-width:600px){#katmore{display:none}} /* 3.12: linijka wyników zawsze jednej wysokości — wybór filtra nie przesuwa listy */ /* 3.12: miejsce zarezerwowane przed skryptem — strona nie skacze przy wczytaniu */
 @media(max-width:900px){.segs{min-height:92px}#lead:not([hidden]){min-height:72px}}
 .seg{position:relative;flex:1 1 0;min-width:104px;height:112px;border:0;padding:0;background:none;color:var(--navy);cursor:pointer;text-align:left;font:inherit}
 .seg + .seg{border-left:1px solid var(--navy)}
@@ -198,7 +198,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   <button type="button" class="chip fopen" id="fopen" aria-expanded="false" aria-controls="fpanel">Filters</button>
   <div class="fpanel" id="fpanel" role="group" aria-label="Filters">
     <div class="sheet-h"><b>Filters</b><button type="button" class="linkbtn" id="fclose">Close</button></div>
-    <fieldset class="fgroup" id="gcat"><legend>Category</legend></fieldset><div class="fgroup kstyl"><span class="gl">Style</span><a class="chip" href="/en/kolekcja/italian-design/">Italian design</a><a class="chip" href="/en/kolekcja/polish-design/">Polish design</a><a class="chip" href="/en/kolekcja/scandinavian-design/">Scandinavian design</a></div>
+    <fieldset class="fgroup" id="gcat"><legend>Category</legend></fieldset><div class="fgroup kstyl"><span class="gl">Style</span><a class="chip" href="/en/kolekcja/italian-design/">Italian design<span class="x" aria-hidden="true">×</span></a><a class="chip" href="/en/kolekcja/polish-design/">Polish design<span class="x" aria-hidden="true">×</span></a><a class="chip" href="/en/kolekcja/scandinavian-design/">Scandinavian design<span class="x" aria-hidden="true">×</span></a></div>
     <div class="sheet-foot"><button type="button" class="btn kv" style="--b:var(--k00)" id="fshow">Show</button></div>
   </div>
   <div class="sortw"><label for="sort">Sort</label><select id="sort"></select></div>
@@ -270,7 +270,7 @@ DECS.forEach(d=>{const b=document.createElement('button');b.type='button';b.clas
   b.innerHTML=`<span class="lb"><b><span class="lg">${DECN[d]}</span><span class="sh">${SH[d]}</span></b><span class="n"></span></span><span class="ticks" aria-hidden="true"></span><span class="band" aria-hidden="true"></span>`;
   b.onclick=()=>{if(b.dataset.go){location.href=b.dataset.go;return}if(b.getAttribute('aria-disabled')==='true')return;S.dec=S.dec===d?null:d;S.shown=PAGE;render()};segs.appendChild(b)});
 // kategorie i dostawa
-const chip=(txt,on)=>`<button type="button" class="chip" aria-pressed="${on}">${txt}${on?' ×':''}</button>`; /* 3.12 właściciel: wybrany filtr z „×”, jak styl */
+const chip=(txt,on)=>`<button type="button" class="chip" aria-pressed="${on}">${txt}<span class="x" aria-hidden="true">×</span></button>`; /* 3.12 właściciel: wybrany filtr z „×”, jak styl */
 function groups(){
   $('gcat').innerHTML='<legend>Category</legend>'+CATS.map(c=>chip(cn(c),S.cat===slug(c))).join('');
   [...$('gcat').querySelectorAll('.chip')].forEach((b,i)=>b.onclick=()=>{const v=slug(CATS[i]);S.cat=S.cat===v?null:v;S.shown=PAGE;render();refocus('gcat',i)})}
