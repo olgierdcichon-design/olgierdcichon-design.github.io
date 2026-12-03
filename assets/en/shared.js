@@ -67,7 +67,7 @@
         yearLabel: fx ? fx.yearLabel : (!it.year ? 'n/d' : (it.approx ? String(dec).slice(0, 3) + 'X' : String(it.year))),
         yearSort: it.year ? (it.approx ? it.year + 5 : it.year) : 9999,
         cut: it.cut || (BASE + 'cut/' + it.slug + '.webp'),
-        priceNum: it.price ?? null, priceLabel: sold ? 'Sold' : (it.price == null ? (it.soon === 'auction' ? 'At auction' : 'Price soon') : money(it.price)),
+        priceNum: it.soon === 'wkrotce' ? null : it.price ?? null, priceLabel: sold ? 'Sold' : (it.price == null ? (it.soon === 'auction' ? 'At auction' : 'Price soon') : it.soon === 'wkrotce' ? 'Coming soon' : money(it.price)),
         href: it.href || '/en/kolekcja/' });
     });
   }

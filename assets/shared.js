@@ -67,7 +67,7 @@
         yearLabel: fx ? fx.yearLabel : (!it.year ? 'b.d.' : (it.approx ? String(dec).slice(0, 3) + 'X' : String(it.year))),
         yearSort: it.year ? (it.approx ? it.year + 5 : it.year) : 9999,
         cut: it.cut || (BASE + 'cut/' + it.slug + '.webp'), // dostawa: tylko na stronie produktu (decyzja 23.11.2026)
-        priceNum: it.price ?? null, priceLabel: sold ? 'Sprzedane' : (it.price == null ? (it.soon === 'auction' ? 'na aukcji' : 'cena wkrótce') : it.price.toLocaleString('pl-PL') + ' zł'),
+        priceNum: it.soon === 'wkrotce' ? null : it.price ?? null, priceLabel: sold ? 'Sprzedane' : (it.price == null ? (it.soon === 'auction' ? 'na aukcji' : 'cena wkrótce') : it.soon === 'wkrotce' ? 'Wkrótce w sprzedaży' : it.price.toLocaleString('pl-PL') + ' zł'),
         href: it.href || '/kolekcja/' });
     });
   }

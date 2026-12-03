@@ -61,7 +61,8 @@ input.rng{position:absolute;inset:0 0 92px 0;z-index:3;opacity:0;width:100%;heig
 .bar .nav{margin-left:auto;display:flex;align-items:center;gap:8px}
 .thumbs3{gap:8px}
 /* tryb AUTO: bez suwaka; hasło zdjęcia pojawia się dopiero, gdy zdjęcie „wjedzie” */
-.hero.auto .rng,.hero.auto .knob{display:none}
+.hero.auto .rng{display:none}
+.hero.auto .knob{width:22px;height:22px;border:3px solid var(--navy);box-shadow:none}.hero.auto .knob svg{display:none} /* 3.12 właściciel: pomarańczowa kropka jedzie po linii rysowania, jak na kartach produktów; znika z linią */
 .hero.auto .box{cursor:pointer} /* tapnięcie w przedmiot = „Poznaj historię” */
 /* AUTO: claim zawsze widoczny (nie przycinany linią), hasło przedmiotu pojawia się, gdy zdjęcie jest już całe */
 .hero.auto .cl.l,.hero.auto .cl.r{clip-path:none}
@@ -349,6 +350,7 @@ footer{border-top:1.5px solid var(--navy);padding:40px 0 60px;background:var(--s
 .sec-h h2.lead2{font-size:clamp(22px,2.8vw,38px);line-height:1.25;letter-spacing:-.01em;max-width:26em}
 .dlead{font-weight:600;font-size:clamp(19px,1.7vw,24px);line-height:1.25;margin:0 0 8px!important}
 .chips-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:14px}.chips-row .chips{padding-bottom:0}
+@media(max-width:600px){.chips-row .chips{display:contents}} /* 3.12 właściciel: Cała kolekcja obok ostatniej dekady, bez osobnego wiersza */
 footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
 /* ---------- WYSZUKIWARKA ---------- */
 .srch{border-top:1px solid var(--line);background:var(--page);max-height:calc(100vh - 72px);overflow:auto;box-shadow:0 18px 32px rgba(24,36,62,.12)}
@@ -435,7 +437,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <meta property="og:locale" content="en_GB">
 <meta property="og:description" content="Mid-century modern and space age furniture, lighting and objects, from Danish lamps to West German pottery. Cleaned, checked and ready for their next chapter. SLOY, Kraków.">
 <meta property="og:image" content="https://sloy.pl/assets/strona-glowna/photo/sofa-veranda-vico-magistretti-cassina-wlochy-1983.webp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "SLOY", "alternateName": "Seems Like Only Yesterday", "url": "https://sloy.pl/", "email": "hello@sloy.pl", "telephone": "+48690640002", "logo": "https://sloy.pl/assets/strona-glowna/logo-pelne.webp", "image": "https://sloy.pl/assets/strona-glowna/logo-pelne.webp", "address": {"@type": "PostalAddress", "streetAddress": "ul. Przewóz 34", "addressLocality": "Kraków", "addressCountry": "PL"}, "hasMap": "https://maps.google.com/?cid=6932175115155097903"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "SLOY", "alternateName": "Seems Like Only Yesterday", "url": "https://sloy.pl/", "email": "hello@sloy.pl", "telephone": "+48690640002", "logo": "https://sloy.pl/assets/strona-glowna/logo-pelne.webp", "image": "https://sloy.pl/assets/strona-glowna/logo-pelne.webp", "address": {"@type": "PostalAddress", "streetAddress": "ul. Przewóz 34", "addressLocality": "Kraków", "addressCountry": "PL"}, "hasMap": "https://maps.google.com/?cid=6932175115155097903", "sameAs": ["https://www.instagram.com/sloy_pl/", "https://www.facebook.com/profile.php?id=61583947125266", "https://www.tiktok.com/@sloypl", "https://www.linkedin.com/company/135677460", "https://www.youtube.com/@sloy_pl"]}</script>
 <link rel="stylesheet" href="/assets/zgody/zgody.css?v=6e3744eb">
 <script defer src="/assets/zgody/zgody.js?v=92a555c5" data-polityka="/en/polityka-prywatnosci/#cookies"></script>
 </head>
@@ -587,8 +589,8 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 </div><nav class="wrap flegal" aria-label="Legal"><a href="/en/regulamin/">Terms and conditions</a><a href="/en/polityka-prywatnosci/">Privacy and cookies</a><a href="/en/zwroty/">Returns and complaints</a><button type="button" class="zgody-otworz" data-cookie-settings>Cookie settings</button></nav></footer>
 
 <script src="/assets/data-glowna-en.js?v=50f41976"></script>
-<script src="/assets/lots-en.js?v=41a08cdb"></script>
-<script src="/assets/en/shared.js?v=67f0bc1b"></script>
+<script src="/assets/lots-en.js?v=52e1ded6"></script>
+<script src="/assets/en/shared.js?v=b94e5f9c"></script>
 <script src="/assets/en/dziennik-data.js?v=d5c30167"></script>
 <script>
 const {items,silhouette,KV,DECN,reduce}=SLOY;
@@ -629,10 +631,10 @@ let swapT=0;function swapLine(txt){const el=$('r3');if(el.textContent===txt){el.
   if(reduce){el.textContent=txt;return}el.classList.add('out');swapT=setTimeout(()=>{el.textContent=txt;el.classList.remove('out')},220)}
 function reveal(k,then){clearT();const my=tok;hshow(k);hero.classList.remove('cta');
   // poprzedni wyróżnik nie może wisieć nad rysunkiem nowego przedmiotu: znika od razu, nowy wchodzi razem ze zdjęciem
-  const r3=$('r3');if(!reduce&&r3.textContent&&r3.textContent!==HS[hc][1]){clearTimeout(swapT);r3.classList.add('out')}
+  {const r3=$('r3');clearTimeout(swapT);r3.textContent=HS[hc][1];r3.classList.remove('out')} // 3.12 właściciel: wyróżnik pojawia się razem z rokiem, nazwą i ceną, nie po chwili
   if(reduce){setCut(STOP);swapLine(HS[hc][1]);hero.classList.add('cta');then&&then();return}
   setCut(100);let t0=null;
-  HT.push(setTimeout(()=>{swapLine(HS[hc][1]);const go=now=>{if(my!==tok)return;if(!t0)t0=now;const p=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-p,3);
+  HT.push(setTimeout(()=>{const go=now=>{if(my!==tok)return;if(!t0)t0=now;const p=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-p,3);
     setCut(100-(100-STOP)*e);if(p<1)requestAnimationFrame(go);else{hero.classList.add('cta');then&&then()}};requestAnimationFrame(go)},1300))}
 function chain(k){reveal(k,()=>{if(!playing)return;HT.push(setTimeout(()=>{step++;if(step<H.length)chain(k+1);else{playing=false;syncPlay();reveal(0)}},5000))})}
 function stopAuto(){playing=false;syncPlay()}
@@ -681,6 +683,7 @@ const TEST=+new URLSearchParams(location.search).get('test');
 if(TEST){const base=RI.filter(i=>i.dec===1970);let k=0;while(RI.filter(i=>i.dec===1970).length<TEST){const s=base[k++%base.length];RI.push({...s,year:1970+(k%10),approx:false,yearLabel:String(1970+(k%10))})}}
 const track=$('track'),ruler=$('ruler'),MOB=matchMedia('(max-width:900px)').matches;
 const SLOT=MOB?70:92,MINW=MOB?300:420,PAD=MOB?16:40;
+const ALLN=RI.filter(i=>!i.sold).length;for(let i=RI.length;i--;)if(RI[i].dec==='none')RI.splice(i,1); // 3.12 właściciel: bez Bez daty na miarce głównej (przedmioty są w kolekcji)
 const DECS=[1960,1970,1980,1990,2000,'none'].filter(d=>d!=='none'||RI.some(i=>i.dec==='none')); // ciągła miarka: każda dekada zawsze widoczna; na końcu „Bez daty”
 const yOf=it=>it.approx?it.dec+5:it.year;
 const SEG={};let x0=PAD;
@@ -693,7 +696,7 @@ DECS.forEach(d=>{const list=RI.filter(it=>it.dec===d).sort((a,b)=>(a.sold-b.sold
   const off=x0+(w-list.length*SLOT)/2;list.forEach((it,k)=>it.x=off+SLOT*(k+.5));x0+=w});
 track.style.width=(x0+PAD)+'px';
 const order=DECS.flatMap(d=>SEG[d].list);
-$('allbtn').textContent=`Full collection (${RI.filter(i=>!i.sold).length}) →`;
+$('allbtn').textContent=`Full collection (${ALLN}) →`;
 // skróty do dekad (24.11.2026): przewijają miarkę do dekady i pokazują jej pierwszy przedmiot — zostajemy na stronie głównej;
 // do kolekcji tej dekady prowadzi link pod miarką (#declink), który zawsze pokazuje dekadę wybranego przedmiotu
 $('allbtn').href='/en/kolekcja/';

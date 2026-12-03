@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polish vintage design from the communist era · SLOY</title>
+<meta name="description" content="Objects from communist-era Poland: FOB trays from Sosnowiec, ZZG Veritas record racks, coat hooks, photo albums, pieces from craft cooperatives. Mostly the 1970s.">
+
+<link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/shared.css?v=11dc8c26">
+<style>
+/* STRONA KOLEKCJI — wariant A „linijka jako filtr” (wybór właściciela 23.11.2026)
+   Linijka dekad z głównej (sekcja 01) w niskiej wersji = filtr dekad; pod nią kategorie, dostawa, sortowanie;
+   karty jak „Nowe w kolekcji” (arkusz papieru z kratką, rocznik pismem technicznym z zakreślaczem w kolorze dekady).
+   „W magazynie / Sprzedane” to przełącznik na tej samej stronie (dawne „Archiwum sprzedanych”).
+   Stan filtrów w adresie (?widok=sprzedane&dekada=1970&kat=meble&dostawa=paczka&sort=rok), więc da się go podlinkować. */
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--gut)}
+[hidden]{display:none!important} /* atrybut hidden zawsze wygrywa ze stylami bloków (inaczej pusty przycisk „Pokaż kolejne”) */
+.btn.kv{background:var(--b);box-shadow:none}
+.k{background:linear-gradient(transparent 58%,var(--c,var(--kno)) 58%,var(--c,var(--kno)) 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h1 .k,h2 .k{font-weight:600;background-image:linear-gradient(transparent 70%,var(--c) 70%,var(--c) 96%,transparent 96%)}
+.top nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* ---------- nagłówek strony ---------- */
+.khead{max-width:1360px;margin:0 auto;padding:40px var(--gut) 18px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 32px}
+.khead .t{flex:1 1 420px}
+.khead h1{font-weight:300;font-size:clamp(34px,4.6vw,60px);letter-spacing:-.02em;line-height:1.05}
+.khead p{margin-top:10px;max-width:34em}
+/* przełącznik widoku: pełny granat = stan „wybrane” (zasada przycisków) */
+.views{display:inline-flex;border:1.5px solid var(--navy);border-radius:999px;padding:3px;gap:3px;background:#fff}
+.views button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--navy);font:600 15px M,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.views button .mono{opacity:.75}
+.views button[aria-pressed=true]{background:var(--navy);color:#fff}
+.views button[aria-pressed=false]:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- linijka dekad = filtr ---------- */
+/* każdy przedmiot to kreska na miarce; odcinek dekady rośnie z liczbą przedmiotów (jak na głównej), ale mieści się w szerokości ekranu */
+.ruler-wrap{border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);background:var(--sand);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+.segs{display:flex;max-width:1360px;margin:0 auto;padding:0 var(--gut)}
+.seg{position:relative;flex:1 1 0;min-width:104px;height:112px;border:0;padding:0;background:none;color:var(--navy);cursor:pointer;text-align:left;font:inherit}
+.seg + .seg{border-left:1px solid var(--navy)}
+/* opis dekady u góry: nazwa + liczba; wybrana dostaje zakreślacz w swoim kolorze (jedna apla w bloku) */
+.seg .lb{position:absolute;left:10px;top:12px;right:6px;display:flex;align-items:baseline;gap:8px;white-space:nowrap;overflow:hidden}
+.seg .lb b{font-weight:600;font-size:16px}
+.seg .lb .n{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.seg .sh{display:none}
+.seg[aria-pressed=true] .lb b{font-weight:700;background:linear-gradient(transparent 62%,var(--c) 62%,var(--c) 96%,transparent 96%);padding:0 .1em}
+/* kreski przedmiotów + podziałka */
+.seg .ticks{position:absolute;left:10px;right:10px;bottom:14px;height:40px}
+.seg .ticks i{position:absolute;bottom:0;width:1.5px;height:26px;background:var(--navy);transform:translateX(-50%)}
+.seg .ticks i.sold{height:14px;opacity:.45}
+.seg .band{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--c)}
+.seg::after{content:"";position:absolute;left:0;bottom:6px;width:1px;height:30px;background:var(--navy)}
+.seg:first-child::after{display:none}
+/* gdy wybrano dekadę, pozostałe przygasają (bez ruchu, tylko krycie) */
+.segs.has .seg[aria-pressed=false] .ticks,.segs.has .seg[aria-pressed=false] .band{opacity:.3}
+.seg:hover .lb b{text-decoration:underline;text-underline-offset:4px}
+.seg[aria-disabled=true]{cursor:default}.seg[aria-disabled=true] .lb{opacity:.5}.seg[aria-disabled=true]:hover .lb b{text-decoration:none}
+.seg:focus-visible{outline-offset:-3px}
+
+/* ---------- pasek filtrów ---------- */
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:16px var(--gut);max-width:1360px;margin:0 auto}
+.fgroup{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:0;min-width:0}
+.fgroup legend,.fgroup .gl{float:left;margin-right:4px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--navy);border-radius:22px;background:#fff;color:var(--navy);font:600 14px M,sans-serif;cursor:pointer}
+.chip:hover{text-decoration:underline;text-underline-offset:4px}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff}
+.sortw{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sortw label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.sortw select{min-height:44px;padding:0 36px 0 14px;border:1px solid var(--navy);border-radius:22px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2318243E' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;
+  -webkit-appearance:none;appearance:none;color:var(--navy);font:600 14px M,sans-serif;cursor:pointer}
+.fopen{display:none}
+.sheet-h,.sheet-foot{display:none}
+
+/* wynik: liczba + aktywne filtry + wyczyść (czytnik ekranu dostaje zmianę) */
+.res{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:4px var(--gut) 22px;max-width:1360px;margin:0 auto;border-bottom:1px solid var(--line)}
+.res .cnt{font-weight:600}
+.res .act{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.linkbtn{border:0;background:none;padding:0;min-height:44px;color:var(--navy);font:600 15px M,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* ---------- karty: arkusze jak „Nowe w kolekcji” ---------- */
+.cards{list-style:none;padding:30px var(--gut) 0;max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 26px}
+.card{position:relative;display:flex;flex-direction:column;height:100%;padding:16px 18px 18px;text-decoration:none;color:var(--navy);background:var(--sand);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;
+  box-shadow:0 1px 0 rgba(24,36,62,.08),0 18px 32px rgba(24,36,62,.16)}
+/* rocznik pismem technicznym; zakreślacz pod nim niesie dekadę (jedyna apla na karcie) */
+.yrs{align-self:flex-start;font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:.08em;line-height:1.3;
+  background:linear-gradient(transparent 60%,var(--c) 60%,var(--c) 95%,transparent 95%);padding:0 .15em}
+.card .obj{position:relative;width:100%;aspect-ratio:1/1;margin:8px 0 14px}
+.card .obj img,.card .obj svg{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain}
+.card .obj img{filter:drop-shadow(0 14px 14px rgba(24,36,62,.18));clip-path:none;transition:none}
+.card .obj .sil path{stroke-dashoffset:0;transition:none} /* na liście bez animacji rysowania (gest rysunek → kolor tylko w hero) */
+.lbl{margin-top:auto;border-top:1px solid var(--navy);padding-top:8px}
+.lbl .nm{display:block;font-weight:600;font-size:18px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbl .r2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin-top:2px}
+.lbl .pr{font-weight:800;font-size:16px}
+.lbl .shp{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em}
+a.card:hover .nm,a.card:focus-visible .nm{text-decoration:underline;text-underline-offset:4px}
+.card .nm a{text-decoration:none}.card .nm a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.more{display:flex;justify-content:center;padding:40px var(--gut) 0}
+.more.kat-links{display:block;text-align:center;line-height:2} /* 3.12: rząd linków kategorii łamie się normalnie na telefonie */
+.kat-links a{white-space:nowrap}
+.empty{max-width:1360px;margin:0 auto;padding:40px var(--gut) 0}
+.empty p{font-weight:300;font-size:clamp(22px,2.4vw,32px);line-height:1.25;max-width:24em}
+.empty .row{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:12px}
+.empty a{font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+
+/* Na zamówienie pod listą: gdy nie ma tego, czego ktoś szuka */
+.order{margin-top:80px;border-top:1.5px solid var(--navy)}
+.order .in{max-width:1360px;margin:0 auto;padding:44px var(--gut) 56px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px}
+.order h2{font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.02em}
+.order p{margin-top:8px;max-width:34em}
+
+footer{border-top:1.5px solid var(--navy);padding:40px 0 60px;background:var(--soft)}
+.fgrid{display:grid;grid-template-columns:1fr .8fr .9fr 1.4fr;gap:24px;align-items:start}
+footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+.fsoc{display:flex}.fsoc a{justify-content:flex-start;min-width:44px}.fsoc svg{margin-left:-3px}
+.fmap{display:block;text-decoration:none;max-width:360px}.fmap img{display:block;width:100%;height:auto}
+.fmap span{display:block;font-size:11px;margin-top:6px;line-height:1.5}
+.fmap:hover span,.fmap:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:1199px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+  .fgrid{grid-template-columns:1fr}
+  /* telefon: filtry w panelu od dołu; na ekranie zostaje linijka + jeden wiersz „Filtry · Sortuj” */
+  .fopen{display:inline-flex}
+  .fbar{gap:10px;padding:12px var(--gut)}
+  .fbar > .sortw{margin-left:auto}
+  .fbar > .sortw label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .fpanel{display:none}
+  .fpanel.open{display:flex;flex-direction:column;align-items:stretch;gap:22px;position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:85svh;overflow:auto;
+    background:#fff;border-top:1.5px solid var(--navy);border-radius:16px 16px 0 0;padding:18px var(--gut) 20px;box-shadow:0 -18px 40px rgba(24,36,62,.25)}
+  .fpanel.open .sheet-h{display:flex;justify-content:space-between;align-items:center}
+  .fpanel.open .sheet-h b{font-size:18px}
+  .fpanel.open .sheet-foot{display:flex}.fpanel.open .sheet-foot .btn{width:100%}
+  .fpanel.open .fgroup legend{float:none;display:block;margin-bottom:8px}
+  .scrim{position:fixed;inset:0;z-index:55;background:rgba(24,36,62,.4)}
+  .seg{height:92px;min-width:54px}
+  .seg .lb{left:6px;right:2px;top:10px;flex-direction:column;gap:0}
+  .seg .lb b{font-size:14px;letter-spacing:-.01em}
+  .seg .lb .lg{display:none}.seg .sh{display:inline}
+  .seg .ticks{left:6px;right:6px;bottom:12px;height:30px}.seg .ticks i{height:20px}.seg .ticks i.sold{height:11px}
+  .seg::after{height:22px}
+  .khead{padding-top:28px}
+}
+/* wąski telefon: arkusz w jednym rzędzie — przedmiot po lewej, opis po prawej (jak „Nowe w kolekcji” na głównej) */
+@media(max-width:560px){
+  .cards{grid-template-columns:1fr;gap:16px}
+  .card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"yr yr" "obj lbl";column-gap:14px;align-items:center;padding:14px}
+  .card .yrs{grid-area:yr;justify-self:start}.card .obj{grid-area:obj;margin:6px 0 0}
+  .card .lbl{grid-area:lbl;border-top:0;padding-top:0;margin-top:0;align-self:center}
+  .lbl .nm{white-space:normal;font-size:17px}
+  .lbl .r2{flex-direction:column;align-items:flex-start;gap:4px}
+}
+</style>
+<link rel="canonical" href="https://sloy.pl/en/kolekcja/polish-design/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="pl" href="https://sloy.pl/kolekcja/design-prl/">
+<link rel="alternate" hreflang="en" href="https://sloy.pl/en/kolekcja/polish-design/">
+<link rel="alternate" hreflang="x-default" href="https://sloy.pl/kolekcja/design-prl/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SLOY">
+<meta property="og:title" content="Polish vintage design from the communist era · SLOY">
+<meta property="og:url" content="https://sloy.pl/en/kolekcja/polish-design/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:description" content="Objects from communist-era Poland: FOB trays from Sosnowiec, ZZG Veritas record racks, coat hooks, photo albums, pieces from craft cooperatives. Mostly the 1970s.">
+<meta property="og:image" content="https://sloy.pl/assets/strona-glowna/photo/sofa-veranda-vico-magistretti-cassina-wlochy-1983.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Polish design, 1960s–80s", "description": "Objects from communist-era Poland: FOB trays from Sosnowiec, ZZG Veritas record racks, coat hooks, photo albums, pieces from craft cooperatives. Mostly the 1970s.", "url": "https://sloy.pl/en/kolekcja/polish-design/", "inLanguage": "en", "mainEntity": {"@type": "ItemList", "numberOfItems": 43, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://sloy.pl/en/lot/blue-zzg-veritas-warsaw-modular-record-stand-8-modules-akc-266/", "name": "Blue Veritas set of 8"}, {"@type": "ListItem", "position": 2, "url": "https://sloy.pl/en/lot/red-zzg-veritas-warsaw-modular-vinyl-rack-set-of-8-akc-268/", "name": "Red Veritas set of 8"}, {"@type": "ListItem", "position": 3, "url": "https://sloy.pl/en/lot/red-and-white-zzg-veritas-warsaw-modular-vinyl-organiser-akc-290/", "name": "Red & white Veritas set"}, {"@type": "ListItem", "position": 4, "url": "https://sloy.pl/en/lot/red-orange-photo-album-with-a-discus-thrower-drawn-on-the-cover-and-akc-291/", "name": "Discus thrower album"}, {"@type": "ListItem", "position": 5, "url": "https://sloy.pl/en/lot/vintage-polish-stationery-set-with-poems-by-maria-konopnicka-dek-273/", "name": "Konopnicka stationery"}, {"@type": "ListItem", "position": 6, "url": "https://sloy.pl/en/lot/listy-ze-slaska-vintage-polish-stationery-with-a-coal-mine-headframe-dek-274/", "name": "Letters from Silesia set"}, {"@type": "ListItem", "position": 7, "url": "https://sloy.pl/en/lot/spotkanie-z-wyspianskim-vintage-polish-stationery-set-dek-275/", "name": "Wyspiański stationery"}, {"@type": "ListItem", "position": 8, "url": "https://sloy.pl/en/lot/embossed-sheet-metal-trinket-box-showing-katowices-spodek-arena-and-dek-295/", "name": "Katowice box"}, {"@type": "ListItem", "position": 9, "url": "https://sloy.pl/en/lot/orange-plastic-dessert-tray-set-by-the-lukow-cooperative-poland-1973-ser-179/", "name": "Dessert tray set, 1973"}, {"@type": "ListItem", "position": 10, "url": "https://sloy.pl/en/lot/fob-sosnowiec-vintage-metal-tray-with-cats-and-postage-stamps-poland-ser-220/", "name": "FOB cat stamp tray"}, {"@type": "ListItem", "position": 11, "url": "https://sloy.pl/en/lot/rectangular-vintage-tin-tray-with-kittens-on-postage-stamps-fob-ser-247/", "name": "Rectangular FOB cat tray"}, {"@type": "ListItem", "position": 12, "url": "https://sloy.pl/en/lot/rectangular-metal-tray-with-the-biprostal-tower-company-logo-and-ser-271/", "name": "Biprostal tower tray"}, {"@type": "ListItem", "position": 13, "url": "https://sloy.pl/en/lot/vintage-metal-tray-with-a-map-of-kolobrzeg-wegiel-brunatny-holiday-ser-277/", "name": "Kołobrzeg map tray"}, {"@type": "ListItem", "position": 14, "url": "https://sloy.pl/en/lot/three-round-rainbow-metal-trays-lettered-with-the-name-of-the-ser-278/", "name": "Czystość rainbow trays"}, {"@type": "ListItem", "position": 15, "url": "https://sloy.pl/en/lot/round-vintage-metal-womens-day-tray-dated-8-march-1974-with-cherry-ser-280/", "name": "Women’s Day tray, 1974"}, {"@type": "ListItem", "position": 16, "url": "https://sloy.pl/en/lot/brown-vintage-photo-album-from-communist-era-poland-akc-117/", "name": "Brown photo album"}, {"@type": "ListItem", "position": 17, "url": "https://sloy.pl/en/lot/orange-vintage-photo-album-with-a-camera-on-a-tripod-communist-era-akc-118/", "name": "Camera-cover photo album"}, {"@type": "ListItem", "position": 18, "url": "https://sloy.pl/en/lot/multicolour-zzg-veritas-vinyl-record-rack-with-13-modules-akc-173-2/", "name": "Multicolour Veritas"}, {"@type": "ListItem", "position": 19, "url": "https://sloy.pl/en/lot/colourful-zzg-veritas-record-organiser-with-8-modules-akc-173-3/", "name": "Veritas, 8 modules"}, {"@type": "ListItem", "position": 20, "url": "https://sloy.pl/en/lot/colourful-zzg-veritas-record-stand-with-green-end-modules-akc-173-4/", "name": "Green-ended Veritas"}, {"@type": "ListItem", "position": 21, "url": "https://sloy.pl/en/lot/colourful-zzg-veritas-modular-rack-with-one-white-and-one-green-end-akc-173-5/", "name": "White-ended Veritas"}, {"@type": "ListItem", "position": 22, "url": "https://sloy.pl/en/lot/green-zzg-veritas-modular-vinyl-record-organiser-akc-173-6/", "name": "Green Veritas organiser"}, {"@type": "ListItem", "position": 23, "url": "https://sloy.pl/en/lot/zzg-veritas-modular-record-stand-in-yellow-burgundy-green-white-and-akc-173-7/", "name": "Veritas with a teal ring"}, {"@type": "ListItem", "position": 24, "url": "https://sloy.pl/en/lot/zzg-veritas-modular-record-stand-in-orange-yellow-green-white-and-akc-173-8/", "name": "Veritas with orange"}, {"@type": "ListItem", "position": 25, "url": "https://sloy.pl/en/lot/red-vintage-family-photo-album-from-communist-era-poland-akc-178/", "name": "Red family photo album"}, {"@type": "ListItem", "position": 26, "url": "https://sloy.pl/en/lot/burgundy-string-bound-album-from-communist-era-poland-arch-akc-001/", "name": "Burgundy string album"}, {"@type": "ListItem", "position": 27, "url": "https://sloy.pl/en/lot/black-page-vintage-photo-album-from-communist-era-poland-arch-akc-002/", "name": "Black-page photo album"}, {"@type": "ListItem", "position": 28, "url": "https://sloy.pl/en/lot/commemorative-metal-steelworkers-day-tray-made-for-biprostal-krakow-arch-ser-008/", "name": "Steelworkers’ Day tray"}, {"@type": "ListItem", "position": 29, "url": "https://sloy.pl/en/lot/biprostal-logo-tray-picturing-the-companys-krakow-office-block-with-arch-ser-009/", "name": "Biprostal logo tray"}, {"@type": "ListItem", "position": 30, "url": "https://sloy.pl/en/lot/looped-glass-candle-holder-jagoda-glassworks-attributed-to-eugeniusz-dek-112/", "name": "Jagoda loop candlestick"}, {"@type": "ListItem", "position": 31, "url": "https://sloy.pl/en/lot/rectangular-fob-sosnowiec-tin-tray-with-cats-on-postage-stamps-ser-124/", "name": "FOB cat stamp tray"}, {"@type": "ListItem", "position": 32, "url": "https://sloy.pl/en/lot/predom-zelmer-mixer-with-cabinet-and-lubelskie-fabryki-wag-kitchen-ser-125/", "name": "Zelmer mixer + scale"}, {"@type": "ListItem", "position": 33, "url": "https://sloy.pl/en/lot/fob-sosnowiec-dog-tray-with-stamps-designed-by-janusz-grabianski-ser-135/", "name": "FOB dog stamp tray"}, {"@type": "ListItem", "position": 34, "url": "https://sloy.pl/en/lot/fob-sosnowiec-metal-tray-with-cats-on-stamps-and-a-painted-rim-ser-143/", "name": "Cat tray, painted rim"}, {"@type": "ListItem", "position": 35, "url": "https://sloy.pl/en/lot/round-fob-sosnowiec-metal-tray-with-kittens-in-a-wicker-basket-ser-144/", "name": "Round FOB kitten tray"}, {"@type": "ListItem", "position": 36, "url": "https://sloy.pl/en/lot/spoldzielnia-warta-copper-drinks-coasters-with-a-picasso-motif-ser-145/", "name": "Warta copper coasters"}, {"@type": "ListItem", "position": 37, "url": "https://sloy.pl/en/lot/rectangular-fob-sosnowiec-cat-serving-tray-with-a-postage-stamp-ser-168/", "name": "FOB cat serving tray"}, {"@type": "ListItem", "position": 38, "url": "https://sloy.pl/en/lot/round-fob-sosnowiec-tin-tray-with-kittens-in-a-basket-ser-170/", "name": "FOB kitten wall tray"}, {"@type": "ListItem", "position": 39, "url": "https://sloy.pl/en/lot/round-fob-sosnowiec-tray-with-two-white-kittens-in-a-wicker-basket-ser-171/", "name": "FOB two-kitten tray"}, {"@type": "ListItem", "position": 40, "url": "https://sloy.pl/en/lot/round-fob-sosnowiec-tray-with-dogs-on-stamps-and-city-drawings-ser-172/", "name": "FOB dogs & city tray"}, {"@type": "ListItem", "position": 41, "url": "https://sloy.pl/en/lot/six-copper-coasters-with-picassos-face-of-peace-spoldzielnia-warta-ser-202/", "name": "Face of Peace coasters"}, {"@type": "ListItem", "position": 42, "url": "https://sloy.pl/en/lot/round-lithographed-fob-sosnowiec-tray-with-kittens-in-a-basket-ser-217/", "name": "Litho kitten tray, FOB"}, {"@type": "ListItem", "position": 43, "url": "https://sloy.pl/en/lot/round-metal-tray-with-the-agh-seal-marking-the-universitys-50th-ser-279/", "name": "AGH anniversary tray"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SLOY", "item": "https://sloy.pl/en/"}, {"@type": "ListItem", "position": 2, "name": "Collection", "item": "https://sloy.pl/en/kolekcja/"}, {"@type": "ListItem", "position": 3, "name": "Polish design, 1960s–80s", "item": "https://sloy.pl/en/kolekcja/polish-design/"}]}</script>
+<link rel="stylesheet" href="/assets/zgody/zgody.css?v=6e3744eb">
+<script defer src="/assets/zgody/zgody.js?v=92a555c5" data-polityka="/en/polityka-prywatnosci/#cookies"></script>
+</head>
+<body>
+<a class="skip" href="#lista">Skip to the objects</a>
+<header class="top"><div class="in">
+  <a class="logo" href="/en/"><img src="/assets/strona-glowna/logo-pelne.webp" alt="SLOY · Seems Like Only Yesterday, home"></a>
+  <nav aria-label="Main"><a href="/en/kolekcja/" aria-current="page">Collection</a><a href="/en/na-zamowienie/">Sourcing</a><a href="/en/dla-firm/">Business</a><a href="/en/nasza-opowiesc/">Our story</a><a href="/en/dziennik/">Journal</a></nav>
+  <div class="ic"><button aria-label="Basket"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button><button class="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+
+<main id="tresc">
+<div class="khead">
+  <div class="t"><p class="mono kat-crumb"><a href="/en/kolekcja/">Collection</a> › Polish design</p><h1><span class="k" style="--c:var(--k00)">Polish design, 1960s–80s</span></h1>
+    <p id="lead" hidden></p><p class="kat-intro">Factories and cooperatives in communist Poland made trays, coat hooks, record racks and photo albums that are now finding their way back onto walls and shelves. Most of these pieces date from the 1970s.</p></div>
+  <div class="views" role="group" aria-label="Collection view">
+    <button type="button" data-v="mag" aria-pressed="true">In stock <span class="mono" id="vmag"></span></button>
+    <button type="button" data-v="sold" aria-pressed="false">Sold <span class="mono" id="vsold"></span></button>
+  </div>
+</div>
+
+<!-- linijka dekad: klik w odcinek filtruje, drugi klik zdejmuje filtr -->
+<div class="ruler-wrap"><div class="segs" id="segs" role="group" aria-label="Decade"></div></div>
+
+<div class="fbar">
+  <button type="button" class="chip fopen" id="fopen" aria-expanded="false" aria-controls="fpanel">Filters</button>
+  <div class="fpanel" id="fpanel" role="group" aria-label="Filters">
+    <div class="sheet-h"><b>Filters</b><button type="button" class="linkbtn" id="fclose">Close</button></div>
+    <fieldset class="fgroup" id="gcat"><legend>Category</legend></fieldset>
+    <div class="sheet-foot"><button type="button" class="btn kv" style="--b:var(--k00)" id="fshow">Show</button></div>
+  </div>
+  <div class="sortw"><label for="sort">Sort</label><select id="sort"></select></div>
+</div>
+
+<div class="res" id="res" aria-live="polite"><span class="cnt" id="cnt"></span><span class="act" id="act"></span><button type="button" class="linkbtn" id="clear" hidden>Clear filters</button></div>
+
+<ul class="cards" id="lista" tabindex="-1" aria-label="Objects"><li><a class="card" href="/en/lot/blue-zzg-veritas-warsaw-modular-record-stand-8-modules-akc-266/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-266/blue-zzg-veritas-warsaw-modular-record-stand-8-modules-akc-266-cut.webp?v=1796222481" alt="Blue ZZG Veritas Warsaw modular record stand, 8 modules" loading="lazy" width="445" height="480"></span><span class="lbl"><span class="nm">Blue Veritas set of 8</span><span class="r2"><span class="pr" data-pln="160">160 zł</span></span></span></a></li><li><a class="card" href="/en/lot/red-zzg-veritas-warsaw-modular-vinyl-rack-set-of-8-akc-268/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-268/red-zzg-veritas-warsaw-modular-vinyl-rack-set-of-8-akc-268-cut.webp?v=1796222481" alt="Red ZZG Veritas Warsaw modular vinyl rack, set of 8" loading="lazy" width="480" height="446"></span><span class="lbl"><span class="nm">Red Veritas set of 8</span><span class="r2"><span class="pr" data-pln="160">160 zł</span></span></span></a></li><li><a class="card" href="/en/lot/red-and-white-zzg-veritas-warsaw-modular-vinyl-organiser-akc-290/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-290/red-and-white-zzg-veritas-warsaw-modular-vinyl-organiser-akc-290-cut.webp?v=1796222481" alt="Red and white ZZG Veritas Warsaw modular vinyl organiser" loading="lazy" width="480" height="447"></span><span class="lbl"><span class="nm">Red &amp; white Veritas set</span><span class="r2"><span class="pr" data-pln="160">160 zł</span></span></span></a></li><li><a class="card" href="/en/lot/red-orange-photo-album-with-a-discus-thrower-drawn-on-the-cover-and-akc-291/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-291/red-orange-photo-album-with-a-discus-thrower-drawn-on-the-cover-and-akc-291-cut.webp?v=1796222481" alt="Red-orange photo album with a discus thrower drawn on the cover and black pages inside" loading="lazy" width="480" height="264"></span><span class="lbl"><span class="nm">Discus thrower album</span><span class="r2"><span class="pr" data-pln="70">70 zł</span></span></span></a></li><li><a class="card" href="/en/lot/vintage-polish-stationery-set-with-poems-by-maria-konopnicka-dek-273/"><span class="yrs" style="--c:#B49CF0">[ 198X ]</span><span class="obj"><img src="/img/dek-273/vintage-polish-stationery-set-with-poems-by-maria-konopnicka-dek-273-cut.webp?v=1796222481" alt="Vintage Polish stationery set with poems by Maria Konopnicka" loading="lazy" width="480" height="251"></span><span class="lbl"><span class="nm">Konopnicka stationery</span><span class="r2"><span class="pr" data-pln="100">100 zł</span></span></span></a></li><li><a class="card" href="/en/lot/listy-ze-slaska-vintage-polish-stationery-with-a-coal-mine-headframe-dek-274/"><span class="yrs" style="--c:#B49CF0">[ 198X ]</span><span class="obj"><img src="/img/dek-274/listy-ze-slaska-vintage-polish-stationery-with-a-coal-mine-headframe-dek-274-cut.webp?v=1796222481" alt="Listy ze Śląska vintage Polish stationery with a coal-mine headframe" loading="lazy" width="480" height="246"></span><span class="lbl"><span class="nm">Letters from Silesia set</span><span class="r2"><span class="pr" data-pln="100">100 zł</span></span></span></a></li><li><a class="card" href="/en/lot/spotkanie-z-wyspianskim-vintage-polish-stationery-set-dek-275/"><span class="yrs" style="--c:#B49CF0">[ 198X ]</span><span class="obj"><img src="/img/dek-275/spotkanie-z-wyspianskim-vintage-polish-stationery-set-dek-275-cut.webp?v=1796222481" alt="Spotkanie z Wyspiańskim vintage Polish stationery set" loading="lazy" width="480" height="260"></span><span class="lbl"><span class="nm">Wyspiański stationery</span><span class="r2"><span class="pr" data-pln="100">100 zł</span></span></span></a></li><li><a class="card" href="/en/lot/embossed-sheet-metal-trinket-box-showing-katowices-spodek-arena-and-dek-295/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/dek-295/embossed-sheet-metal-trinket-box-showing-katowices-spodek-arena-and-dek-295-cut.webp?v=1796222481" alt="Embossed sheet-metal trinket box showing Katowice’s Spodek arena and the Silesian Insurgents’ Monument, with the word Katowice" loading="lazy" width="480" height="346"></span><span class="lbl"><span class="nm">Katowice box</span><span class="r2"><span class="pr" data-pln="150">150 zł</span></span></span></a></li><li><a class="card" href="/en/lot/orange-plastic-dessert-tray-set-by-the-lukow-cooperative-poland-1973-ser-179/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-179/orange-plastic-dessert-tray-set-by-the-lukow-cooperative-poland-1973-ser-179-cut.webp?v=1796222481" alt="Orange plastic dessert tray set by the Łuków cooperative, Poland, 1973" loading="lazy" width="480" height="348"></span><span class="lbl"><span class="nm">Dessert tray set, 1973</span><span class="r2"><span class="pr" data-pln="200">200 zł</span></span></span></a></li><li><a class="card" href="/en/lot/fob-sosnowiec-vintage-metal-tray-with-cats-and-postage-stamps-poland-ser-220/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-220/fob-sosnowiec-vintage-metal-tray-with-cats-and-postage-stamps-poland-ser-220-cut.webp?v=1796222481" alt="FOB Sosnowiec vintage metal tray with cats and postage stamps, Poland" loading="lazy" width="480" height="324"></span><span class="lbl"><span class="nm">FOB cat stamp tray</span><span class="r2"><span class="pr" data-pln="125">125 zł</span></span></span></a></li><li><a class="card" href="/en/lot/rectangular-vintage-tin-tray-with-kittens-on-postage-stamps-fob-ser-247/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-247/rectangular-vintage-tin-tray-with-kittens-on-postage-stamps-fob-ser-247-cut.webp?v=1796222481" alt="Rectangular vintage tin tray with kittens on postage stamps, FOB Sosnowiec" loading="lazy" width="480" height="317"></span><span class="lbl"><span class="nm">Rectangular FOB cat tray</span><span class="r2"><span class="pr" data-pln="180">180 zł</span></span></span></a></li><li><a class="card" href="/en/lot/rectangular-metal-tray-with-the-biprostal-tower-company-logo-and-ser-271/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-271/rectangular-metal-tray-with-the-biprostal-tower-company-logo-and-ser-271-cut.webp?v=1796222481" alt="Rectangular metal tray with the Biprostal tower, company logo and Polish Steelworkers’ Day lettering, attributed to FOB Sosnowiec" loading="lazy" width="480" height="324"></span><span class="lbl"><span class="nm">Biprostal tower tray</span><span class="r2"><span class="pr" data-pln="300">300 zł</span></span></span></a></li><li><a class="card" href="/en/lot/vintage-metal-tray-with-a-map-of-kolobrzeg-wegiel-brunatny-holiday-ser-277/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-277/vintage-metal-tray-with-a-map-of-kolobrzeg-wegiel-brunatny-holiday-ser-277-cut.webp?v=1796222481" alt="Vintage metal tray with a map of Kołobrzeg, Węgiel Brunatny holiday resort" loading="lazy" width="480" height="324"></span><span class="lbl"><span class="nm">Kołobrzeg map tray</span><span class="r2"><span class="pr" data-pln="140">140 zł</span></span></span></a></li><li><a class="card" href="/en/lot/three-round-rainbow-metal-trays-lettered-with-the-name-of-the-ser-278/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-278/three-round-rainbow-metal-trays-lettered-with-the-name-of-the-ser-278-cut.webp?v=1796222481" alt="Three round rainbow metal trays lettered with the name of the Czystość workers’ cooperative in Chorzów" loading="lazy" width="480" height="259"></span><span class="lbl"><span class="nm">Czystość rainbow trays</span><span class="r2"><span class="pr" data-pln="150">150 zł</span></span></span></a></li><li><a class="card" href="/en/lot/round-vintage-metal-womens-day-tray-dated-8-march-1974-with-cherry-ser-280/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-280/round-vintage-metal-womens-day-tray-dated-8-march-1974-with-cherry-ser-280-cut.webp?v=1796222481" alt="Round vintage metal Women’s Day tray dated 8 March 1974, with cherry blossom" loading="lazy" width="480" height="479"></span><span class="lbl"><span class="nm">Women’s Day tray, 1974</span><span class="r2"><span class="pr" data-pln="140">140 zł</span></span></span></a></li><li><a class="card" href="/en/lot/brown-vintage-photo-album-from-communist-era-poland-akc-117/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-117/brown-vintage-photo-album-from-communist-era-poland-akc-117-cut.webp?v=1796222480" alt="Brown vintage photo album from communist-era Poland" loading="lazy" width="480" height="315"></span><span class="lbl"><span class="nm">Brown photo album</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/orange-vintage-photo-album-with-a-camera-on-a-tripod-communist-era-akc-118/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-118/orange-vintage-photo-album-with-a-camera-on-a-tripod-communist-era-akc-118-cut.webp?v=1796222480" alt="Orange vintage photo album with a camera on a tripod, communist-era Poland" loading="lazy" width="480" height="290"></span><span class="lbl"><span class="nm">Camera-cover photo album</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/multicolour-zzg-veritas-vinyl-record-rack-with-13-modules-akc-173-2/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-173-2/multicolour-zzg-veritas-vinyl-record-rack-with-13-modules-akc-173-2-3-480.webp" alt="Multicolour ZZG Veritas vinyl record rack with 13 modules" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">Multicolour Veritas</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/colourful-zzg-veritas-record-organiser-with-8-modules-akc-173-3/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-173-3/colourful-zzg-veritas-record-organiser-with-8-modules-akc-173-3-5-480.webp" alt="Colourful ZZG Veritas record organiser with 8 modules" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">Veritas, 8 modules</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/colourful-zzg-veritas-record-stand-with-green-end-modules-akc-173-4/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-173-4/colourful-zzg-veritas-record-stand-with-green-end-modules-akc-173-4-1-480.webp" alt="Colourful ZZG Veritas record stand with green end modules" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">Green-ended Veritas</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/colourful-zzg-veritas-modular-rack-with-one-white-and-one-green-end-akc-173-5/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-173-5/colourful-zzg-veritas-modular-rack-with-one-white-and-one-green-end-akc-173-5-1-480.webp" alt="Colourful ZZG Veritas modular rack with one white and one green end" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">White-ended Veritas</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/green-zzg-veritas-modular-vinyl-record-organiser-akc-173-6/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-173-6/green-zzg-veritas-modular-vinyl-record-organiser-akc-173-6-5-480.webp" alt="Green ZZG Veritas modular vinyl record organiser" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">Green Veritas organiser</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/zzg-veritas-modular-record-stand-in-yellow-burgundy-green-white-and-akc-173-7/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-173-7/zzg-veritas-modular-record-stand-in-yellow-burgundy-green-white-and-akc-173-7-1-480.webp" alt="ZZG Veritas modular record stand in yellow, burgundy, green, white and teal" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">Veritas with a teal ring</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/zzg-veritas-modular-record-stand-in-orange-yellow-green-white-and-akc-173-8/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-173-8/zzg-veritas-modular-record-stand-in-orange-yellow-green-white-and-akc-173-8-6-480.webp" alt="ZZG Veritas modular record stand in orange, yellow, green, white and burgundy" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">Veritas with orange</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/red-vintage-family-photo-album-from-communist-era-poland-akc-178/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/akc-178/red-vintage-family-photo-album-from-communist-era-poland-akc-178-cut.webp?v=1795703573" alt="Red vintage family photo album from communist-era Poland" loading="lazy" width="480" height="319"></span><span class="lbl"><span class="nm">Red family photo album</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/burgundy-string-bound-album-from-communist-era-poland-arch-akc-001/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/arch-akc-001/burgundy-string-bound-album-from-communist-era-poland-arch-akc-001-cut.webp?v=1795703573" alt="Burgundy string-bound album from communist-era Poland" loading="lazy" width="480" height="419"></span><span class="lbl"><span class="nm">Burgundy string album</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/black-page-vintage-photo-album-from-communist-era-poland-arch-akc-002/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/arch-akc-002/black-page-vintage-photo-album-from-communist-era-poland-arch-akc-002-cut.webp?v=1795703572" alt="Black-page vintage photo album from communist-era Poland" loading="lazy" width="480" height="426"></span><span class="lbl"><span class="nm">Black-page photo album</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/commemorative-metal-steelworkers-day-tray-made-for-biprostal-krakow-arch-ser-008/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/arch-ser-008/commemorative-metal-steelworkers-day-tray-made-for-biprostal-krakow-arch-ser-008-cut.webp?v=1795703574" alt="Commemorative metal Steelworkers’ Day tray made for Biprostal Kraków" loading="lazy" width="480" height="327"></span><span class="lbl"><span class="nm">Steelworkers’ Day tray</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/biprostal-logo-tray-picturing-the-companys-krakow-office-block-with-arch-ser-009/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/arch-ser-009/biprostal-logo-tray-picturing-the-companys-krakow-office-block-with-arch-ser-009-cut.webp?v=1795703574" alt="Biprostal logo tray picturing the company’s Kraków office block, with gilt Polish holiday lettering" loading="lazy" width="480" height="298"></span><span class="lbl"><span class="nm">Biprostal logo tray</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/looped-glass-candle-holder-jagoda-glassworks-attributed-to-eugeniusz-dek-112/"><span class="yrs" style="--c:#B49CF0">[ 198X ]</span><span class="obj"><img src="/img/dek-112/looped-glass-candle-holder-jagoda-glassworks-attributed-to-eugeniusz-dek-112-cut.webp?v=1795703573" alt="Looped glass candle holder, Jagoda glassworks, attributed to Eugeniusz Kość" loading="lazy" width="373" height="480"></span><span class="lbl"><span class="nm">Jagoda loop candlestick</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/rectangular-fob-sosnowiec-tin-tray-with-cats-on-postage-stamps-ser-124/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-124/rectangular-fob-sosnowiec-tin-tray-with-cats-on-postage-stamps-ser-124-cut.webp?v=1795703574" alt="Rectangular FOB Sosnowiec tin tray with cats on postage stamps" loading="lazy" width="480" height="224"></span><span class="lbl"><span class="nm">FOB cat stamp tray</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/predom-zelmer-mixer-with-cabinet-and-lubelskie-fabryki-wag-kitchen-ser-125/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-125/predom-zelmer-mixer-with-cabinet-and-lubelskie-fabryki-wag-kitchen-ser-125-4-480.webp" alt="Predom Zelmer mixer with cabinet and Lubelskie Fabryki Wag kitchen scale" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">Zelmer mixer + scale</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/fob-sosnowiec-dog-tray-with-stamps-designed-by-janusz-grabianski-ser-135/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-135/fob-sosnowiec-dog-tray-with-stamps-designed-by-janusz-grabianski-ser-135-cut.webp?v=1795703574" alt="FOB Sosnowiec dog tray with stamps designed by Janusz Grabiański" loading="lazy" width="471" height="480"></span><span class="lbl"><span class="nm">FOB dog stamp tray</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/fob-sosnowiec-metal-tray-with-cats-on-stamps-and-a-painted-rim-ser-143/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-143/fob-sosnowiec-metal-tray-with-cats-on-stamps-and-a-painted-rim-ser-143-1-480.webp" alt="FOB Sosnowiec metal tray with cats on stamps and a painted rim" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">Cat tray, painted rim</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/round-fob-sosnowiec-metal-tray-with-kittens-in-a-wicker-basket-ser-144/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-144/round-fob-sosnowiec-metal-tray-with-kittens-in-a-wicker-basket-ser-144-cut.webp?v=1795703573" alt="Round FOB Sosnowiec metal tray with kittens in a wicker basket" loading="lazy" width="478" height="480"></span><span class="lbl"><span class="nm">Round FOB kitten tray</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/spoldzielnia-warta-copper-drinks-coasters-with-a-picasso-motif-ser-145/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-145/spoldzielnia-warta-copper-drinks-coasters-with-a-picasso-motif-ser-145-1-480.webp" alt="Spółdzielnia Warta copper drinks coasters with a Picasso motif" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">Warta copper coasters</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/rectangular-fob-sosnowiec-cat-serving-tray-with-a-postage-stamp-ser-168/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-168/rectangular-fob-sosnowiec-cat-serving-tray-with-a-postage-stamp-ser-168-cut.webp?v=1795703574" alt="Rectangular FOB Sosnowiec cat serving tray with a postage stamp collage" loading="lazy" width="480" height="337"></span><span class="lbl"><span class="nm">FOB cat serving tray</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/round-fob-sosnowiec-tin-tray-with-kittens-in-a-basket-ser-170/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-170/round-fob-sosnowiec-tin-tray-with-kittens-in-a-basket-ser-170-cut.webp?v=1795703574" alt="Round FOB Sosnowiec tin tray with kittens in a basket" loading="lazy" width="479" height="480"></span><span class="lbl"><span class="nm">FOB kitten wall tray</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/round-fob-sosnowiec-tray-with-two-white-kittens-in-a-wicker-basket-ser-171/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-171/round-fob-sosnowiec-tray-with-two-white-kittens-in-a-wicker-basket-ser-171-1-480.webp" alt="Round FOB Sosnowiec tray with two white kittens in a wicker basket" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">FOB two-kitten tray</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/round-fob-sosnowiec-tray-with-dogs-on-stamps-and-city-drawings-ser-172/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-172/round-fob-sosnowiec-tray-with-dogs-on-stamps-and-city-drawings-ser-172-3-480.webp" alt="Round FOB Sosnowiec tray with dogs on stamps and city drawings, designed by Janusz Grabiański" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">FOB dogs &amp; city tray</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/six-copper-coasters-with-picassos-face-of-peace-spoldzielnia-warta-ser-202/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-202/six-copper-coasters-with-picassos-face-of-peace-spoldzielnia-warta-ser-202-5-480.webp" alt="Six copper coasters with Picasso’s “Face of Peace”, Spółdzielnia Warta" loading="lazy" width="480" height="480"></span><span class="lbl"><span class="nm">Face of Peace coasters</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/round-lithographed-fob-sosnowiec-tray-with-kittens-in-a-basket-ser-217/"><span class="yrs" style="--c:#FF850C">[ 197X ]</span><span class="obj"><img src="/img/ser-217/round-lithographed-fob-sosnowiec-tray-with-kittens-in-a-basket-ser-217-cut.webp?v=1795703574" alt="Round lithographed FOB Sosnowiec tray with kittens in a basket" loading="lazy" width="480" height="478"></span><span class="lbl"><span class="nm">Litho kitten tray, FOB</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li><li><a class="card" href="/en/lot/round-metal-tray-with-the-agh-seal-marking-the-universitys-50th-ser-279/"><span class="yrs" style="--c:#3CC4A6">[ 196X ]</span><span class="obj"><img src="/img/ser-279/round-metal-tray-with-the-agh-seal-marking-the-universitys-50th-ser-279-cut.webp?v=1796222481" alt="Round metal tray with the AGH seal marking the university’s 50th anniversary, Kraków 1919–1969" loading="lazy" width="479" height="480"></span><span class="lbl"><span class="nm">AGH anniversary tray</span><span class="r2"><span class="pr">Sprzedane</span></span></span></a></li></ul>
+<div class="empty" id="empty" hidden><p>Nothing matches these filters.</p>
+  <div class="row"><button type="button" class="linkbtn" id="clear2">Clear filters</button><a href="/en/na-zamowienie/">Looking for something specific? Sourcing →</a></div></div>
+<div class="more" id="more" hidden><button type="button" class="btn kv" style="--b:var(--k00)" id="morebtn"></button></div>
+
+<p class="more kat-links">See also: <a href="/en/kolekcja/vintage-lighting/">Vintage lamps</a> · <a href="/en/kolekcja/vintage-furniture/">Vintage furniture</a> · <a href="/en/kolekcja/1970s/">1970s</a> · <a href="/en/kolekcja/1980s/">1980s</a> · <a href="/en/kolekcja/italian-design/">Italian design</a> · <a href="/en/kolekcja/scandinavian-design/">Scandinavian design</a> · <a href="/en/kolekcja/">Whole collection</a></p>
+<section class="order" aria-labelledby="order-h"><div class="in">
+  <div><h2 id="order-h">Can’t see what you’re <span class="k" style="--c:var(--k60)">after</span>?</h2>
+    <p>Tell us the maker, model, designer, colour and budget. The search can take anything from a few weeks to a few months.</p></div>
+  <a class="btn kv" style="--b:var(--k60)" href="/en/na-zamowienie/">Send a brief</a>
+</div></section>
+</main>
+
+<footer><div class="wrap fgrid">
+  <div><img src="/assets/strona-glowna/logo-pelne.webp" alt="SLOY · Seems Like Only Yesterday" style="height:96px;width:auto"></div>
+  <div><a href="/en/kolekcja/">Collection</a><a href="/en/na-zamowienie/">Sourcing</a><a href="/en/dla-firm/">Business</a><a href="/en/dziennik/">Journal</a><a href="/en/dostawa-i-zwroty/">Delivery and returns</a><a href="/en/pytania/">Questions</a></div>
+  <div><a href="mailto:hello@sloy.pl">hello@sloy.pl</a><a href="tel:+48690640002">+48&nbsp;690&nbsp;640&nbsp;002</a><div class="fsoc">
+    <a href="https://www.instagram.com/sloy_pl/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.facebook.com/profile.php?id=61583947125266" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a>
+    <a href="https://www.tiktok.com/@sloypl" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16.6 3h-3.1v12.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.5a5.8 5.8 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-4.3-4.4z"/></svg></a>
+    <a href="https://www.linkedin.com/company/135677460" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h2.9v1.7c.4-.8 1.4-1.9 3.3-1.9 3.1 0 3.8 2 3.8 4.7V21h-3v-6.6c0-1.6 0-3.5-2.1-3.5-2.2 0-2.5 1.7-2.5 3.4V21H9z"/></svg></a>
+    <a href="https://www.youtube.com/@sloy_pl" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8l5.4 3.2z"/></svg></a>
+  </div></div>
+  <div><a class="fmap" href="https://maps.google.com/?cid=6932175115155097903" target="_blank" rel="noopener">
+    <img src="/assets/mapa-przewoz-biala.svg" width="720" height="400" loading="lazy" alt="How to find us: SLOY warehouse, ul. Przewóz 34, Kraków">
+    <span class="mono">ul.&nbsp;Przewóz 34 (entrance from ul.&nbsp;Myśliwska), Kraków · visits by appointment · navigate to the pin, not the address: Google Maps ↗</span></a></div>
+</div><nav class="wrap flegal" aria-label="Legal"><a href="/en/regulamin/">Terms and conditions</a><a href="/en/polityka-prywatnosci/">Privacy and cookies</a><a href="/en/zwroty/">Returns and complaints</a><button type="button" class="zgody-otworz" data-cookie-settings>Cookie settings</button></nav></footer>
+
+<script src="/assets/lots-en.js?v=52e1ded6"></script>
+<script>window.KAT=1;window.KATDEC={"1970": "/en/kolekcja/1970s/", "1980": "/en/kolekcja/1980s/"};window.KOLURL="/en/kolekcja/";window.LOTS=window.LOTS.filter(function(c){return ["AKC-117", "AKC-118", "AKC-173-2", "AKC-173-3", "AKC-173-4", "AKC-173-5", "AKC-173-6", "AKC-173-7", "AKC-173-8", "AKC-178", "AKC-266", "AKC-268", "AKC-290", "AKC-291", "ARCH-AKC-001", "ARCH-AKC-002", "ARCH-SER-008", "ARCH-SER-009", "DEK-112", "DEK-273", "DEK-274", "DEK-275", "DEK-295", "SER-124", "SER-125", "SER-135", "SER-143", "SER-144", "SER-145", "SER-168", "SER-170", "SER-171", "SER-172", "SER-179", "SER-202", "SER-217", "SER-220", "SER-247", "SER-271", "SER-277", "SER-278", "SER-279", "SER-280"].indexOf(c.sku)>=0})</script>
+<script src="/assets/en/shared.js?v=b94e5f9c"></script>
+<script>
+const {KV,DECN,silhouette}=SLOY,$=id=>document.getElementById(id);
+// stara wersja shared.js z pamięci przeglądarki nie ma SLOY.all — wymuś świeżą zamiast pustej strony
+if(typeof SLOY.all!=='function'){if(!sessionStorage.getItem('sloyReload')){sessionStorage.setItem('sloyReload','1');location.reload()}
+  else document.getElementById('cnt').textContent='The collection didn’t load. Please refresh the page (Ctrl+F5).'}
+const Q=new URLSearchParams(location.search);
+let ALL=SLOY.all();
+/* test skali: ?skala=1 — dokłada kopie, aż jest ok. 60 dostępnych i 100 sprzedanych (tyle ma być przed startem) */
+if(Q.get('skala')){const av=ALL.filter(i=>!i.sold),src=ALL.slice();let k=0;
+  while(ALL.filter(i=>!i.sold).length<60){const s=av[k++%av.length];ALL.push({...s,n:ALL.length,slug:s.slug+'~'+k})}
+  k=0;while(ALL.filter(i=>i.sold).length<100){const s=src[k++%src.length];ALL.push({...s,n:ALL.length,slug:s.slug+'~s'+k,sold:true,priceLabel:'Sold'})}}
+
+const DECS=[1960,1970,1980,1990,2000,'none'];
+const SH={1960:'1960s',1970:'1970s',1980:'1980s',1990:'1990s',2000:'2000+',none:'n/d'};
+const CATS=['Meble','Oświetlenie','Dodatki'];
+const CATN={'Meble':'Furniture','Oświetlenie':'Lighting','Dodatki':'Objects'},cn=c=>CATN[c]||c; // data stays Polish, labels English
+const SORTS=[['dom','Featured'],['rok','Year: oldest first'],['rok-','Year: newest first'],['cena','Price: low to high'],['cena-','Price: high to low']];
+const PAGE=matchMedia('(max-width:900px)').matches?12:24;
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').toLowerCase();
+const S={v:Q.get('widok')==='sprzedane'?'sold':'mag',dec:Q.get('dekada'),cat:Q.get('kat'),sort:Q.get('sort')||'dom',shown:PAGE};
+if(S.dec&&S.dec!=='bd')S.dec=+S.dec;if(S.dec==='bd')S.dec='none';
+const pl=(n,a,b)=>n===1?a:b;
+const keyOf=d=>d==='none'?'bd':d;
+
+/* filtry: każda grupa liczy się z pozostałymi (liczniki dekad pokazują, ile zostanie po kliknięciu) */
+const pass=(it,skip)=>(it.sold===(S.v==='sold'))&&(skip==='dec'||S.dec==null||it.key===S.dec)&&(skip==='cat'||!S.cat||slug(it.cat)===S.cat);
+
+// linijka
+const segs=$('segs');
+DECS.forEach(d=>{const b=document.createElement('button');b.type='button';b.className='seg';b.dataset.d=d;b.style.setProperty('--c',KV[d]);
+  b.innerHTML=`<span class="lb"><b><span class="lg">${DECN[d]}</span><span class="sh">${SH[d]}</span></b><span class="n"></span></span><span class="ticks" aria-hidden="true"></span><span class="band" aria-hidden="true"></span>`;
+  b.onclick=()=>{if(b.dataset.go){location.href=b.dataset.go;return}if(b.getAttribute('aria-disabled')==='true')return;S.dec=S.dec===d?null:d;S.shown=PAGE;render()};segs.appendChild(b)});
+// kategorie i dostawa
+const chip=(txt,on)=>`<button type="button" class="chip" aria-pressed="${on}">${txt}</button>`;
+function groups(){
+  $('gcat').innerHTML='<legend>Category</legend>'+CATS.map(c=>chip(cn(c),S.cat===slug(c))).join('');
+  [...$('gcat').querySelectorAll('.chip')].forEach((b,i)=>b.onclick=()=>{const v=slug(CATS[i]);S.cat=S.cat===v?null:v;S.shown=PAGE;render();refocus('gcat',i)})}
+/* Dostawa (23.11.2026): bez filtra i bez „Transport: …” na kartach — na liście wybiera się oczami (przedmiot, dekada, cena);
+   pełna informacja o dostawie jest na stronie produktu, przy cenie i „Kupuję”. Jeśli wróci, to jako jeden przełącznik „Wyślemy paczką”. */
+// przyciski grup są rysowane od nowa — fokus wraca na ten sam przycisk (klawiatura nie gubi miejsca)
+const refocus=(g,i)=>{const b=$(g).querySelectorAll('.chip')[i];b&&b.focus()};
+// sortowanie (w „Sprzedanych” bez sortowania po cenie — ceny nie pokazujemy)
+const sel=$('sort');sel.onchange=()=>{S.sort=sel.value;render()};
+function sorts(){const ok=SORTS.filter(([v])=>S.v==='mag'||!v.startsWith('cena'));if(!ok.find(([v])=>v===S.sort))S.sort='dom';
+  sel.innerHTML=ok.map(([v,t])=>`<option value="${v}"${v===S.sort?' selected':''}>${t}</option>`).join('')}
+const cmp={dom:(a,b)=>a.n-b.n,rok:(a,b)=>a.yearSort-b.yearSort||a.n-b.n,'rok-':(a,b)=>(b.yearSort===9999?-1:b.yearSort)-(a.yearSort===9999?-1:a.yearSort)||a.n-b.n,
+  cena:(a,b)=>a.priceNum-b.priceNum,'cena-':(a,b)=>b.priceNum-a.priceNum};
+
+// widok
+document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;S.shown=PAGE;render()});
+
+function card(it){
+  const yr=`<span class="yrs" style="--c:${it.kv}">[ ${it.yearLabel} ]</span>`;
+  // 25.11.2026: sprzedane = ta sama karta co dostępne (kolor, link do produktu), zamiast ceny „Sprzedane”;
+  // „Znajdź podobne” jest na stronie produktu, nie na karcie
+  return `<li><a class="card" href="${it.href}" aria-label="${it.short}, ${it.decName}, ${it.yearLabel}, ${it.priceLabel}">${yr}
+    <span class="obj"><img src="${it.cut}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy" width="${it.w}" height="${it.h}"></span>
+    <span class="lbl"><span class="nm">${it.short}</span><span class="r2"><span class="pr"${!it.sold&&it.priceNum!=null?` data-pln="${it.priceNum}"`:''}>${it.priceLabel}</span></span></span></a></li>`}
+
+function render(){
+  // przełącznik widoku + liczniki widoków (z danych)
+  document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.v));
+  $('vmag').textContent=ALL.filter(i=>!i.sold).length;$('vsold').textContent=ALL.filter(i=>i.sold).length;
+  $('lead').textContent=S.v==='mag'?'Everything currently in our Kraków warehouse. Most pieces are one of a kind.'
+    :'These pieces have found their homes. Want something similar? Open one and choose “Find similar”: a sourcing brief opens with its details already filled in.';
+  sorts();groups();
+  // linijka: szerokość odcinka rośnie z liczbą przedmiotów, kreska = przedmiot
+  segs.classList.toggle('has',S.dec!=null);
+  [...segs.children].forEach(b=>{const d=b.dataset.d==='none'?'none':+b.dataset.d,list=ALL.filter(i=>i.key===d&&pass(i,'dec')).sort(cmp.rok),n=list.length,on=S.dec===d;
+    b.style.flexGrow=n+3;const go=window.KAT&&!n&&!on&&d!=='none'?((window.KATDEC||{})[d]||(window.KOLURL||'/kolekcja/')+'?dekada='+d):'';if(go)b.dataset.go=go;else delete b.dataset.go;/* 3.12 właściciel: na stronie kategorii inna dekada prowadzi do swojej strony (albo kolekcji z tą dekadą) */b.hidden=d==='none'&&!n&&!on;b.setAttribute('aria-pressed',on);b.setAttribute('aria-disabled',String(!go&&!n&&!on));
+    b.setAttribute('aria-label',`${DECN[d]}: ${n} ${pl(n,'object','objects')}`);
+    b.querySelector('.n').textContent=go?'→':n;if(go)b.setAttribute('aria-label','Go to: '+DECN[d]);
+    b.querySelector('.ticks').innerHTML=list.map((it,k)=>`<i${it.sold?' class="sold"':''} style="left:${((k+.5)/n*100).toFixed(2)}%"></i>`).join('')});
+  // lista
+  const list=ALL.filter(i=>pass(i)).sort(cmp[S.sort]||cmp.dom),n=list.length;
+  $('lista').innerHTML=list.slice(0,S.shown).map(card).join('');
+  $('empty').hidden=n>0;
+  const rest=n-S.shown;$('more').hidden=rest<=0;if(rest>0)$('morebtn').textContent=`Show ${Math.min(PAGE,rest)} more (of ${rest})`;
+  $('cnt').textContent=S.v==='mag'?`${n} ${pl(n,'object','objects')} in stock`:`${n} sold`;
+  const act=[S.dec!=null&&DECN[S.dec],S.cat&&cn(CATS.find(c=>slug(c)===S.cat))].filter(Boolean);
+  $('act').textContent=act.length?'· '+act.join(' · '):'';$('clear').hidden=!act.length;
+  const fc=[S.cat].filter(Boolean).length;$('fopen').textContent=fc?`Filters (${fc})`:'Filters';
+  $('fshow').textContent=`Show ${n} ${pl(n,'object','objects')}`;
+  // adres = stan (da się podlinkować, „wstecz” z karty produktu wraca do tych samych filtrów)
+  const u=new URLSearchParams();if(S.v==='sold')u.set('widok','sprzedane');if(S.dec!=null)u.set('dekada',keyOf(S.dec));if(S.cat)u.set('kat',S.cat);if(S.sort!=='dom')u.set('sort',S.sort);
+  if(Q.get('skala'))u.set('skala',1);history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));
+}
+const clear=()=>{S.dec=S.cat=null;S.shown=PAGE;render();$('lista').focus()};$('clear').onclick=clear;$('clear2').onclick=clear;
+$('morebtn').onclick=()=>{const first=S.shown;S.shown+=PAGE;render();const li=$('lista').children[first];if(li){const f=li.querySelector('a,button');f&&f.focus()}};
+
+// telefon: panel filtrów od dołu (Esc zamyka, fokus wraca na „Filtry”)
+const panel=$('fpanel'),fo=$('fopen');let scrim=null;
+function openP(){panel.classList.add('open');fo.setAttribute('aria-expanded','true');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
+  scrim=document.createElement('div');scrim.className='scrim';scrim.onclick=closeP;document.body.appendChild(scrim);$('fclose').focus()}
+function closeP(){panel.classList.remove('open');fo.setAttribute('aria-expanded','false');panel.setAttribute('role','group');panel.removeAttribute('aria-modal');scrim&&scrim.remove();scrim=null;fo.focus()}
+fo.onclick=openP;$('fclose').onclick=closeP;$('fshow').onclick=()=>{closeP();$('lista').focus()};
+addEventListener('keydown',e=>{if(!panel.classList.contains('open'))return;if(e.key==='Escape')return closeP();if(e.key!=='Tab')return;const f=panel.querySelectorAll('button'),a=f[0],z=f[f.length-1],d=document.activeElement;if(!panel.contains(d)||(e.shiftKey?d===a:d===z)){e.preventDefault();(e.shiftKey?z:a).focus()}});
+matchMedia('(min-width:901px)').addEventListener('change',e=>{if(!e.matches||!panel.classList.contains('open'))return;closeP();$('gcat').querySelector('.chip').focus()});
+render();
+</script>
+<script src="/assets/en/menu.js?v=41b4f783"></script>
+</body>
+</html>

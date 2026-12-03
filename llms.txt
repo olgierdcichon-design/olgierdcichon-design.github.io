@@ -1,0 +1,34 @@
+# SLOY (Seems Like Only Yesterday)
+
+> Sklep z designem vintage w Krakowie: lampy, meble i dodatki z lat 60.–2000, oryginały z opisaną historią. Vintage design shop in Kraków, Poland: lamps, furniture and objects from the 1960s to the 2000s. Strona PL i EN (/en/).
+
+## Kolekcja / Collection
+- [Kolekcja](https://sloy.pl/kolekcja/): wszystkie dostępne przedmioty z cenami
+- [Lampy vintage](https://sloy.pl/kolekcja/lampy-vintage/): Lampy vintage z lat 70., 80. i 90.: Artemide, Pan Leuchten, Heico, kinkiety space age. Każda przechodzi przegląd elektryczny. Wysyłka z Krakowa.
+- [Meble vintage](https://sloy.pl/kolekcja/meble-vintage/): Sofy, fotele i krzesła vintage: Cassina, Ligne Roset, Moroso i znaleziska z targów. Meble z lat 60.–2000, odbiór w Krakowie albo dostawa po wycenie.
+- [Design z lat 70.](https://sloy.pl/kolekcja/lata-70/): Przedmioty z lat 70.: ceramika fat lava, lampy space age, plastik w kolorach epoki, design z PRL. Oryginały, nie repliki. Wysyłka z Krakowa.
+- [Design z lat 80.](https://sloy.pl/kolekcja/lata-80/): Lata 80. w oryginale: sofy Cassina Veranda, włoskie lampy Lumina, postmodernizm i plastik Herlitz. Wysyłka z Krakowa.
+- [Włoski design vintage](https://sloy.pl/kolekcja/wloski-design/): Włoski design z lat 70.–90.: sofy Cassina Veranda i Portovenere, lampki Artemide Microlight, Kartell, Moroso, Driade. Oryginały z Włoch.
+- [Design z PRL](https://sloy.pl/kolekcja/design-prl/): Przedmioty z PRL: tace FOB z Sosnowca, stojaki na płyty ZZG Veritas, wieszaki, albumy na zdjęcia, wyroby spółdzielni. Głównie lata 70.
+- [Design skandynawski](https://sloy.pl/kolekcja/design-skandynawski/): Duńska kamionka z Humlebæk, Søholm i Knabstrup, szwedzkie kinkiety Belid i Ateljé Lyktan, projekty Stiga Lindberga. Oryginały z lat 60.–80., wysyłka z Krakowa.
+
+## Dziennik (historie przedmiotów i marek)
+- [Cassina Veranda: sofa Magistrettiego, która zmienia kształt](https://sloy.pl/dziennik/veranda-magistretti-cassina/): Vico Magistretti zaprojektował Verandę dla Cassiny w 1983 roku. Jedna sofa, kilka ustawień.
+- [Kolor roku 2027 Pantone: kto go wybiera i dlaczego Aqua Splash](https://sloy.pl/dziennik/pantone-kolor-roku-jak-wybierany/): Kto wybiera kolor roku, na co patrzy i dlaczego część środowiska nie jest przekonana. Z filmem.
+- [Ukryty Format: ośrodek z PRL-u, w którym niczego nie trzeba było zmieniać](https://sloy.pl/dziennik/formy-zastane-ukryty-format/): Las, jezioro i biały budynek z lat 70. Z filmem.
+- [Luigi Colani: projektant wszystkiego, oprócz linii prostych](https://sloy.pl/dziennik/luigi-colani/): Wanna, ciężarówka, rower, fortepian i samolot na tysiąc pasażerów.
+- [Kintsugi: złoto w miejscu pęknięcia](https://sloy.pl/dziennik/kintsugi/): Stłuczona miska zwykle kończy w koszu. W Japonii może dostać złote szwy.
+- [Jak myć starą ceramikę i czy można w zmywarce?](https://sloy.pl/dziennik/jak-myc-stara-ceramike/): Co można śmiało umyć, co lepiej tylko odkurzyć, a co zrobić z pęknięciem.
+- [Jak dbać o drewniane meble? Kurz, wosk i spray](https://sloy.pl/dziennik/jak-dbac-o-drewniane-meble/): Miękka ściereczka, spokojne miejsce i wosk raz w roku. A spray? Zależy.
+- [Fat lava: jak rozpoznać zachodnioniemiecką ceramikę?](https://sloy.pl/dziennik/fat-lava-jak-rozpoznac/): Fat lava to ceramika z RFN o grubym, chropowatym szkliwie. Szkliwo, spód, numer wzoru i stan.
+- [Memphis i postmodernizm: design, który miał drażnić](https://sloy.pl/dziennik/memphis-postmodernizm-design/): Grupa Memphis powstała w Mediolanie w grudniu 1980 roku wokół Ettore Sottsassa. Co z niej zostało w meblach lat 80. i 90.?
+- [Lampka miś Heico czy Messow? Historia i jak je odróżnić](https://sloy.pl/dziennik/heico-messow-lampki-misie/): Heico i Messow: co mówią oznaczenia, opakowanie i wygląd.
+
+## Informacje
+- [Pytania i odpowiedzi](https://sloy.pl/pytania/)
+- [O SLOY](https://sloy.pl/nasza-opowiesc/)
+- [Dostawa i zwroty](https://sloy.pl/dostawa-i-zwroty/)
+- [Regulamin](https://sloy.pl/regulamin/)
+
+## English
+- [SLOY in English](https://sloy.pl/en/)
