@@ -245,7 +245,7 @@ if(Q.get('skala')){const av=ALL.filter(i=>!i.sold),src=ALL.slice();let k=0;
   k=0;while(ALL.filter(i=>i.sold).length<100){const s=src[k++%src.length];ALL.push({...s,n:ALL.length,slug:s.slug+'~s'+k,sold:true,priceLabel:'Sprzedane'})}}
 
 const DECS=[1960,1970,1980,1990,2000,'none'];
-const SH={1960:'60.',1970:'70.',1980:'80.',1990:'90.',2000:'2000+',none:'b.d.'};
+const SH={1960:'1960',1970:'1970',1980:'1980',1990:'1990',2000:'2000+',none:'b.d.'};
 const CATS=['Meble','Oświetlenie','Dodatki'];
 const SORTS=[['dom','Domyślnie'],['rok','Rok: od najstarszych'],['rok-','Rok: od najnowszych'],['cena','Cena rosnąco'],['cena-','Cena malejąco']];
 const PAGE=matchMedia('(max-width:900px)').matches?12:24;
