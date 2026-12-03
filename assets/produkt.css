@@ -43,6 +43,15 @@ input[type=range]:focus-visible{outline:3px solid var(--navy);outline-offset:2px
 .infobar .bk{display:block;margin:0 0 2px}.infobar .bv{display:grid;min-height:2.4em;font-size:15px;line-height:1.2}/* CTA nad nazwą, nigdy w jednej linii (właściciel 2.12) */
 .infobar .track{position:absolute;left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:0}
 .thumbs .rys{background:var(--sand)}.thumbs .rys img{object-fit:contain;padding:3px}
+/* 3.12 właściciel: na telefonie rysunek był 1,6× mniejszy niż zdjęcia → pasek i suwak pod kwadratem, rysunek na całe okno;
+   na zdjęciach miejsce paska zostaje (visibility), więc strona nie przeskakuje */
+@media(max-width:600px){
+  .stage{aspect-ratio:auto;background:none!important;border-radius:0;overflow:visible} /* !important: JS maluje tło okna inline; tu kolor daje prostokąt tła w SVG */
+  .stage .live{height:auto}
+  .stage .live svg{flex:none;aspect-ratio:1/1;border-radius:8px}
+  .stage .infobar{width:100%;margin-top:10px}
+  .stage .pview{bottom:auto;aspect-ratio:1/1;border-radius:8px;overflow:hidden}
+}
 
 /* miniatury: pierwsza = kolorowanka */
 .thumbs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:10px}
