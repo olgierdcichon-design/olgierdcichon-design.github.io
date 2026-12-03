@@ -715,12 +715,13 @@ let pc=-1;const minis=RI.map((it,i)=>{const b=document.createElement('button');b
   if(it.g){b.classList.add('hasg');b.innerHTML=`<img class="gr" src="${it.g}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"><img class="cl" alt="${(it.short||'').replace(/"/g,'″')}">`;
     const kol=()=>{const c=b.querySelector('.cl');if(!c.src)c.src=it.cut};b.addEventListener('pointerenter',kol);b.addEventListener('focus',kol);b.kol=kol}
   else b.innerHTML=`<img src="${it.cut}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`;b.onclick=()=>pick(i,true);track.appendChild(b);return b});
-function pick(i,center){pc=i;const it=RI[i];minis.forEach((m,k)=>m.classList.toggle('on',k===i));minis[i].kol&&minis[i].kol();
+function pick(i,center,instant){pc=i;const it=RI[i];minis.forEach((m,k)=>m.classList.toggle('on',k===i));minis[i].kol&&minis[i].kol();
   $('pyr').textContent='[ '+it.yearLabel+' ]';$('pnm').textContent=it.short;$('ppr').innerHTML=plnTag(it.priceNum,it.price);$('pdec').innerHTML=`<i style="background:${it.kv}"></i><span class="mono">${it.decName}</span>`;
   // poniżej hero przedmioty są od razu w kolorze (gest rysunek → kolor tylko raz, w hero)
   const o=$('pobj');o.href=it.href;o.innerHTML=`<img src="${it.cut}" alt="${it.short}: discover the story">`;$('pnm').href=it.href;$('pgo').href=it.href;$('pgo').style.visibility=it.sold?'hidden':'visible'; // miejsce zostaje — układ nie skacze
   markDec(it.dec);
-  if(center) ruler.scrollTo({left:it.x-ruler.clientWidth/2,behavior:reduce?'auto':'smooth'})}
+  if(center){decLock=Date.now()+1000;ruler.scrollTo({left:it.x-ruler.clientWidth/2,behavior:reduce||instant?'auto':'smooth'})}} /* 3.12 właściciel: przy automatycznym przewinięciu dekada nie przeskakuje 60→70→80 */
+let decLock=0;['pointerdown','touchstart','wheel'].forEach(ev=>ruler.addEventListener(ev,()=>decLock=0,{passive:true}));
 let dn=null;ruler.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')dn={x:e.clientX,s:ruler.scrollLeft}});
 addEventListener('pointermove',e=>{if(dn)ruler.scrollLeft=dn.s-(e.clientX-dn.x)});addEventListener('pointerup',()=>dn=null);
 // strzałki przesuwają o „ekran minus jeden przedmiot”: liczone z szerokości miarki, więc działa na każdej rozdzielczości;
@@ -732,11 +733,11 @@ $('rl').onclick=()=>rulerPage(-1);$('rr').onclick=()=>rulerPage(1);
 ruler.addEventListener('scroll',arrows,{passive:true});
 // 3.12 właściciel: przycisk dekady podąża za przewijaniem miarki. Punkt odczytu wędruje od lewej krawędzi (początek)
 // do prawej (koniec), więc pierwsza i ostatnia dekada też się podświetlają; pusta dekada nie zmienia podświetlenia.
-ruler.addEventListener('scroll',()=>{
+ruler.addEventListener('scroll',()=>{if(Date.now()<decLock)return;
   const max=ruler.scrollWidth-ruler.clientWidth,cx=ruler.scrollLeft+ruler.clientWidth*(max>0?ruler.scrollLeft/max:.5);
   const d=DECS.find(k=>SEG[k].list.length&&cx>=SEG[k].x&&cx<SEG[k].x+SEG[k].w);if(d!==undefined)markDec(d)},{passive:true});addEventListener('resize',arrows);arrows();
 ruler.addEventListener('keydown',e=>{const p=order.indexOf(RI[pc]);if(e.key==='ArrowRight'||e.key==='ArrowLeft')e.preventDefault();if(e.key==='ArrowRight')pick(RI.indexOf(order[Math.min(order.length-1,p+1)]),true);if(e.key==='ArrowLeft')pick(RI.indexOf(order[Math.max(0,p-1)]),true)});
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){pick(Math.max(0,RI.findIndex(i=>/messow/.test(i.slug)&&/niebiesk|blue/.test(i.slug))),true);o.disconnect()}}),{threshold:.3}).observe($('kolekcja'));
+/* 3.12 właściciel: dekada wyjściowa ustawiona od razu, bez przewijania miarki */new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting||true){pick(Math.max(0,RI.findIndex(i=>/messow/.test(i.slug)&&/niebiesk|blue/.test(i.slug))),true,true);o.disconnect()}}),{threshold:0}).observe($('kolekcja'));
 /* ---- 03 STÓŁ ---- */
 // 4 nowości: jeden duży, dwa małe, jeden szeroki (siatka 4×2 bez dziur)
 const T=['AKC-291','AKC-241','DEK-292','SER-271'].map(k=>RI.find(i=>i.sku===k)).filter(Boolean); // wybór właściciela 2.12.2026, po SKU z bieżącej kolekcji

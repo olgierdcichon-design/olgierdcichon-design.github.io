@@ -36,7 +36,8 @@ h1 .k,h2 .k{font-weight:600;background-image:linear-gradient(transparent 70%,var
 /* każdy przedmiot to kreska na miarce; odcinek dekady rośnie z liczbą przedmiotów (jak na głównej), ale mieści się w szerokości ekranu */
 .ruler-wrap{border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);background:var(--sand);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
-.segs{display:flex;max-width:1360px;margin:0 auto;padding:0 var(--gut)}
+.segs{display:flex;max-width:1360px;margin:0 auto;padding:0 var(--gut);min-height:112px}#lead:not([hidden]){min-height:48px}.res{min-height:51px} /* 3.12: miejsce zarezerwowane przed skryptem — strona nie skacze przy wczytaniu */
+@media(max-width:900px){.segs{min-height:92px}#lead:not([hidden]){min-height:72px}}
 .seg{position:relative;flex:1 1 0;min-width:104px;height:112px;border:0;padding:0;background:none;color:var(--navy);cursor:pointer;text-align:left;font:inherit}
 .seg + .seg{border-left:1px solid var(--navy)}
 /* opis dekady u góry: nazwa + liczba; wybrana dostaje zakreślacz w swoim kolorze (jedna apla w bloku) */
@@ -154,7 +155,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .lbl .nm{white-space:normal;font-size:17px}
   .lbl .r2{flex-direction:column;align-items:flex-start;gap:4px}
 }
-a.chip{text-decoration:none}.fbar{align-items:flex-start}@media(min-width:901px){.fpanel{display:flex;flex-wrap:wrap;gap:14px 40px;flex:1 1 0;min-width:0}.fpanel .fgroup legend,.fpanel .fgroup .gl{margin-right:12px}}.fpanel.open .kstyl{margin:16px 0 0}.fpanel.open .kstyl .gl{float:none;display:block;width:100%;margin-bottom:8px}</style>
+.kat-about{padding-top:40px;max-width:820px}.kat-about p{margin:0;line-height:1.6}@media(max-width:600px){.kat-crumb+h1{font-size:6.6vw}}a.chip{text-decoration:none}.fbar{align-items:flex-start}@media(min-width:901px){.fpanel{display:flex;flex-wrap:wrap;gap:14px 40px;flex:1 1 0;min-width:0}.fpanel .fgroup legend,.fpanel .fgroup .gl{margin-right:12px}}.fpanel.open .kstyl{margin:16px 0 0}.fpanel.open .kstyl .gl{float:none;display:block;width:100%;margin-bottom:8px}</style>
 <link rel="canonical" href="https://sloy.pl/kolekcja/wloski-design/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -185,7 +186,7 @@ a.chip{text-decoration:none}.fbar{align-items:flex-start}@media(min-width:901px)
 <main id="tresc">
 <div class="khead">
   <div class="t"><p class="mono kat-crumb"><a href="/kolekcja/">Kolekcja</a> › Włoski design</p><h1><span class="k" style="--c:var(--k00)">Włoski design vintage</span></h1>
-    <p id="lead" hidden></p><p class="kat-intro">Meble, lampy i dodatki z Włoch, głównie z lat 80. i 90. Cassina, Artemide, Kartell, Moroso, Lumina: firmy, które zamawiały projekty u architektów i robiły je tak, że służą do dziś.</p></div>
+    <p id="lead" hidden></p></div>
   <div class="views" role="group" aria-label="Widok kolekcji">
     <button type="button" data-v="mag" aria-pressed="true">W magazynie <span class="mono" id="vmag"></span></button>
     <button type="button" data-v="sold" aria-pressed="false">Sprzedane <span class="mono" id="vsold"></span></button>
@@ -199,7 +200,7 @@ a.chip{text-decoration:none}.fbar{align-items:flex-start}@media(min-width:901px)
   <button type="button" class="chip fopen" id="fopen" aria-expanded="false" aria-controls="fpanel">Filtry</button>
   <div class="fpanel" id="fpanel" role="group" aria-label="Filtry">
     <div class="sheet-h"><b>Filtry</b><button type="button" class="linkbtn" id="fclose">Zamknij</button></div>
-    <fieldset class="fgroup" id="gcat"><legend>Kategoria</legend></fieldset><div class="fgroup kstyl"><span class="gl">Styl</span><a class="chip" href="/kolekcja/wloski-design/" aria-current="page" style="background:var(--navy);color:#fff">Włoski design</a><a class="chip" href="/kolekcja/design-prl/">Design z PRL</a><a class="chip" href="/kolekcja/design-skandynawski/">Design skandynawski</a></div>
+    <fieldset class="fgroup" id="gcat"><legend>Kategoria</legend></fieldset><div class="fgroup kstyl"><span class="gl">Styl</span><a class="chip" href="/kolekcja/" aria-current="page" aria-label="Usuń styl: Włoski design" style="background:var(--navy);color:#fff">Włoski design ×</a><a class="chip" href="/kolekcja/design-prl/">Design z PRL</a><a class="chip" href="/kolekcja/design-skandynawski/">Design skandynawski</a></div>
     <div class="sheet-foot"><button type="button" class="btn kv" style="--b:var(--k00)" id="fshow">Pokaż</button></div>
   </div>
   <div class="sortw"><label for="sort">Sortuj</label><select id="sort"></select></div>
@@ -212,6 +213,7 @@ a.chip{text-decoration:none}.fbar{align-items:flex-start}@media(min-width:901px)
   <div class="row"><button type="button" class="linkbtn" id="clear2">Wyczyść filtry</button><a href="/na-zamowienie/">Szukasz czegoś konkretnego? Na zamówienie →</a></div></div>
 <div class="more" id="more" hidden><button type="button" class="btn kv" style="--b:var(--k00)" id="morebtn"></button></div>
 
+<section class="wrap kat-about"><p class="kat-intro">Meble, lampy i dodatki z Włoch, głównie z lat 80. i 90. Cassina, Artemide, Kartell, Moroso, Lumina: firmy, które zamawiały projekty u architektów i robiły je tak, że służą do dziś.</p></section>
 <p class="more kat-links">Zobacz też: <a href="/kolekcja/lampy-vintage/">Lampy vintage</a> · <a href="/kolekcja/meble-vintage/">Meble vintage</a> · <a href="/kolekcja/lata-70/">Lata 70.</a> · <a href="/kolekcja/lata-80/">Lata 80.</a> · <a href="/kolekcja/design-prl/">Design z PRL</a> · <a href="/kolekcja/design-skandynawski/">Design skandynawski</a> · <a href="/kolekcja/">Cała kolekcja</a></p>
 <section class="order" aria-labelledby="order-h"><div class="in">
   <div><h2 id="order-h">Nie ma tego, czego <span class="k" style="--c:var(--k60)">szukasz</span>?</h2>
@@ -306,7 +308,7 @@ function render(){
   // linijka: szerokość odcinka rośnie z liczbą przedmiotów, kreska = przedmiot
   segs.classList.toggle('has',S.dec!=null);
   [...segs.children].forEach(b=>{const d=b.dataset.d==='none'?'none':+b.dataset.d,list=ALL.filter(i=>i.key===d&&pass(i,'dec')).sort(cmp.rok),n=list.length,on=S.dec===d;
-    b.style.flexGrow=n+3;const go=window.KAT&&!n&&!on&&d!=='none'?((window.KATDEC||{})[d]||(window.KOLURL||'/kolekcja/')+'?dekada='+d):'';if(go)b.dataset.go=go;else delete b.dataset.go;/* 3.12 właściciel: na stronie kategorii inna dekada prowadzi do swojej strony (albo kolekcji z tą dekadą) */b.hidden=d==='none'&&!n&&!on;b.setAttribute('aria-pressed',on);b.setAttribute('aria-disabled',String(!go&&!n&&!on));
+    b.style.flexGrow=1;/* 3.12 właściciel: dekady równej szerokości, miarka taka sama na każdej stronie */const go=window.KAT&&!n&&!on&&d!=='none'?((window.KATDEC||{})[d]||(window.KOLURL||'/kolekcja/')+'?dekada='+d):'';if(go)b.dataset.go=go;else delete b.dataset.go;/* 3.12 właściciel: na stronie kategorii inna dekada prowadzi do swojej strony (albo kolekcji z tą dekadą) */b.hidden=d==='none'&&!n&&!on;b.setAttribute('aria-pressed',on);b.setAttribute('aria-disabled',String(!go&&!n&&!on));
     b.setAttribute('aria-label',`${DECN[d]}: ${n} ${pl(n,'przedmiot','przedmioty','przedmiotów')}`);
     b.querySelector('.n').textContent=go?'→':n;if(go)b.setAttribute('aria-label','Przejdź do: '+DECN[d]);
     b.querySelector('.ticks').innerHTML=list.map((it,k)=>`<i${it.sold?' class="sold"':''} style="left:${((k+.5)/n*100).toFixed(2)}%"></i>`).join('')});
@@ -324,7 +326,7 @@ function render(){
   const u=new URLSearchParams();if(S.v==='sold')u.set('widok','sprzedane');if(S.dec!=null)u.set('dekada',keyOf(S.dec));if(S.cat)u.set('kat',S.cat);if(S.sort!=='dom')u.set('sort',S.sort);
   if(Q.get('skala'))u.set('skala',1);history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));
 }
-const clear=()=>{S.dec=S.cat=null;S.shown=PAGE;render();$('lista').focus()};$('clear').onclick=clear;$('clear2').onclick=clear;
+const clear=()=>{if(window.KAT){location.href=window.KOLURL||'/kolekcja/';return}S.dec=S.cat=null;S.shown=PAGE;render();$('lista').focus({preventScroll:true})}; /* 3.12 właściciel: bez skoku w dół; na stronie stylu/kategorii powrót do całej kolekcji (nic nie podświetlone) */$('clear').onclick=clear;$('clear2').onclick=clear;
 $('morebtn').onclick=()=>{const first=S.shown;S.shown+=PAGE;render();const li=$('lista').children[first];if(li){const f=li.querySelector('a,button');f&&f.focus()}};
 
 // telefon: panel filtrów od dołu (Esc zamyka, fokus wraca na „Filtry”)

@@ -36,7 +36,8 @@ h1 .k,h2 .k{font-weight:600;background-image:linear-gradient(transparent 70%,var
 /* każdy przedmiot to kreska na miarce; odcinek dekady rośnie z liczbą przedmiotów (jak na głównej), ale mieści się w szerokości ekranu */
 .ruler-wrap{border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);background:var(--sand);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
-.segs{display:flex;max-width:1360px;margin:0 auto;padding:0 var(--gut)}
+.segs{display:flex;max-width:1360px;margin:0 auto;padding:0 var(--gut);min-height:112px}#lead:not([hidden]){min-height:48px}.res{min-height:51px} /* 3.12: miejsce zarezerwowane przed skryptem — strona nie skacze przy wczytaniu */
+@media(max-width:900px){.segs{min-height:92px}#lead:not([hidden]){min-height:72px}}
 .seg{position:relative;flex:1 1 0;min-width:104px;height:112px;border:0;padding:0;background:none;color:var(--navy);cursor:pointer;text-align:left;font:inherit}
 .seg + .seg{border-left:1px solid var(--navy)}
 /* opis dekady u góry: nazwa + liczba; wybrana dostaje zakreślacz w swoim kolorze (jedna apla w bloku) */
@@ -183,7 +184,7 @@ a.chip{text-decoration:none}.fbar{align-items:flex-start}@media(min-width:901px)
 <main id="tresc">
 <div class="khead">
   <div class="t"><h1><span class="k" style="--c:var(--k00)">Collection</span></h1>
-    <p id="lead"></p></div>
+    <p id="lead">Everything currently in our Kraków warehouse. Most pieces are one of a kind.</p></div>
   <div class="views" role="group" aria-label="Collection view">
     <button type="button" data-v="mag" aria-pressed="true">In stock <span class="mono" id="vmag"></span></button>
     <button type="button" data-v="sold" aria-pressed="false">Sold <span class="mono" id="vsold"></span></button>
@@ -305,7 +306,7 @@ function render(){
   // linijka: szerokość odcinka rośnie z liczbą przedmiotów, kreska = przedmiot
   segs.classList.toggle('has',S.dec!=null);
   [...segs.children].forEach(b=>{const d=b.dataset.d==='none'?'none':+b.dataset.d,list=ALL.filter(i=>i.key===d&&pass(i,'dec')).sort(cmp.rok),n=list.length,on=S.dec===d;
-    b.style.flexGrow=n+3;const go=window.KAT&&!n&&!on&&d!=='none'?((window.KATDEC||{})[d]||(window.KOLURL||'/kolekcja/')+'?dekada='+d):'';if(go)b.dataset.go=go;else delete b.dataset.go;/* 3.12 właściciel: na stronie kategorii inna dekada prowadzi do swojej strony (albo kolekcji z tą dekadą) */b.hidden=d==='none'&&!n&&!on;b.setAttribute('aria-pressed',on);b.setAttribute('aria-disabled',String(!go&&!n&&!on));
+    b.style.flexGrow=1;/* 3.12 właściciel: dekady równej szerokości, miarka taka sama na każdej stronie */const go=window.KAT&&!n&&!on&&d!=='none'?((window.KATDEC||{})[d]||(window.KOLURL||'/kolekcja/')+'?dekada='+d):'';if(go)b.dataset.go=go;else delete b.dataset.go;/* 3.12 właściciel: na stronie kategorii inna dekada prowadzi do swojej strony (albo kolekcji z tą dekadą) */b.hidden=d==='none'&&!n&&!on;b.setAttribute('aria-pressed',on);b.setAttribute('aria-disabled',String(!go&&!n&&!on));
     b.setAttribute('aria-label',`${DECN[d]}: ${n} ${pl(n,'object','objects')}`);
     b.querySelector('.n').textContent=go?'→':n;if(go)b.setAttribute('aria-label','Go to: '+DECN[d]);
     b.querySelector('.ticks').innerHTML=list.map((it,k)=>`<i${it.sold?' class="sold"':''} style="left:${((k+.5)/n*100).toFixed(2)}%"></i>`).join('')});
@@ -323,7 +324,7 @@ function render(){
   const u=new URLSearchParams();if(S.dec!=null)u.set('dekada',keyOf(S.dec));if(S.cat)u.set('kat',S.cat);if(S.sort!=='dom')u.set('sort',S.sort);
   if(Q.get('skala'))u.set('skala',1);history.replaceState(null,'',(S.v==='sold'?ARCH:KOL)+(u.toString()?'?'+u:''));
 }
-const clear=()=>{S.dec=S.cat=null;S.shown=PAGE;render();$('lista').focus()};$('clear').onclick=clear;$('clear2').onclick=clear;
+const clear=()=>{if(window.KAT){location.href=window.KOLURL||'/kolekcja/';return}S.dec=S.cat=null;S.shown=PAGE;render();$('lista').focus({preventScroll:true})}; /* 3.12 właściciel: bez skoku w dół; na stronie stylu/kategorii powrót do całej kolekcji (nic nie podświetlone) */$('clear').onclick=clear;$('clear2').onclick=clear;
 $('morebtn').onclick=()=>{const first=S.shown;S.shown+=PAGE;render();const li=$('lista').children[first];if(li){const f=li.querySelector('a,button');f&&f.focus()}};
 
 // telefon: panel filtrów od dołu (Esc zamyka, fokus wraca na „Filtry”)
