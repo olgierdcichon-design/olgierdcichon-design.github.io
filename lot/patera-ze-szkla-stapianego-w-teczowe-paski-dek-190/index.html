@@ -103,7 +103,7 @@
 
 <section class="sec" aria-labelledby="h-rel">
   <h2 id="h-rel">Z&nbsp;tych samych lat</h2>
-  <ul class="rel" id="rel"><li><a href="/lot/cztery-kamionkowe-kubki-proj-przyp-tue-poulsen-dania-bezsku-02/"><div class="ph"><span class="yr">b.d.</span><picture><source type="image/avif" srcset="/img/bezsku-02/set-of-four-stoneware-mugs-attributed-to-tue-poulsen-denmark-bezsku-02-cut.webp?v=1795703573"><img src="/img/bezsku-02/set-of-four-stoneware-mugs-attributed-to-tue-poulsen-denmark-bezsku-02-cut.webp?v=1795703573" alt="Cztery kamionkowe kubki, proj. przyp. Tue Poulsen, Dania" loading="lazy"></picture></div><b>Kubki przyp. Tue Poulsen</b><span data-pln="200">200 zł</span></a></li></ul>
+  <ul class="rel" id="rel"></ul>
 </section>
 </main>
 
@@ -201,7 +201,7 @@ askf.addEventListener('submit', e => {
 });
 
 /* z tych samych lat: dostępne przedmioty z tej samej dekady, bez tego kinkietu */
-const rel = [{"href": "/lot/cztery-kamionkowe-kubki-proj-przyp-tue-poulsen-dania-bezsku-02/", "bg": null, "yearLabel": "b.d.", "cut": "/img/bezsku-02/set-of-four-stoneware-mugs-attributed-to-tue-poulsen-denmark-bezsku-02-cut.webp?v=1795703573", "short": "Kubki przyp. Tue Poulsen", "priceNum": 200, "priceLabel": "200 zł"}];
+const rel = [];
 document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"><div class="ph"><span class="yr">${i.yearLabel}</span><picture><source type="image/avif" srcset="${i.cut.replace(/\.webp$/, '.avif')}"><img src="${i.cut}" alt="${(i.alt||i.short||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></picture></div><b>${i.short}</b><span${i.priceNum != null ? ` data-pln="${i.priceNum}"` : ''}>${i.priceLabel}</span></a></li>`).join('');
 
 /* waluta PLN / EUR: przelicza menu.js (elementy [data-pln]) */

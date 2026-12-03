@@ -91,7 +91,7 @@ h1 .k,h2 .k{font-weight:600;background-image:linear-gradient(transparent 70%,var
 .budget .amt{display:flex;align-items:baseline;gap:6px;flex:0 0 auto;border-bottom:1.5px solid var(--navy)}
 .c .budget input[type=number]{width:7ch;min-height:44px;padding:0;font-size:22px;font-weight:600;text-align:right;-moz-appearance:textfield}
 .budget input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
-.budget .zl{font-family:var(--mono);font-size:16px}
+.budget input[type=range].unset{opacity:.35}.budget .zl{font-family:var(--mono);font-size:16px}
 input[type=file]{font-family:var(--mono);font-size:14px;padding:8px 0 12px;max-width:100%}
 input[type=file]::file-selector-button{min-height:40px;margin-right:12px;padding:0 14px;border:1px solid var(--navy);border-radius:20px;background:#fff;color:var(--navy);font:600 14px M,sans-serif;cursor:pointer}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -218,8 +218,8 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   <fieldset class="blk"><legend>C · Budżet i termin</legend>
     <div class="cells">
       <div class="c w"><label for="f-bud" id="l-bud">07 Budżet za przedmiot, bez transportu</label>
-        <div class="budget"><input type="range" id="f-bud-r" min="500" max="30000" step="250" value="3000" aria-labelledby="l-bud" aria-valuetext="3000 zł">
-          <span class="amt"><input type="number" id="f-bud" name="budget" aria-describedby="bud-n" min="500" step="50" value="3000" inputmode="numeric"><span class="zl">zł</span></span></div>
+        <div class="budget"><input type="range" id="f-bud-r" min="500" max="30000" step="250" value="500" class="unset" aria-labelledby="l-bud" aria-valuetext="nie podano">
+          <span class="amt"><input type="number" id="f-bud" name="budget" aria-describedby="bud-n" min="500" step="50" value="" placeholder="?" inputmode="numeric"><span class="zl">zł</span></span></div>
         <div class="opts"><label class="opt box"><input type="checkbox" id="f-plus" name="plus20">Mogę dołożyć do 20%, jeśli egzemplarz będzie wyjątkowy</label></div><p class="note" id="bud-n" style="padding:10px 0 0">Budżet ma pokryć przedmiot i&nbsp;pracę przy szukaniu. Jeśli kwota jest za niska, od&nbsp;razu to powiemy.</p></div>
       <fieldset class="c w"><legend>08 Na kiedy</legend><div class="opts" id="o-when"></div></fieldset>
       <p class="c w"><label for="f-zip">09 Kod pocztowy dostawy<i>opcjonalnie</i></label><input type="text" id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="np. 30-716" aria-describedby="e-zip"><span class="err" id="e-zip" hidden>Wpisz kod w formacie 00-000.</span></p>    </div>
@@ -290,7 +290,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 </div><nav class="wrap flegal" aria-label="Dokumenty"><a href="/regulamin/">Regulamin</a><a href="/polityka-prywatnosci/">Polityka prywatności i&nbsp;cookies</a><a href="/zwroty/">Odstąpienie i&nbsp;reklamacje</a><button type="button" class="zgody-otworz" data-cookie-settings>Ustawienia cookies</button></nav></footer>
 
 <script src="/assets/data-glowna.js?v=ad3aec77"></script>
-<script src="/assets/lots.js?v=7ffe9eb1"></script>
+<script src="/assets/lots.js?v=11ddcbbf"></script>
 <script src="/assets/shared.js?v=43a32c26"></script>
 <script>
 const {KV}=SLOY,$=id=>document.getElementById(id),F=$('brief');
@@ -311,8 +311,8 @@ $('o-per').addEventListener('change',e=>{const b=[...F.period];if(e.target.value
   else if(e.target.checked)b[0].checked=false;if(!b.some(x=>x.checked))b[0].checked=true;sync()});
 // budżet: suwak i pole z kwotą chodzą razem
 const br=$('f-bud-r'),bn=$('f-bud'),fmt=n=>(+n||0).toLocaleString('pl-PL');
-br.addEventListener('input',()=>{bn.value=br.value;sync()});
-bn.addEventListener('input',()=>{const v=Math.max(500,Math.min(30000,+bn.value||0));br.value=v;sync()});
+br.addEventListener('input',()=>{br.classList.remove('unset');bn.value=br.value;sync()}); /* 3.12 właściciel: bez domyślnego budżetu (3000 zł wprowadzało w błąd) */
+bn.addEventListener('input',()=>{br.classList.toggle('unset',!bn.value);const v=Math.max(500,Math.min(30000,+bn.value||0));br.value=v;sync()});
 $('t-date').textContent=new Date().toLocaleDateString('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric'});
 
 /* „Znajdź podobne” ze sprzedanych w kolekcji: ?podobne=slug wypełnia kategorię, okres i model */
@@ -329,7 +329,7 @@ const hasWz=()=>!!src||val('links').split('\n').some(s=>s.trim())||$('f-files').
 function row(k,v,empty){return `<dt>${k}</dt><dd${empty?' class="empty"':''}>${v}</dd>`}
 function sync(){
   if(hasWz()&&!$('e-wz').hidden){$('e-wz').hidden=true;['f-links','f-files'].forEach(i=>{$(i).closest('.c').classList.remove('bad');$(i).setAttribute('aria-invalid','false')})} // błąd znika, gdy wzór się pojawi
-  br.setAttribute('aria-valuetext',fmt(br.value)+' zł');
+  br.setAttribute('aria-valuetext',bn.value?fmt(br.value)+' zł':'nie podano');
   const cat=chk('cat')[0]?.value||'',who=[val('designer'),val('model')].filter(Boolean).join(', ');
   const per=chk('period').map(c=>{const p=PER.find(x=>x[0]===c.value);return (p[2]?`<i class="dot" style="background:${p[2]}"></i>`:'')+p[1]}).join('<br>');
   const g=GR.find(x=>x[0]===chk('grade')[0]?.value)||GR[1];
@@ -341,12 +341,12 @@ function sync(){
     row('Materiał',val('material')||'nie podano',!val('material'))+
     row('Wymiary',val('dims')||'nie podano',!val('dims'))+
     row('Stan',`${g[0]} · ${g[1]}`)+
-    row('Budżet',`<span class="big">${fmt(bn.value)}<small>zł</small></span>${$('f-plus').checked?'<span class="plus">+ do 20% za wyjątkowy egzemplarz</span>':''}`)+
+    row('Budżet',`${bn.value?`<span class="big">${fmt(bn.value)}<small>zł</small></span>`:'nie podano'}${$('f-plus').checked?'<span class="plus">+ do 20% za wyjątkowy egzemplarz</span>':''}`)+
     row('Termin',chk('when')[0]?.value||'')+
     row('Dostawa',val('zip')?'kod '+val('zip'):'nie podano',!val('zip'))+
     row('Wzory',(src?'sprzedany przedmiot<br>':'')+(links||files||!src?`${links} ${pl(links,'link','linki','linków')}, ${files} ${pl(files,'plik','pliki','plików')}`:'')+(!hasWz()?'<br><span style="font-weight:600;color:#B3261E">wymagany co najmniej jeden</span>':''),!hasWz())+
     row('Usługi',serv.length?serv.join('<br>'):'nie wybrano',!serv.length);
-  $('m-s').textContent=`${cat} · ${fmt(bn.value)} zł · stan ${g[0]}`}
+  $('m-s').textContent=`${cat} · ${bn.value?fmt(bn.value)+' zł':'budżet do ustalenia'} · stan ${g[0]}`}
 F.addEventListener('input',sync);F.addEventListener('change',sync);sync();
 
 // pasek na telefonie znika, gdy karta jest widoczna (i po wysłaniu)

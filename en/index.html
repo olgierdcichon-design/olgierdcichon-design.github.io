@@ -62,7 +62,7 @@ input.rng{position:absolute;inset:0 0 92px 0;z-index:3;opacity:0;width:100%;heig
 .thumbs3{gap:8px}
 /* tryb AUTO: bez suwaka; hasło zdjęcia pojawia się dopiero, gdy zdjęcie „wjedzie” */
 .hero.auto .rng{display:none}
-.hero.auto .knob{width:22px;height:22px;border:3px solid var(--navy);box-shadow:none}.hero.auto .knob svg{display:none} /* 3.12 właściciel: pomarańczowa kropka jedzie po linii rysowania, jak na kartach produktów; znika z linią */
+.hero.auto .knob{display:none} /* 3.12 właściciel: kropka rysuje szkic po obrysie, nie jedzie na pasie */  /* 3.12 właściciel: pomarańczowa kropka jedzie po linii rysowania, jak na kartach produktów; znika z linią */
 .hero.auto .box{cursor:pointer} /* tapnięcie w przedmiot = „Poznaj historię” */
 /* AUTO: claim zawsze widoczny (nie przycinany linią), hasło przedmiotu pojawia się, gdy zdjęcie jest już całe */
 .hero.auto .cl.l,.hero.auto .cl.r{clip-path:none}
@@ -589,7 +589,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 </div><nav class="wrap flegal" aria-label="Legal"><a href="/en/regulamin/">Terms and conditions</a><a href="/en/polityka-prywatnosci/">Privacy and cookies</a><a href="/en/zwroty/">Returns and complaints</a><button type="button" class="zgody-otworz" data-cookie-settings>Cookie settings</button></nav></footer>
 
 <script src="/assets/data-glowna-en.js?v=50f41976"></script>
-<script src="/assets/lots-en.js?v=52e1ded6"></script>
+<script src="/assets/lots-en.js?v=3059098d"></script>
 <script src="/assets/en/shared.js?v=b94e5f9c"></script>
 <script src="/assets/en/dziennik-data.js?v=d5c30167"></script>
 <script>
@@ -610,8 +610,11 @@ const HK=['MEB-105','LMP-216','DEK-249']; // karta produktu pod „Poznaj histor
 const HS=[['','“A room in a room”'],['','A ceramic UFO'],['','A sculpture for fruit']];
 const hero=$('hero'),rng=$('rng');let hc=0;const setCut=v=>{hero.style.setProperty('--cut',v+'%');hero.classList.toggle('photo',v<50)};
 const END=matchMedia('(max-width:900px)').matches?55:45; // na telefonie start z przewagą rysunku, żeby pierwszy był claim
-function hshow(k){hc=(k+H.length)%H.length;const it=H[hc];
-  $('dbox').innerHTML=silhouette(it,'#18243E',1.6);$('cbox').innerHTML=`<img src="${it.cut}" alt="${it.short}">`;$('col').style.background=it.bg||'#fff';
+let tipTok=0;function hshow(k){hc=(k+H.length)%H.length;const it=H[hc];
+  $('dbox').innerHTML=silhouette(it,'#18243E',1.6);{const sv=$('dbox').querySelector('svg'),pa=sv&&sv.querySelector('path');if(pa&&!reduce){/* 3.12 właściciel: pomarańczowa kropka prowadzi rysowanie szkicu, jak na kartach produktów */
+    const L=pa.getTotalLength(),c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',(9*it.w/400).toFixed(1));c.style.fill='var(--orange)';{const q0=pa.getPointAtLength(0);c.setAttribute('cx',q0.x);c.setAttribute('cy',q0.y)}sv.appendChild(c);
+    const my=++tipTok;let t0=null;const f=now=>{if(my!==tipTok||!c.isConnected)return;if(!t0)t0=now;const k=(now-t0-100)/1100;if(k>=1){c.remove();return}
+      const e=k<0?0:1-Math.pow(1-k,3),q=pa.getPointAtLength(e*L);c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);requestAnimationFrame(f)};requestAnimationFrame(f)}}$('cbox').innerHTML=`<img src="${it.cut}" alt="${it.short}">`;$('col').style.background=it.bg||'#fff';
   $('hyr').textContent='[ '+it.yearLabel+' ]';$('hnm').textContent=it.short;$('hpr').innerHTML=plnTag(it.priceNum,it.price);
   const lot=(window.LOTS||[]).find(l=>l.sku===HK[hc]);if(lot)$('hgo').href=lot.href;
   $('r1').textContent=HS[hc][0];$('r2').textContent=HS[hc][1];
