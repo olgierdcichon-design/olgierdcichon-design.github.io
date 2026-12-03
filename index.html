@@ -735,7 +735,12 @@ const arrows=()=>{const max=ruler.scrollWidth-ruler.clientWidth,f=document.activ
   if(f&&f.hidden)(f.id==='rl'?$('rr'):$('rl')).focus()};
 const rulerPage=dir=>ruler.scrollBy({left:dir*Math.max(1,Math.floor(ruler.clientWidth/SLOT)-1)*SLOT,behavior:reduce?'auto':'smooth'});
 $('rl').onclick=()=>rulerPage(-1);$('rr').onclick=()=>rulerPage(1);
-ruler.addEventListener('scroll',arrows,{passive:true});addEventListener('resize',arrows);arrows();
+ruler.addEventListener('scroll',arrows,{passive:true});
+// 3.12 właściciel: przycisk dekady podąża za przewijaniem miarki. Punkt odczytu wędruje od lewej krawędzi (początek)
+// do prawej (koniec), więc pierwsza i ostatnia dekada też się podświetlają; pusta dekada nie zmienia podświetlenia.
+ruler.addEventListener('scroll',()=>{
+  const max=ruler.scrollWidth-ruler.clientWidth,cx=ruler.scrollLeft+ruler.clientWidth*(max>0?ruler.scrollLeft/max:.5);
+  const d=DECS.find(k=>SEG[k].list.length&&cx>=SEG[k].x&&cx<SEG[k].x+SEG[k].w);if(d!==undefined)markDec(d)},{passive:true});addEventListener('resize',arrows);arrows();
 ruler.addEventListener('keydown',e=>{const p=order.indexOf(RI[pc]);if(e.key==='ArrowRight'||e.key==='ArrowLeft')e.preventDefault();if(e.key==='ArrowRight')pick(RI.indexOf(order[Math.min(order.length-1,p+1)]),true);if(e.key==='ArrowLeft')pick(RI.indexOf(order[Math.max(0,p-1)]),true)});
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){pick(Math.max(0,RI.findIndex(i=>/messow/.test(i.slug)&&/niebiesk|blue/.test(i.slug))),true);o.disconnect()}}),{threshold:.3}).observe($('kolekcja'));
 /* ---- 03 STÓŁ ---- */

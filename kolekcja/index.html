@@ -301,7 +301,7 @@ function render(){
   // linijka: szerokość odcinka rośnie z liczbą przedmiotów, kreska = przedmiot
   segs.classList.toggle('has',S.dec!=null);
   [...segs.children].forEach(b=>{const d=b.dataset.d==='none'?'none':+b.dataset.d,list=ALL.filter(i=>i.key===d&&pass(i,'dec')).sort(cmp.rok),n=list.length,on=S.dec===d;
-    b.style.flexGrow=n+3;b.setAttribute('aria-pressed',on);b.setAttribute('aria-disabled',String(!n&&!on));
+    b.style.flexGrow=n+3;b.hidden=d==='none'&&!n&&!on;/* 3.12: pusty „Bez daty” znika */b.setAttribute('aria-pressed',on);b.setAttribute('aria-disabled',String(!n&&!on));
     b.setAttribute('aria-label',`${DECN[d]}: ${n} ${pl(n,'przedmiot','przedmioty','przedmiotów')}`);
     b.querySelector('.n').textContent=n;
     b.querySelector('.ticks').innerHTML=list.map((it,k)=>`<i${it.sold?' class="sold"':''} style="left:${((k+.5)/n*100).toFixed(2)}%"></i>`).join('')});
