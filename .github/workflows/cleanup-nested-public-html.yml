@@ -1,0 +1,37 @@
+name: Jednorazowo - usun zagniezdzony public_html
+
+# Pierwsze wdrozenie (3.12.2026) trafilo do public_html/public_html, bo konto FTP
+# zaczyna sie juz w public_html. Ten workflow usuwa te kopie (sloy.pl/public_html/).
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cleanup-nested-public-html.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Check and delete nested folder
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -e
+          ROOT=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ftp:ssl-allow no; cls -1; bye" "$FTP_SERVER")
+          echo "Katalog glowny FTP:"; echo "$ROOT"
+          echo "$ROOT" | grep -qx 'index.html' || { echo "Brak index.html w katalogu glownym - przerywam"; exit 1; }
+          echo "$ROOT" | grep -qx 'zwroty/' || echo "$ROOT" | grep -qx 'zwroty' || { echo "Brak nowej strony w katalogu glownym - przerywam"; exit 1; }
+          NEST=$(lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ftp:ssl-allow no; cls -1 public_html/; bye" "$FTP_SERVER" || true)
+          if [ -z "$NEST" ]; then echo "Folder public_html juz nie istnieje"; exit 0; fi
+          echo "$NEST" | grep -q 'index.html' || { echo "public_html nie wyglada na kopie strony - przerywam"; exit 1; }
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ftp:ssl-allow no; set net:max-retries 3; rm -r public_html; bye" "$FTP_SERVER"
+          echo "Usunieto public_html/public_html"
