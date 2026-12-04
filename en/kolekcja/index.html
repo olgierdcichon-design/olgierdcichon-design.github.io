@@ -322,7 +322,7 @@ function render(){
   $('fshow').textContent=`Show ${n} ${pl(n,'object','objects')}`;
   // adres = stan (da się podlinkować, „wstecz” z karty produktu wraca do tych samych filtrów)
   const u=new URLSearchParams();if(S.dec!=null)u.set('dekada',keyOf(S.dec));if(S.cat)u.set('kat',S.cat);if(S.sort!=='dom')u.set('sort',S.sort);
-  if(Q.get('skala'))u.set('skala',1);history.replaceState(null,'',(S.v==='sold'?ARCH:KOL)+(u.toString()?'?'+u:''));
+  if(Q.get('skala'))u.set('skala',1);history.replaceState(null,'',(S.v==='sold'?ARCH:KOL)+(u.toString()?'?'+u:''));try{sessionStorage.setItem('sloyNav',JSON.stringify({back:location.pathname+location.search,list:list.map(i=>new URL(i.href,location.href).pathname)}))}catch(e){} /* 4.12: karta produktu bierze stąd poprzedni/następny i powrót z filtrami */
 }
 const clear=()=>{if(window.KAT){location.href=window.KOLURL||'/kolekcja/';return}S.dec=S.cat=null;S.shown=PAGE;render();$('lista').focus({preventScroll:true})}; /* 3.12 właściciel: bez skoku w dół; na stronie stylu/kategorii powrót do całej kolekcji (nic nie podświetlone) */$('clear').onclick=clear;$('clear2').onclick=clear;
 $('morebtn').onclick=()=>{const first=S.shown;S.shown+=PAGE;render();const li=$('lista').children[first];if(li){const f=li.querySelector('a,button');f&&f.focus()}};
