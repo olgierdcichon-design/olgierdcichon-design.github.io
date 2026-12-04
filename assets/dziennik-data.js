@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'talerze-boleslawiec-de-niro-nobu-sklep-vintage', mini: '/assets/dziennik-foto/miniatura-talerze-boleslawiec-nobu.webp', series: 'design', real: true, date: '2026-12-03', min: 5, href: '/dziennik/talerze-boleslawiec-de-niro-nobu-sklep-vintage/',
+      title: 'Talerze z Bolesławca dla gości Nobu odnalazły się w sklepie z używanymi rzeczami',
+      lead: 'Upominki od Zakładów Ceramicznych „Bolesławiec” dla założycieli Nobu odnalazły się w Kansas City. Z filmem.',
+      img: '/assets/dziennik-foto/miniatura-talerze-boleslawiec-nobu.webp', tags: ['Ceramika z Bolesławca', 'Nobu'] },
     { slug: 'veranda-magistretti-cassina', mini: '/assets/dziennik-foto/miniatura-sofa-cassina-veranda-czerwona.webp', series: 'design', real: true, date: '2026-12-02', min: 5, href: '/dziennik/veranda-magistretti-cassina/',
       title: 'Cassina Veranda: sofa Magistrettiego, która zmienia kształt',
       lead: 'Vico Magistretti zaprojektował Verandę dla Cassiny w 1983 roku. Jedna sofa, kilka ustawień.',
@@ -80,6 +84,14 @@
       title: 'Lampka miś Heico czy Messow? Historia i jak je odróżnić',
       lead: 'Heico i Messow: co mówią oznaczenia, opakowanie i wygląd.',
       item: 'lampka-nocna-mis-heico-pomaranczowa', tags: ['Heico', 'Messow', 'Lumibär'] },
+    { slug: 'leksykon-cassina', series: 'design', real: true, date: '2026-12-03', min: 2, href: '/dziennik/leksykon-cassina/',
+      title: 'Cassina: włoska firma od mebli Le Corbusiera i Magistrettiego',
+      lead: 'Leksykon: producent mebli z Medy z 1927 roku, kolekcja I Maestri i sofy Veranda.',
+      item: 'sofa-vico-magistretti-veranda-3-osobowa', tags: ['Leksykon', 'Cassina', 'Le Corbusier'] },
+    { slug: 'leksykon-heico-messow', series: 'design', real: true, date: '2026-12-03', min: 2, href: '/dziennik/leksykon-heico-messow/',
+      title: 'Heico i Messow: niemieckie lampki w kształcie zwierząt',
+      lead: 'Leksykon: co wiadomo o markach Heico i Messow, a czego nie.',
+      item: 'lampka-nocna-mis-heico-pomaranczowa', tags: ['Leksykon', 'Heico', 'Messow'] },
   ];
   const KV = { 1960: '#3CC4A6', 1970: '#FF850C', 1980: '#B49CF0', 1990: '#E8508C', 2000: '#8EC1E6', none: '#FCD857' };
   const DEC = { 1960: 'lata 60.', 1970: 'lata 70.', 1980: 'lata 80.', 1990: 'lata 90.', 2000: 'po 2000', none: 'bez daty' };
