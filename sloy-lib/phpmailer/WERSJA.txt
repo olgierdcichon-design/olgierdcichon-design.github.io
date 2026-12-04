@@ -1,0 +1,1 @@
+﻿v7.4.1 (PHPMailer/PHPMailer 63dbf2c) - oficjalne wydanie z github.com/PHPMailer/PHPMailer/releases, pobrane 4.12.2026

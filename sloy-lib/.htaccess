@@ -1,0 +1,8 @@
+# 4.12.2026: biblioteki dla wyslij.php — nie do otwierania z przeglądarki (PHP wczytuje je z dysku)
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

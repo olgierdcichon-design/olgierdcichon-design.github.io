@@ -49,6 +49,8 @@ if (!is_array($cfg)) {
     error_log('wyslij.php: brak pliku konfiguracji');
     fail(500, 'config');
 }
+// 4.12: PHPMailer jedzie ze stroną (public_html/sloy-lib, zablokowane .htaccess), licznik obok konfiguracji
+$cfg += ['phpmailer_dir' => __DIR__ . '/sloy-lib/phpmailer/src', 'data_dir' => dirname($configFile) . '/sloy-dane'];
 foreach (['recipient', 'smtp_host', 'smtp_port', 'smtp_user', 'smtp_pass', 'allowed_origins', 'secret', 'data_dir', 'phpmailer_dir'] as $key) {
     if (empty($cfg[$key]) || str_contains((string) json_encode($cfg[$key]), 'UZUPELNIJ')) {
         error_log("wyslij.php: nieuzupełnione pole konfiguracji: $key");
