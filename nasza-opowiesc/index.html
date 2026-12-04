@@ -18,7 +18,7 @@
 .top nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 
 /* ---------- hero: S L Ø Y jako spis rozdziałów ---------- */
-.hero{padding:34px 0 46px}
+.hero{padding:34px var(--gut) 46px}
 .eyebrow{display:block;margin-bottom:18px}
 .letters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy)}
 .letters a{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:22px 0 14px 18px;text-decoration:none;border-left:1px solid var(--line);min-height:44px}
@@ -58,7 +58,7 @@ figcaption{font-family:var(--mono);font-size:12px;line-height:1.5;margin-top:8px
 .dec{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--navy);border-bottom:1px solid var(--navy)}
 .dec li{padding:12px 10px 14px;border-left:1px solid var(--line);font-family:var(--mono);font-size:13px}
 .dec li:first-child{border-left:0;padding-left:0}
-.dec i{display:block;width:22px;height:22px;border-radius:50%;background:var(--c);margin-bottom:10px}
+.dec a{display:block;color:inherit;text-decoration:none;min-height:44px}.dec a:hover span,.dec a:focus-visible span{text-decoration:underline;text-underline-offset:4px}.dec i{display:block;width:22px;height:22px;border-radius:50%;background:var(--c);margin-bottom:10px}
 .note{font-size:14px!important;margin-top:10px}
 .acts{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
 .btn.kv{background:var(--c);box-shadow:none}
@@ -122,7 +122,7 @@ figcaption{font-family:var(--mono);font-size:12px;line-height:1.5;margin-top:8px
 .kat .dl{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:13px;font-weight:600;text-underline-offset:5px}
 .kat .dl:hover{text-decoration-thickness:3px}
 @media(max-width:899px){
-  .book{padding:12px 0 12px 12px}
+  .book{padding:12px 0 12px 12px;margin-right:calc(-1 * var(--pad,16px));border-right:0}
   .pages{gap:8px;scroll-padding-left:0}
   .pages li{flex:0 0 86%}
   .pages li.blank{display:none}
@@ -228,12 +228,12 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
     <p style="margin-top:18px">Seems Like Only Yesterday to miłość do oryginalnych form, odważnych kolorów i&nbsp;wzornictwa, które przykuwa uwagę. To przedmioty, w&nbsp;których czas się zatrzymał, by teraz ruszyć na nowo.</p>
     <!-- zamiast „Kolory lat 60., 70. i 80.”: sześć kolorów KV = dekady (ustalone 22.11.2026), te same co w kolekcji -->
     <ul class="dec" aria-label="Kolory dekad w kolekcji">
-      <li style="--c:var(--k60)"><i></i>lata 60.</li>
-      <li style="--c:var(--k70)"><i></i>lata 70.</li>
-      <li style="--c:var(--k80)"><i></i>lata 80.</li>
-      <li style="--c:var(--k90)"><i></i>lata 90.</li>
-      <li style="--c:var(--k00)"><i></i>po 2000</li>
-      <li style="--c:var(--kno)"><i></i>bez daty</li>
+      <li style="--c:var(--k60)"><a href="/kolekcja/?dekada=1960"><i></i><span>lata 60.</span></a></li>
+      <li style="--c:var(--k70)"><a href="/kolekcja/?dekada=1970"><i></i><span>lata 70.</span></a></li>
+      <li style="--c:var(--k80)"><a href="/kolekcja/?dekada=1980"><i></i><span>lata 80.</span></a></li>
+      <li style="--c:var(--k90)"><a href="/kolekcja/?dekada=1990"><i></i><span>lata 90.</span></a></li>
+      <li style="--c:var(--k00)"><a href="/kolekcja/?dekada=2000"><i></i><span>po 2000</span></a></li>
+      <li style="--c:var(--kno)"><a href="/kolekcja/?dekada=bd"><i></i><span>bez daty</span></a></li>
     </ul>
     <p class="note">Ten kolor zobaczysz przy roczniku każdego przedmiotu w&nbsp;kolekcji.</p>
     <div class="acts"><a class="btn kv" style="--c:var(--kno)" href="/kolekcja/">Przeglądaj kolekcję</a></div>
