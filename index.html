@@ -7,7 +7,7 @@
 
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=11dc8c26">
+<link rel="stylesheet" href="/assets/shared.css?v=643369e3">
 <style>
 /* STRONA GŁÓWNA — WERSJA ZŁOŻONA z najmocniejszych części 4 kierunków:
    01 Wielki gest (góra) · 02 Linijka czasu (kolekcja po latach) · 03 Stół (wybrane) · 04 Plakat (jedna historia) · 05 treści z sloy.pl */
@@ -79,9 +79,11 @@ input.rng{position:absolute;inset:0 0 92px 0;z-index:3;opacity:0;width:100%;heig
 .hero.auto .side{display:none}
 .hero.auto .box{top:clamp(140px,19.5%,190px)}
 .first .hero.auto .box{bottom:128px}
+@media(min-width:901px){.first{min-height:max(540px,calc(100svh - 172px))}.first .hero.auto .box{top:clamp(56px,30% - 100px,160px);bottom:112px}} /* niższy pas hero: mniej pustki pod przedmiotem, kolejna sekcja wygląda zza krawędzi */
 /* wyróżnik jako mniejsza linia pod claimem: wyraźna hierarchia i nigdy szerszy niż „Historie, które trwają” */
 .cl .usp-ln{font-weight:400;font-size:max(20px,.58em);line-height:1.3;margin-top:.3em;min-height:1.3em}
-.bar .nm,.bar .pr{font-size:17px}#hgo{font-size:15px}
+.bar .nm,.bar .pr{font-size:17px}#hgo,#hall{font-size:15px}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap} /* droga do zakupów prosto z hero (feedback 5.12) */
 .hero:not(.auto) .usp-ln{display:none}
 @media(max-width:900px){
   /* proporcje na telefonie: claim wyraźnie największy (26 px), wyróżnik 18 px, nazwa przedmiotu 17 px */
@@ -89,9 +91,9 @@ input.rng{position:absolute;inset:0 0 92px 0;z-index:3;opacity:0;width:100%;heig
   .cl .usp-ln{font-size:max(17px,.66em)}
   .hero.auto .box{top:104px}
   .bar{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"info info" "btn ctl";align-items:center;gap:10px 8px}
-  .binfo{display:contents}.brow{grid-area:info}#hgo{grid-area:btn;justify-self:start}.bctl{grid-area:ctl}
+  .binfo{display:contents}.brow{grid-area:info}.hbtns{grid-area:btn;justify-self:start;gap:6px}.bctl{grid-area:ctl}
   .brow .yr{width:100%}.bar .nm,.bar .pr{font-size:17px}
-  #hgo{padding:0 14px;font-size:15px}
+  #hgo,#hall{padding:0 14px;font-size:15px}
   .bctl{gap:4px}.bctl .thumbs3{gap:4px}.bctl .th,.bctl .circle{width:36px;height:36px} /* nadal powyżej minimum WCAG 2.2 (24 px) */
   .first .hero .box{bottom:136px} /* informacje o przedmiocie na telefonie zajmują ~120 px */
 }
@@ -128,7 +130,7 @@ input.rng{position:absolute;inset:0 0 92px 0;z-index:3;opacity:0;width:100%;heig
 .ruler-wrap{position:relative;border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);background:var(--sand);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
 .ruler{overflow-x:auto;scrollbar-width:none;cursor:grab}.ruler::-webkit-scrollbar{display:none}
-.track{position:relative;height:178px}
+.track{position:relative;height:207px}
 /* strzałki miarki (desktop, 25.11.2026): tylko klik, o jeden przedmiot; znikają na końcu miarki; na telefonie palec */
 /* jak ikony wyróżników: granatowa linia w kole + pomarańczowa kropka-rysik; środek na rzędzie przedmiotów: 178 − 58 (dół) − 96/2 = 72 px */
 .rarr{position:absolute;top:72px;transform:translateY(-50%);z-index:3;font-size:24px;line-height:1;color:var(--navy)}
@@ -142,7 +144,7 @@ input.rng{position:absolute;inset:0 0 92px 0;z-index:3;opacity:0;width:100%;heig
 .dim::before,.dim::after{content:"";position:absolute;top:-6px;width:1px;height:13px;background:var(--navy)}
 .dim::before{left:0}.dim::after{right:0}
 .dim b{position:relative;top:-8px;padding:0 10px;background:var(--sand);font-size:11.5px;font-weight:600;letter-spacing:.08em;line-height:16px}
-.mini{position:absolute;bottom:58px;width:78px;height:96px;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer}
+.mini{position:absolute;bottom:58px;width:101px;height:125px;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer}
 /* na miarce: szare zdjęcia (rozpoznawalne), wybrany/wskazany przechodzi w kolor — bez żadnego ruchu */
 .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s}
 .mini .sil{display:none}
@@ -406,7 +408,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .tbl .it .lbl .nm{white-space:normal;font-size:16px}.tbl .it .lbl .r2{flex-direction:column;align-items:flex-start}
   .three,.duo,.posts,.fgrid{grid-template-columns:1fr}.three div{border-right:0;border-bottom:1px solid var(--line);padding-bottom:16px}
   .duo > div{padding:32px 0;border-right:0;border-bottom:1px solid var(--line)}.duo > div + div{padding-left:0}.duo.tri{grid-template-columns:1fr}.duo.tri > div{padding:32px 0;border-right:0;border-bottom:1px solid var(--line)}
-  .track{height:180px}.mini{width:60px;height:76px;bottom:54px}.hint{display:none}.print{width:76vw;padding-bottom:92px}.print .obj{bottom:92px}.print .cap .t{font-size:15px}
+  .track{height:195px}.mini{width:72px;height:91px;bottom:54px}.hint{display:none}.print{width:76vw;padding-bottom:92px}.print .obj{bottom:92px}.print .cap .t{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.draw .box svg path{animation:none;stroke-dashoffset:0}.poster .yr path{transition:none;stroke-dashoffset:0}.print{transition:none;opacity:1;transform:rotate(-3deg)}}
 /* 2.12 właściciel: informacje o przedmiocie pod głównym opisem hero, jedno pod drugim (rocznik, nazwa, cena, przycisk) */
@@ -414,7 +416,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 .bar{top:0;pointer-events:none;justify-content:flex-end}.bar>*{pointer-events:auto}
 .binfo{position:absolute;top:var(--hi);left:max(var(--gut),calc((100% - 1360px)/2 + var(--gut)));gap:14px}
 .brow{flex-direction:column;align-items:flex-start;gap:6px}
-@media(min-width:901px) and (max-width:1280px){.hero.auto .box{left:63%}}
+@media(min-width:901px) and (max-width:1280px){.hero.auto .box{left:66%}}
 @media(max-width:900px){
   .hero{--ht:22px;--hf:7vw;--hu:max(17px,calc(7vw*.66));--hi:calc(var(--ht) + 1.06*var(--hf) + 1.6*var(--hu) + 12px)}
   .bar{display:flex!important;align-items:flex-end}
@@ -477,7 +479,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   <div class="bar">
     <!-- lewo: rocznik, nazwa, cena, a pod nimi „Poznaj historię”; prawo: małe sterowanie (pauza + miniatury) -->
     <div class="binfo"><div class="brow"><span class="yr" id="hyr"></span><span class="nm" id="hnm"></span><span class="pr" id="hpr"></span></div>
-      <a class="btn" id="hgo" href="/kolekcja/">Poznaj historię →</a></div>
+      <div class="hbtns"><a class="btn" id="hgo" href="/kolekcja/">Poznaj historię →</a><a class="btn" id="hall" href="/kolekcja/">Zobacz kolekcję</a></div></div>
     <div class="bctl"><div class="nav thumbs3" id="hthumbs" role="group" aria-label="Wybierz przedmiot"></div></div>
   </div>
 </section>
@@ -598,7 +600,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <script src="/assets/data-glowna.js?v=ad3aec77"></script>
 <script src="/assets/lots.js?v=11ddcbbf"></script>
 <script src="/assets/shared.js?v=43a32c26"></script>
-<script src="/assets/dziennik-data.js?v=cece91d3"></script>
+<script src="/assets/dziennik-data.js?v=769a71df"></script>
 <script>
 const {items,silhouette,KV,DECN,reduce}=SLOY;
 const $=id=>document.getElementById(id);
@@ -697,7 +699,7 @@ const RI=(window.LOTS||window.ITEMS||[]).map(it=>{const f=Object.entries(FIX).fi
 const TEST=+new URLSearchParams(location.search).get('test');
 if(TEST){const base=RI.filter(i=>i.dec===1970);let k=0;while(RI.filter(i=>i.dec===1970).length<TEST){const s=base[k++%base.length];RI.push({...s,year:1970+(k%10),approx:false,yearLabel:String(1970+(k%10))})}}
 const track=$('track'),ruler=$('ruler'),MOB=matchMedia('(max-width:900px)').matches;
-const SLOT=MOB?70:92,MINW=MOB?300:420,PAD=MOB?16:40;
+const SLOT=MOB?84:120,MINW=MOB?300:420,PAD=MOB?16:40;
 const ALLN=RI.filter(i=>!i.sold).length;for(let i=RI.length;i--;)if(RI[i].dec==='none')RI.splice(i,1); // 3.12 właściciel: bez Bez daty na miarce głównej (przedmioty są w kolekcji)
 const DECS=[1960,1970,1980,1990,2000,'none'].filter(d=>d!=='none'||RI.some(i=>i.dec==='none')); // ciągła miarka: każda dekada zawsze widoczna; na końcu „Bez daty”
 const yOf=it=>it.approx?it.dec+5:it.year;
