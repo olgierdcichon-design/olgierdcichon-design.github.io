@@ -125,6 +125,7 @@ input.rng{position:absolute;inset:0 0 92px 0;z-index:3;opacity:0;width:100%;heig
 .pick .info .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pick .info .yr,.pick .info .dec{min-height:1.4em}
 .pick .obj img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(24,36,62,.18))}
+.pick .obj img.ph{inset:0;width:100%;height:100%;object-fit:cover;filter:none}/* 6.12: zdjęcie na własnym kolorowym tle */
 #pgo{margin-top:18px}
 /* miarka jako arkusz rysunku technicznego: papier z kratką, linie wymiarowe dekad, przedmioty jako kreska */
 .ruler-wrap{position:relative;border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);background:var(--sand);
@@ -598,7 +599,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 </div><nav class="wrap flegal" aria-label="Dokumenty"><a href="/regulamin/">Regulamin</a><a href="/polityka-prywatnosci/">Polityka prywatności i&nbsp;cookies</a><a href="/zwroty/">Odstąpienie i&nbsp;reklamacje</a><button type="button" class="zgody-otworz" data-cookie-settings>Ustawienia cookies</button></nav></footer>
 
 <script src="/assets/data-glowna.js?v=ad3aec77"></script>
-<script src="/assets/lots.js?v=11ddcbbf"></script>
+<script src="/assets/lots.js?v=013a1258"></script>
 <script src="/assets/shared.js?v=43a32c26"></script>
 <script src="/assets/dziennik-data.js?v=769a71df"></script>
 <script>
@@ -732,7 +733,7 @@ let pc=-1;const minis=RI.map((it,i)=>{const b=document.createElement('button');b
 function pick(i,center,instant){pc=i;const it=RI[i];minis.forEach((m,k)=>m.classList.toggle('on',k===i));minis[i].kol&&minis[i].kol();
   $('pyr').textContent='[ '+it.yearLabel+' ]';$('pnm').textContent=it.short;$('ppr').innerHTML=plnTag(it.priceNum,it.price);$('pdec').innerHTML=`<i style="background:${it.kv}"></i><span class="mono">${it.decName}</span>`;
   // poniżej hero przedmioty są od razu w kolorze (gest rysunek → kolor tylko raz, w hero)
-  const o=$('pobj');o.href=it.href;o.innerHTML=`<img src="${it.cut}" alt="${it.short}: poznaj historię">`;$('pnm').href=it.href;$('pgo').href=it.href;$('pgo').style.visibility=it.sold?'hidden':'visible'; // miejsce zostaje — układ nie skacze
+  const o=$('pobj');o.href=it.href;o.innerHTML=`<img${it.ph?' class="ph"':''} src="${it.ph||it.cut}" alt="${it.short}: poznaj historię">`;$('pnm').href=it.href;$('pgo').href=it.href;$('pgo').style.visibility=it.sold?'hidden':'visible'; // miejsce zostaje — układ nie skacze
   markDec(it.dec);
   if(center){decLock=Date.now()+1000;ruler.scrollTo({left:it.x-ruler.clientWidth/2,behavior:reduce||instant?'auto':'smooth'})}} /* 3.12 właściciel: przy automatycznym przewinięciu dekada nie przeskakuje 60→70→80 */
 let decLock=0;['pointerdown','touchstart','wheel'].forEach(ev=>ruler.addEventListener(ev,()=>decLock=0,{passive:true}));
