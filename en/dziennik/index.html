@@ -271,7 +271,7 @@ render();
 // lexicon: published entry stories (tag Lexicon, entry name = second tag); no entries = no section
 const LEX=POSTS.filter(p=>p.tags[0]==='Lexicon').sort((a,b)=>a.tags[1].localeCompare(b.tags[1],'en'));
 document.querySelector('.lex').hidden=!LEX.length;
-$('lex').innerHTML=LEX.map(p=>`<li><a href="${p.href}">${p.tags[1]}<small>${tags[p.tags[1]]}</small></a></li>`).join('');
+$('lex').innerHTML=LEX.map(p=>`<li><a href="${p.href}">${p.tags[1]}</a></li>`).join('');
 
 // JSON-LD (na produkcji statycznie): Blog + lista wpisów
 const ld={'@context':'https://schema.org','@type':'Blog','name':'SLOY Journal','url':'https://sloy.pl/en/dziennik/','inLanguage':'en',
