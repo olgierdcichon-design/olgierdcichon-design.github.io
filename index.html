@@ -126,7 +126,7 @@ input.rng{position:absolute;inset:0 0 92px 0;z-index:3;opacity:0;width:100%;heig
 .pick .info .yr,.pick .info .dec{min-height:1.4em}
 .pick .obj img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:none}
 .pick .obj img.ph{inset:0;width:100%;height:100%;object-fit:cover;filter:none}/* 6.12: zdjęcie na własnym kolorowym tle */
-/* 6.12 właściciel: pod linijką też polaroid (prosto, cień tylko ramki); zdjęcie na swoim tle w środku, wycinek na --soft */
+/* 6.12 właściciel: pod linijką też polaroid (prosto, cień tylko ramki), wycinek na --soft jak w kartach (kolorowe tła tylko w galerii produktu) */
 .pick .obj{aspect-ratio:1/1.12;background:var(--polaroid);box-shadow:0 1px 2px rgba(24,36,62,.10),0 10px 22px rgba(24,36,62,.16)}
 .pick .obj img,.pick .obj img.ph{inset:4.5% 4.5% auto;width:91%;height:auto;aspect-ratio:1/1}
 .pick .obj img:not(.ph){object-fit:contain;padding:9%;box-sizing:border-box;background:var(--soft)}
@@ -744,7 +744,7 @@ let pc=-1;const minis=RI.map((it,i)=>{const b=document.createElement('button');b
 function pick(i,center,instant){pc=i;const it=RI[i];minis.forEach((m,k)=>m.classList.toggle('on',k===i));minis[i].kol&&minis[i].kol();
   $('pyr').textContent='[ '+it.yearLabel+' ]';$('pnm').textContent=it.short;$('ppr').innerHTML=plnTag(it.priceNum,it.price);$('pdec').innerHTML=`<i style="background:${it.kv}"></i><span class="mono">${it.decName}</span>`;
   // poniżej hero przedmioty są od razu w kolorze (gest rysunek → kolor tylko raz, w hero)
-  const o=$('pobj');o.href=it.href;o.innerHTML=`<img${it.ph?' class="ph"':''} src="${it.ph||it.cut}" alt="${it.short}: poznaj historię">`;$('pnm').href=it.href;$('pgo').href=it.href;$('pgo').style.visibility=it.sold?'hidden':'visible'; // miejsce zostaje — układ nie skacze
+  const o=$('pobj');o.href=it.href;o.innerHTML=`<img src="${it.cut}" alt="${it.short}: poznaj historię">`;$('pnm').href=it.href;$('pgo').href=it.href;$('pgo').style.visibility=it.sold?'hidden':'visible'; // miejsce zostaje — układ nie skacze
   markDec(it.dec);
   if(center){decLock=Date.now()+1000;ruler.scrollTo({left:it.x-ruler.clientWidth/2,behavior:reduce||instant?'auto':'smooth'})}} /* 3.12 właściciel: przy automatycznym przewinięciu dekada nie przeskakuje 60→70→80 */
 let decLock=0;['pointerdown','touchstart','wheel'].forEach(ev=>ruler.addEventListener(ev,()=>decLock=0,{passive:true}));
