@@ -311,6 +311,8 @@ RewriteRule ^en/dziennik/sloy\-kasia\-sobala/?$ %{ENV:BASE}/en/dziennik/ [R=301,
 RewriteRule ^en/dziennik/energy\-light\-slamp/?$ %{ENV:BASE}/en/dziennik/ [R=301,L,NE,NC]
 RewriteRule ^agents\.md/?$ %{ENV:BASE}/ [R=301,L,NE,NC]
 RewriteRule ^en/lot/taca\-worcester\-ware/?$ %{ENV:BASE}/en/lot/round-worcester-ware-floral-metal-tray-1970s-ser-287/ [R=301,L,NE,NC]
+RewriteRule ^lot/organizer\-na\-plyty\-winylowe\-w\-ksztalcie\-litery\-l\-z\-bezowego\-tworzywa\-dek\-281/?$ %{ENV:BASE}/lot/organizer-na-plyty-winylowe-w-ksztalcie-litery-l-z-bialego-tworzywa-z-dek-281/ [R=301,L,NE,NC]
+RewriteRule ^en/lot/l\-shaped\-beige\-plastic\-vinyl\-record\-organiser\-with\-three\-ribs\-dek\-281/?$ %{ENV:BASE}/en/lot/l-shaped-white-plastic-vinyl-record-organiser-with-three-ribs-dek-281/ [R=301,L,NE,NC]
 
 # reguły ogólne dla reszty starych adresów Shopify; /en, /en-eu -> wersja EN, bez prefiksu i /pl-eu -> PL
 RewriteRule ^(?:en|en-eu)/(?:collections/[^/]+/)?products(?:/.*)?$ %{ENV:BASE}/en/kolekcja/ [R=301,L,NC]
