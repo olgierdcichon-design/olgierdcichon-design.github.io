@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'sold-november-2026', mini: '/assets/dziennik-foto/miniatura-sprzedane-listopad-mis-messow.webp', series: 'sloy', real: true, date: '2026-12-06', min: 2, href: '/en/journal/sold-november-2026/',
+      title: 'November at SLOY: six pieces that found new homes',
+      lead: 'Fat lava wall lights, a glowing Messow bear, a Colani desk, two record racks and a glass bowl. All of them are in the film.',
+      img: '/assets/dziennik-foto/miniatura-sprzedane-listopad-mis-messow.webp', tags: ['Sold in…', '1970s'] },
     { slug: 'targi-rzeczy-ladnych-krakow-design-fair-2026', mini: '/assets/dziennik-foto/miniatura-targi-rzeczy-ladnych-very-ugly-plates.webp', series: 'sloy', real: true, date: '2026-12-06', min: 4, href: '/en/journal/targi-rzeczy-ladnych-krakow-design-fair-2026/',
       title: 'Targi Rzeczy Ładnych, Kraków’s design fair: eight stands I can’t stop thinking about',
       lead: 'From neon modernism on posters to ceramic pierogi and 3D-printed lamps. A personal pick. The stalls are in the film too.',

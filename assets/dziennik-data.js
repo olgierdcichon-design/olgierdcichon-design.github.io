@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'sprzedane-listopad-2026', mini: '/assets/dziennik-foto/miniatura-sprzedane-listopad-mis-messow.webp', series: 'sloy', real: true, date: '2026-12-06', min: 2, href: '/dziennik/sprzedane-listopad-2026/',
+      title: 'Listopad w SLOY: sześć rzeczy, które znalazły nowe domy',
+      lead: 'Kinkiety fat lava, świecący miś Messow, biurko Colaniego, dwa stojaki na płyty i szklana miseczka. Wszystkie pokazuję w filmie.',
+      img: '/assets/dziennik-foto/miniatura-sprzedane-listopad-mis-messow.webp', tags: ['Sprzedane w…', 'Lata 70.'] },
     { slug: 'targi-rzeczy-ladnych-krakow-2026', mini: '/assets/dziennik-foto/miniatura-targi-rzeczy-ladnych-very-ugly-plates.webp', series: 'sloy', real: true, date: '2026-12-06', min: 4, href: '/dziennik/targi-rzeczy-ladnych-krakow-2026/',
       title: 'Targi Rzeczy Ładnych w Krakowie: osiem stoisk, które zostały mi w głowie',
       lead: 'Od neonowego modernizmu na plakatach po ceramiczne pierogi i lampy z druku 3D. Subiektywny wybór. Stoiska pokazuję też w filmie.',
