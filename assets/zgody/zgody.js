@@ -17,6 +17,16 @@
   if (cfg.clarity) tools.push('clarity');
   if (!tools.length) return;
 
+  // Urządzenia właściciela: raz otworzyć sloy.pl/?ja=1 (cofnięcie: ?ja=0). Na takim urządzeniu
+  // GA4 i Clarity w ogóle się nie ładują, więc wizyty nie trafiają do danych, niezależnie od sieci i IP.
+  var JA = 'sloy-ja';
+  try {
+    var ja = new URLSearchParams(location.search).get('ja');
+    if (ja === '1') { localStorage.setItem(JA, '1'); alert('SLOY: to urządzenie jest oznaczone jako własne. Analityka się na nim nie włącza.'); }
+    if (ja === '0') { localStorage.removeItem(JA); alert('SLOY: znacznik usunięty. Analityka działa normalnie.'); }
+    if (localStorage.getItem(JA) === '1') return;
+  } catch (e) {}
+
   var en = /^en/i.test(document.documentElement.lang || '');
   var nazwy = tools.map(function (t) { return t === 'ga' ? 'Google Analytics' : 'Microsoft Clarity'; });
   var nagrania = cfg.clarity;
