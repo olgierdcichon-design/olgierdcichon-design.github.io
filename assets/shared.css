@@ -7,6 +7,8 @@
 :root{
   --navy:#18243E;--page:#FFFFFF;--soft:#F6F3EE;--line:#E7E1D6;--sand:#EDE5D6;--grid:#DED4C2;--orange:#FF850C;
   --k60:#3CC4A6;--k70:#FF850C;--k80:#B49CF0;--k90:#E8508C;--k00:#8EC1E6;--kno:#FCD857;
+  /* 6.12 karty: biała ramka polaroidu; tło pod przedmiotem = --soft */
+  --polaroid:#FAF9F6;
   --ease:cubic-bezier(.32,.72,0,1);--gut:16px;
   /* krój techniczny: na prototypie systemowy mono; na produkcję np. IBM Plex Mono (self-host) */
   /* font techniczny marki: IBM Plex Mono (decyzja 2026-11-24); w produkcji hostowany lokalnie jako WOFF2, przycięty do potrzebnych znaków */
@@ -67,7 +69,7 @@ img[src$="logo-pelne.webp"]{aspect-ratio:520/249} /* logo bez width/height w HTM
 /* odbitka przedmiotu: rysunek (sylwetka) → kolor (wycięcie z cieniem) */
 .obj{position:relative}
 .obj img,.obj .sil{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.obj img{filter:drop-shadow(0 14px 14px rgba(24,36,62,.18));clip-path:circle(0% at 50% 55%);transition:clip-path .9s cubic-bezier(.33,1,.68,1)}
+.obj img{filter:none;clip-path:circle(0% at 50% 55%);transition:clip-path .9s cubic-bezier(.33,1,.68,1)}
 .obj .sil path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s var(--ease),opacity .4s}
 .obj.drawn .sil path{stroke-dashoffset:0}
 .obj.colored img{clip-path:circle(75% at 50% 55%)}

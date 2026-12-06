@@ -6,8 +6,8 @@
 <meta name="description" content="Mid-century modern and space age furniture, lighting and objects, from Danish lamps to West German pottery. Cleaned, checked and ready for their next chapter. SLOY, Kraków.">
 
 
-<link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=643369e3">
+<link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/shared.css?v=09b8d539">
 <style>
 /* STRONA GŁÓWNA — WERSJA ZŁOŻONA z najmocniejszych części 4 kierunków:
    01 Wielki gest (góra) · 02 Linijka czasu (kolekcja po latach) · 03 Stół (wybrane) · 04 Plakat (jedna historia) · 05 treści z sloy.pl */
@@ -24,7 +24,7 @@
 .layer{position:absolute;inset:0}.layer.draw{z-index:1}.layer.col{z-index:2;clip-path:inset(0 0 0 var(--cut,50%))}
 .box{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:min(52vw,54svh);aspect-ratio:1/1}
 .box img,.box svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.col .box img{filter:drop-shadow(0 22px 20px rgba(24,36,62,.22))}
+.col .box img{filter:none}
 .draw .box svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s var(--ease) .1s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .split{position:absolute;top:0;bottom:0;left:var(--cut,50%);z-index:4;pointer-events:none}
@@ -125,7 +125,7 @@ input.rng{position:absolute;inset:0 0 92px 0;z-index:3;opacity:0;width:100%;heig
 /* nazwa zawsze w jednej linii (krótkie nazwy + zabezpieczenie wielokropkiem); stałe wysokości wierszy */
 .pick .info .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pick .info .yr,.pick .info .dec{min-height:1.4em}
-.pick .obj img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(24,36,62,.18))}
+.pick .obj img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:none}
 .pick .obj img.ph{inset:0;width:100%;height:100%;object-fit:cover;filter:none}/* 6.12: zdjęcie na własnym kolorowym tle */
 #pgo{margin-top:18px}
 /* miarka jako arkusz rysunku technicznego: papier z kratką, linie wymiarowe dekad, przedmioty jako kreska */
@@ -197,6 +197,13 @@ a.obj{display:block}
 /* etykiety na tej samej wysokości we wszystkich arkuszach; nazwa w jednej linii */
 .tbl .it .lbl{margin-top:0}.tbl .it .lbl .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;flex:1 1 auto;min-width:0}
 .tbl .it .lbl .yr{display:none}
+/* 6.12 właściciel (A2): przedmiot w polaroidzie, prosto, na jednym jasnym tle (--soft) dla wszystkich; rok na apli w kolorze dekady */
+.tbl .it .obj{display:grid;place-items:center}
+.pola{width:86%;padding:4.5% 4.5% 15%;background:var(--polaroid);box-shadow:0 1px 2px rgba(24,36,62,.10),0 10px 22px rgba(24,36,62,.16)}
+.pola .sq{aspect-ratio:1;display:grid;place-items:center;padding:9%;background:var(--soft)}.pola .sq picture{display:contents}
+.tbl .pola img{position:static;inset:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.pola .sq.foto{padding:0}.tbl .pola .sq.foto img{width:100%;height:100%;object-fit:cover}
+.tbl .it .yrs.k{line-height:1.35;padding:0 .12em}
 /* miarka na krawędziach arkusza (motyw linijki z sekcji 01) */
 .sheet{padding:40px 22px 26px 40px}
 .rule{position:absolute;pointer-events:none;opacity:.55}
@@ -309,7 +316,7 @@ a.obj{display:block}
   background:var(--sand);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;
   box-shadow:0 1px 0 rgba(24,36,62,.08),0 20px 36px rgba(24,36,62,.2)}
 .sh-card .pic{position:relative;aspect-ratio:4/3;margin:10px 0 14px}
-.sh-card .pic img{position:absolute;inset:6% 10%;width:80%;height:88%;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(24,36,62,.2))}
+.sh-card .pic img{position:absolute;inset:6% 10%;width:80%;height:88%;object-fit:contain;filter:none}
 /* szkic pod zdjęciem (statyczny, tło dla czytnika ukryte): ta sama sylwetka przesunięta w lewo-górę, oś symetrii, linia podstawy (narożniki obrysu usunięte — zaśmiecały) */
 .sh-card .sk{position:absolute;inset:6% 10%;transform:translate(-7%,-5%)}
 .sh-card .sk svg{width:100%;height:100%;display:block}
@@ -398,7 +405,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .sheets{grid-template-columns:1fr;gap:30px}.tcta{margin-top:34px;gap:10px;font-size:12px}
   .c-grid{grid-template-columns:1fr;gap:30px}.cform{padding:30px 12px 16px 26px}.cform .rule.t{left:26px}.cform .rule.l{top:30px}.cells{grid-template-columns:1fr}.send{width:100%;justify-content:center}
   /* telefon: przedmiot po lewej, informacje i CTA po prawej — miarka zostaje w zasięgu wzroku */
-  .pick{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:12px;align-items:center}
+  .pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}/* 6.12 właściciel: linijka za duża względem zdjęcia pod nią → większe zdjęcie */.pick .info .nm{white-space:normal;overflow:visible}
   .pick .obj{max-width:none;width:100%}
   .pick .info .nm{font-size:15px}.pick .info .row{margin-top:10px}.pick .info .pr{font-size:19px}
   #pgo{margin-top:12px;padding:0 14px;font-size:14px}
@@ -410,7 +417,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .tbl .it .lbl .nm{white-space:normal;font-size:16px}.tbl .it .lbl .r2{flex-direction:column;align-items:flex-start}
   .three,.duo,.posts,.fgrid{grid-template-columns:1fr}.three div{border-right:0;border-bottom:1px solid var(--line);padding-bottom:16px}
   .duo > div{padding:32px 0;border-right:0;border-bottom:1px solid var(--line)}.duo > div + div{padding-left:0}.duo.tri{grid-template-columns:1fr}.duo.tri > div{padding:32px 0;border-right:0;border-bottom:1px solid var(--line)}
-  .track{height:218px}.mini{width:90px;height:114px;bottom:54px}.hint{display:none}.print{width:76vw;padding-bottom:92px}.print .obj{bottom:92px}.print .cap .t{font-size:15px}
+  .track{height:194px}/* 6.12 właściciel: za dużo miejsca nad figurkami (50 px → 26 px, jak na laptopie) */.mini{width:90px;height:114px;bottom:54px}.hint{display:none}.print{width:76vw;padding-bottom:92px}.print .obj{bottom:92px}.print .cap .t{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.draw .box svg path{animation:none;stroke-dashoffset:0}.poster .yr path{transition:none;stroke-dashoffset:0}.print{transition:none;opacity:1;transform:rotate(-3deg)}}
 /* 2.12 właściciel: informacje o przedmiocie pod głównym opisem hero, jedno pod drugim (rocznik, nazwa, cena, przycisk) */
@@ -592,7 +599,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 </div><nav class="wrap flegal" aria-label="Legal"><a href="/en/regulamin/">Terms and conditions</a><a href="/en/polityka-prywatnosci/">Privacy and cookies</a><a href="/en/zwroty/">Returns and complaints</a><button type="button" class="zgody-otworz" data-cookie-settings>Cookie settings</button></nav></footer>
 
 <script src="/assets/data-glowna-en.js?v=50f41976"></script>
-<script src="/assets/lots-en.js?v=60942ebc"></script>
+<script src="/assets/lots-en.js?v=42c7c0fe"></script>
 <script src="/assets/en/shared.js?v=67a20c35"></script>
 <script src="/assets/en/dziennik-data.js?v=f10adcda"></script>
 <script>
@@ -751,7 +758,7 @@ const SZ={}; // równe arkusze (bez dużej i szerokiej karty) — spokojny rytm
 const SHIP={'zestaw-krzesla-lord':'Delivery: quoted','popielniczka-fat':'Delivery: PLN 22.34','lampa-stolowa-kot':'Delivery: PLN 22.34','2-kinkiety-lumina':'Delivery: PLN 22.34'};
 const shipOf=it=>{const k=Object.keys(SHIP).find(p=>it.slug.startsWith(p));return k?SHIP[k]:''};
 const tbl=$('tbl');T.forEach((it,i)=>{const a=document.createElement('a');a.href=it.href;a.className='it'+(SZ[i]||'');a.setAttribute('aria-label',`${it.short}, ${it.yearLabel}, ${it.price}`);
-  a.innerHTML=`<div class="obj still"><img src="${it.cut}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></div><div class="lbl"><i style="background:${it.kv}"></i><span class="nm">${it.short}</span><span class="yr">[ ${it.yearLabel} ]</span><span class="r2"><span class="pr">${plnTag(it.priceNum,it.price)}</span></span></div>`;tbl.appendChild(a)});
+  a.innerHTML=`<div class="obj still"><div class="pola"><div class="sq${/-cut\./.test(it.cut)?'':' foto'}"><img src="${it.cut}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></div></div></div><div class="lbl"><i style="background:${it.kv}"></i><span class="nm">${it.short}</span><span class="yr">[ ${it.yearLabel} ]</span><span class="r2"><span class="pr">${plnTag(it.priceNum,it.price)}</span></span></div>`;tbl.appendChild(a)});
 /* ---- 04 PLAKAT ---- */
 const G={'0':'M3 0C0.6 0 0 2.2 0 5S0.6 10 3 10S6 7.8 6 5S5.4 0 3 0Z','1':'M1.2 2.2L3.6 0V10','7':'M0 0H6L2 10','9':'M6 4C5.5 5.2 4.4 6 3 6C1.2 6 0 4.8 0 3S1.2 0 3 0S6 1.5 6 4.6C6 7.9 4.9 10 2.9 10C2 10 1.3 9.7 0.7 9.2','X':'M0 0L6 10M6 0L0 10',
  '8':'M3 4.6C1.4 4.6 0.5 3.6 0.5 2.3S1.5 0 3 0S5.5 1 5.5 2.3S4.6 4.6 3 4.6C1.2 4.6 0 5.7 0 7.3S1.3 10 3 10S6 8.9 6 7.3S4.8 4.6 3 4.6Z','6':'M5.3 0.8C4.7 0.3 4 0 3.1 0C1 0 0 2.3 0 5.6C0 8.5 1.2 10 3 10C4.8 10 6 8.7 6 7C6 5.2 4.8 4 3 4C1.6 4 0.5 4.8 0 6','-':'M1 5H5'};
@@ -765,7 +772,7 @@ const TG={'0':'M1 0H5L6 1V9L5 10H1L0 9V1Z','1':'M1.5 2L3.5 0V10M1.5 10H5.5','2':
 // jeden spójny font techniczny na całej stronie: rocznik tym samym pismem mono co numery sekcji (03, 04) i etykiety („Lata 70. · Historie przedmiotów”)
 const techYear=(lbl,cls)=>`<span class="${cls} mono">${lbl}</span>`;
 // rocznik pismem technicznym także na kartach nowości (jak w Dzienniku)
-[...tbl.children].forEach((a,i)=>a.insertAdjacentHTML('afterbegin',techYear(T[i].yearLabel,'yrs')));
+[...tbl.children].forEach((a,i)=>a.insertAdjacentHTML('afterbegin',techYear(T[i].yearLabel,'yrs k').replace('<span ',`<span style="--c:${T[i].kv}" `)));
 const POSTS=DZ.POSTS.filter(p=>p.real); // Dziennik: jedno źródło (dziennik-data.js), na głównej 3 najnowsze
 // szkic konstrukcyjny pod zdjęciem: sylwetka tego samego przedmiotu, przesunięta jak rysunek pod położonym zdjęciem + oś i linia podstawy
 // ?szkic=0 bez szkicu (stan „przed”), 1 delikatny (domyślnie), 2 wyraźniejszy — do porównania

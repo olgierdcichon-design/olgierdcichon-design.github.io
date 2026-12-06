@@ -6,9 +6,9 @@
 <title>Openwork Vallauris Ceramic Platter, 1950s France · SLOY</title>
 <meta name="description" content="Hand-woven openwork platter from Vallauris in emerald green glaze, 33 cm across, marked underneath. France, most likely 1950s.">
 
-<link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=643369e3">
-<link rel="stylesheet" href="/assets/produkt.css?v=50c33f7f">
+<link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/shared.css?v=09b8d539">
+<link rel="stylesheet" href="/assets/produkt.css?v=b497d8c7">
 <style>
   /* układ v2 (decyzja 25.11.2026): lewa = galeria + „Więcej o przedmiocie”, prawa = zakup, wyróżniki, metryczka, historia */
   @media(min-width:960px){
@@ -201,7 +201,7 @@ askf.addEventListener('submit', e => {
 
 /* z tych samych lat: dostępne przedmioty z tej samej dekady, bez tego kinkietu */
 const rel = [];
-document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"><div class="ph"><span class="yr">${i.yearLabel}</span><picture><source type="image/avif" srcset="${i.cut.replace(/\.webp$/, '.avif')}"><img src="${i.cut}" alt="${(i.alt||i.short||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></picture></div><b>${i.short}</b><span${i.priceNum != null ? ` data-pln="${i.priceNum}"` : ''}>${i.priceLabel}</span></a></li>`).join('');
+document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"><div class="ph"><span class="yr k" style="--c:${i.kv || 'var(--kno)'}">${i.yearLabel}</span><div class="pola"><div class="sq${/-cut\./.test(i.cut) ? '' : ' foto'}"><picture><source type="image/avif" srcset="${i.cut.replace(/\.webp$/, '.avif')}"><img src="${i.cut}" alt="${(i.alt||i.short||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></picture></div></div></div><b>${i.short}</b><span${i.priceNum != null ? ` data-pln="${i.priceNum}"` : ''}>${i.priceLabel}</span></a></li>`).join('');
 
 /* waluta PLN / EUR: przelicza menu.js (elementy [data-pln]) */
 </script>
