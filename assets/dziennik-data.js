@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'targi-rzeczy-ladnych-krakow-2026', mini: '/assets/dziennik-foto/miniatura-targi-rzeczy-ladnych-very-ugly-plates.webp', series: 'sloy', real: true, date: '2026-12-06', min: 4, href: '/dziennik/targi-rzeczy-ladnych-krakow-2026/',
+      title: 'Targi Rzeczy Ładnych w Krakowie: osiem stoisk, które zostały mi w głowie',
+      lead: 'Od neonowego modernizmu na plakatach po ceramiczne pierogi i lampy z druku 3D. Subiektywny wybór. Z filmem.',
+      img: '/assets/dziennik-foto/miniatura-targi-rzeczy-ladnych-very-ugly-plates.webp', tags: ['Targi Rzeczy Ładnych', 'Polski design'] },
     { slug: 'talerze-boleslawiec-de-niro-nobu-sklep-vintage', mini: '/assets/dziennik-foto/miniatura-talerze-boleslawiec-nobu.webp', series: 'design', real: true, date: '2026-12-03', min: 5, href: '/dziennik/talerze-boleslawiec-de-niro-nobu-sklep-vintage/',
       title: 'Talerze z Bolesławca dla gości Nobu odnalazły się w sklepie z używanymi rzeczami',
       lead: 'Upominki od Zakładów Ceramicznych „Bolesławiec” dla założycieli Nobu odnalazły się w Kansas City. Z filmem.',

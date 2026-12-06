@@ -60,14 +60,14 @@
     return (window.LOTS || window.ITEMS || []).map((it, n) => {
       const f = Object.entries(FIX).find(([p]) => it.slug.startsWith(p)), fx = f && f[1];
       const dec = fx ? fx.dec : (it.year ? Math.max(1960, Math.min(2000, Math.floor(it.year / 10) * 10)) : null);
-      const sold = it.status === 'sprzedany' || (it.price == null && !it.soon), key = dec ?? 'none';
+      const sold = it.status === 'sprzedany' || (it.price == null && !it.soon), key = dec ?? 'none'; // 6.12: bez ceny, ale „cena wkrótce” = dostępne
       return Object.assign({}, it, {
         n, dec, key, sold, kv: KV[key], decName: fx ? fx.decName : DECN[key],
         short: (SHORT_ALL.find(([p]) => it.slug.startsWith(p)) || [])[1] || it.name,
         yearLabel: fx ? fx.yearLabel : (!it.year ? 'b.d.' : (it.approx ? String(dec).slice(0, 3) + 'X' : String(it.year))),
         yearSort: it.year ? (it.approx ? it.year + 5 : it.year) : 9999,
         cut: it.cut || (BASE + 'cut/' + it.slug + '.webp'), // dostawa: tylko na stronie produktu (decyzja 23.11.2026)
-        priceNum: it.soon === 'wkrotce' ? null : it.price ?? null, priceLabel: sold ? 'Sprzedane' : (it.price == null ? (it.soon === 'auction' ? 'na aukcji' : 'cena wkrótce') : it.soon === 'wkrotce' ? 'Wkrótce w sprzedaży' : it.price.toLocaleString('pl-PL') + ' zł'),
+        priceNum: it.soon === 'wkrotce' ? null : it.price ?? null, priceLabel: sold ? 'Sprzedane' : (it.price == null ? (it.soon === 'auction' ? 'na aukcji' : 'cena wkrótce') : it.soon === 'wkrotce' ? 'Wkrótce w sprzedaży' : it.price == null ? 'Cena wkrótce' : it.price.toLocaleString('pl-PL') + ' zł'),
         href: it.href || '/kolekcja/' });
     });
   }

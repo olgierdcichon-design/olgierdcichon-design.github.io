@@ -20,7 +20,7 @@
   .hist p{font-size:16.5px;max-width:62ch;margin:0}.hist p+p{margin-top:12px}
   /* test A/B (tylko dla zespołu, przez ?wariant=b): B = metryczka pod galerią, obok zdjęcia; listy rozwijane pod historią */
   .gal .tab{margin:20px 0 0}.wb .more{margin-top:28px}.stage.only{aspect-ratio:1/1}.stage.only .pview{display:block}.pview picture,.thumbs picture,.ph picture{display:contents}.pnav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;padding:10px 0;margin:0 0 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px}.pnav a{text-underline-offset:4px}.pback{font-weight:700}.pk{display:flex;gap:8px}.pchip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--navy);border-radius:18px;text-decoration:none;color:var(--navy)}.pchip.on{background:var(--navy);color:#fff}.pchip:hover{text-decoration:underline}.ppn{margin-left:auto;display:flex;gap:18px}.ppn a{min-height:36px;display:inline-flex;align-items:center}.ppn a[hidden]{display:inline-flex;visibility:hidden}@media(max-width:600px){.pk{order:3;width:100%}.pnav{gap:10px 14px;font-size:12px}.ppn{gap:12px}}.kat-links{margin:8px 0 0;font-size:14px;line-height:1.9}.kat-links a{white-space:nowrap}</style>
-<script>function setImg(g){var p=document.getElementById('pimg'),a=document.getElementById('pimgA');if(a)a.srcset=g.avif;p.srcset=g.srcset;p.src=g.src}</script>
+<script>function setImg(g){var p=document.getElementById('pimg'),a=document.getElementById('pimgA');if(a)a.srcset=g.avif;p.srcset=g.srcset;p.src=g.src;var v=p.closest('.pview');if(v)v.classList.toggle('viz',!!g.viz)}</script>
 <link rel="canonical" href="https://sloy.pl/lot/mala-czerwona-lampka-heico-w-ksztalcie-misia-lata-80-lmp-174/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -208,7 +208,7 @@ document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"
 /* waluta PLN / EUR: przelicza menu.js (elementy [data-pln]) */
 </script>
 <script src="/assets/formularze.js?v=87920fd0"></script>
-<script src="/assets/stripe/kupuje.js?v=c88fe48e"></script>
+<script src="/assets/stripe/kupuje.js?v=c0362ba2"></script>
 <script src="/assets/menu.js?v=22cad55a"></script>
 </body>
 </html>

@@ -8,9 +8,9 @@
       if (ok(link)) { location.href = link; return; }
       var ask = document.getElementById('ask'), msg = document.getElementById('a-msg');
       if (!ask || !ask.showModal) return;
-      if (msg && !msg.value.trim()) {
+      if (msg && (!msg.value.trim() || msg.value === msg.dataset.auto)) { /* 6.12: data-msg = osobna wiadomość dla dwóch przycisków „Obicie do wyboru” */
         var it = ask.querySelector('.ask-it');
-        msg.value = (en ? "I'd like to buy: " : 'Chcę kupić: ') + (it ? it.textContent.replace(/\s+/g, ' ').trim() : '');
+        msg.value = msg.dataset.auto = (b.getAttribute('data-msg') || (en ? "I'd like to buy: " : 'Chcę kupić: ')) + (it ? it.textContent.replace(/\s+/g, ' ').trim() : '');
       }
       ask.showModal();
       var mail = document.getElementById('a-mail');

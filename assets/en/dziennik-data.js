@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'targi-rzeczy-ladnych-krakow-design-fair-2026', mini: '/assets/dziennik-foto/miniatura-targi-rzeczy-ladnych-very-ugly-plates.webp', series: 'sloy', real: true, date: '2026-12-06', min: 4, href: '/en/journal/targi-rzeczy-ladnych-krakow-design-fair-2026/',
+      title: 'Targi Rzeczy Ładnych, Kraków’s design fair: eight stands I can’t stop thinking about',
+      lead: 'From neon modernism on posters to ceramic pierogi and 3D-printed lamps. A personal pick. With a film.',
+      img: '/assets/dziennik-foto/miniatura-targi-rzeczy-ladnych-very-ugly-plates.webp', tags: ['Targi Rzeczy Ładnych', 'Polish design'] },
     { slug: 'boleslawiec-plates-de-niro-nobu-vintage-shop', mini: '/assets/dziennik-foto/miniatura-talerze-boleslawiec-nobu.webp', series: 'design', real: true, date: '2026-12-03', min: 5, href: '/en/journal/boleslawiec-plates-de-niro-nobu-vintage-shop/',
       title: 'Bolesławiec plates made for Nobu guests turned up in a second-hand shop',
       lead: 'Gifts from the Bolesławiec pottery to the Nobu founders turned up in Kansas City. With a film.',
