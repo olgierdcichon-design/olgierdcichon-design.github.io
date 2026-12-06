@@ -144,7 +144,7 @@ $body = "Dzień dobry" . ($imie !== '' ? ", $imie" : '') . "!\n\n"
                : "1. Wysyłamy w ciągu 2–7 dni roboczych od zaksięgowania wpłaty.\n"
                . "2. Gdy paczka wyjdzie, wyślemy mail z numerem przesyłki. O odbiorze powiadomi InPost.\n")
     . "3. Fakturę VAT marża prześlemy mailem.\n\n"
-    . "Przedmiot można zwrócić w ciągu 14 dni od otrzymania. W załącznikach są regulamin i formularze odstąpienia od umowy oraz reklamacji. Zwrot zgłosisz też na https://sloy.pl/zwroty/\n\n"
+    . "Przedmiot można zwrócić w ciągu 14 dni od otrzymania. W załącznikach są karta produktu, regulamin i formularze odstąpienia od umowy oraz reklamacji. Zwrot zgłosisz też na https://sloy.pl/zwroty/\n\n"
     . "Pytania? Wystarczy odpowiedzieć na tę wiadomość.\n\n"
     . "Do usłyszenia!\nOlgierd i SLOY\nhello@sloy.pl · sloy.pl\n";
 
@@ -186,6 +186,11 @@ if ($smtpOk) {
             foreach (['SLOY-regulamin.pdf', 'SLOY-odstapienie-i-reklamacje.pdf'] as $pdf) {
                 if (is_file(__DIR__ . "/dokumenty/$pdf")) $m->addAttachment(__DIR__ . "/dokumenty/$pdf", $pdf);
                 else error_log("stripe-webhook: brak załącznika $pdf");
+            }
+            // 6.12: karta produktu w chwili zakupu (build: prototypy/stripe/karty_pdf.py)
+            $karta = preg_replace('/[^A-Z0-9-]/', '', $sku);
+            if ($karta !== '' && is_file(__DIR__ . "/dokumenty/karty/$karta.pdf")) {
+                $m->addAttachment(__DIR__ . "/dokumenty/karty/$karta.pdf", "SLOY-karta-produktu-$karta.pdf");
             }
             $m->send();
         } catch (\Throwable $e) {
