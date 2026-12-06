@@ -327,7 +327,7 @@ a.obj{display:block}
 .sh-card .guides.g1{opacity:.9}.sh-card .guides.g2{opacity:.4}
 /* wpis bez przedmiotu: duży znak „×” tym samym pismem technicznym (IBM Plex Mono) */
 .sh-card .bigx{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-weight:400;font-size:clamp(90px,9vw,140px);line-height:1}
-.sh-card .pic:has(img.mfr){aspect-ratio:1;margin-bottom:26px}.sh-card .pic img.mfr{transform:rotate(-1.2deg);inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border:8px solid #fff;box-sizing:border-box;filter:none;box-shadow:0 10px 18px rgba(24,36,62,.18)}.sh-card .fot{position:absolute;left:0;top:calc(100% + 5px);font-family:var(--mono);font-size:9px}
+.sh-card .pic:has(img.mfr){aspect-ratio:1;margin-bottom:26px}.sh-card .pic img.mfr{transform:rotate(var(--rp,-1.2deg));inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border:8px solid #fff;box-sizing:border-box;filter:none;box-shadow:0 10px 18px rgba(24,36,62,.18)}.sh-card .fot{position:absolute;left:0;top:calc(100% + 5px);font-family:var(--mono);font-size:9px}
 .sh-card h3{font-weight:600;font-size:18px;line-height:1.3;margin:6px 0 14px}
 .sh-card .rd{margin-top:auto;font-weight:600}
 .sh-card:hover .rd,.sh-card:focus-visible .rd{text-decoration:underline;text-underline-offset:4px}
@@ -434,7 +434,9 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .binfo{display:flex;left:var(--gut);gap:10px}.brow{gap:3px}.brow .yr{width:auto}
   .first .hero.auto .box{top:calc(var(--hi) + 130px);bottom:62px}.first .hero{min-height:560px}
 }
-</style>
+
+/* 6.12 właściciel: polaroidy w Dzienniku nie mogą mieć tego samego przechyłu */
+.sh-card:nth-child(3n+2) .pic img.mfr{--rp:.9deg}.sh-card:nth-child(3n) .pic img.mfr{--rp:-.4deg}</style>
 <link rel="canonical" href="https://sloy.pl/en/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -539,7 +541,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <!-- 05 CO NAS WYRÓŻNIA -->
 <section class="trust" id="zaufanie"><div class="wrap">
   <div class="sec-h"><span class="mono">05</span><h2>What sets us <span class="k" style="--c:var(--kno)">apart</span>?</h2></div>
-  <p class="lead2">Every piece of furniture is cleaned and given a technical check, and every lamp gets a full electrical check-up. Cleaning and the check-up are included in the price.</p>
+  <p class="lead2">Every piece of furniture is cleaned and given a technical check, and every lamp gets an electrical check-up. Both are included in the price. The exceptions: furniture to reupholster is sold as a renovation piece, and lamps still in their factory packaging are checked on request, so the box stays sealed unless you want it opened.</p>
   <div class="three">
     <div><h3>The range</h3><p>Design icons and one-off finds, not just the big names</p></div>
     <div><h3>The care</h3><p>Detailed photos and precise descriptions, so you know exactly what you’re getting</p></div>

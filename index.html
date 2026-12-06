@@ -326,7 +326,7 @@ a.obj{display:block}
 .sh-card .guides.g1{opacity:.9}.sh-card .guides.g2{opacity:.4}
 /* wpis bez przedmiotu: duży znak „×” tym samym pismem technicznym (IBM Plex Mono) */
 .sh-card .bigx{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-weight:400;font-size:clamp(90px,9vw,140px);line-height:1}
-.sh-card .pic:has(img.mfr){aspect-ratio:1;margin-bottom:26px}.sh-card .pic img.mfr{transform:rotate(-1.2deg);inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border:8px solid #fff;box-sizing:border-box;filter:none;box-shadow:0 10px 18px rgba(24,36,62,.18)}.sh-card .fot{position:absolute;left:0;top:calc(100% + 5px);font-family:var(--mono);font-size:9px}
+.sh-card .pic:has(img.mfr){aspect-ratio:1;margin-bottom:26px}.sh-card .pic img.mfr{transform:rotate(var(--rp,-1.2deg));inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border:8px solid #fff;box-sizing:border-box;filter:none;box-shadow:0 10px 18px rgba(24,36,62,.18)}.sh-card .fot{position:absolute;left:0;top:calc(100% + 5px);font-family:var(--mono);font-size:9px}
 .sh-card h3{font-weight:600;font-size:18px;line-height:1.3;margin:6px 0 14px}
 .sh-card .rd{margin-top:auto;font-weight:600}
 .sh-card:hover .rd,.sh-card:focus-visible .rd{text-decoration:underline;text-underline-offset:4px}
@@ -433,7 +433,9 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .binfo{display:flex;left:var(--gut);gap:10px}.brow{gap:3px}.brow .yr{width:auto}
   .first .hero.auto .box{top:calc(var(--hi) + 130px);bottom:62px}.first .hero{min-height:560px}
 }
-</style>
+
+/* 6.12 właściciel: polaroidy w Dzienniku nie mogą mieć tego samego przechyłu */
+.sh-card:nth-child(3n+2) .pic img.mfr{--rp:.9deg}.sh-card:nth-child(3n) .pic img.mfr{--rp:-.4deg}</style>
 <link rel="canonical" href="https://sloy.pl/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -540,7 +542,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <!-- 05 CO NAS WYRÓŻNIA: zaufanie (teksty z sloy.pl) — po przeglądzie przedmiotów, przed Dziennikiem -->
 <section class="trust" id="zaufanie"><div class="wrap">
   <div class="sec-h"><span class="mono">05</span><h2>Co nas <span class="k" style="--c:var(--kno)">wyróżnia</span>?</h2></div>
-  <p class="lead2">Każdy mebel jest wyczyszczony i&nbsp;sprawdzony technicznie, a&nbsp;lampy przechodzą kompleksowe przeglądy elektryczne. Czyszczenie i&nbsp;przeglądy są wliczone w&nbsp;cenę przedmiotu.</p>
+  <p class="lead2">Każdy mebel jest wyczyszczony i&nbsp;sprawdzony technicznie, a&nbsp;każda lampa przechodzi przegląd elektryczny. Czyszczenie i&nbsp;przegląd są w&nbsp;cenie. Wyjątki: meble do obicia sprzedajemy w&nbsp;stanie do renowacji, a&nbsp;lampy w&nbsp;fabrycznym opakowaniu sprawdzamy na życzenie, żeby nie otwierać ich bez potrzeby.</p>
   <div class="three">
     <div><h3>Asortyment</h3><p>Ikony designu i&nbsp;unikatowe wzornictwo, nie tylko wielkie marki</p></div>
     <div><h3>Dbałość</h3><p>Szczegółowe zdjęcia i&nbsp;dokładne opisy: wiesz, co otrzymasz</p></div>

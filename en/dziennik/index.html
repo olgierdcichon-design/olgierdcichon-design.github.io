@@ -144,7 +144,8 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .tb{left:0;grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.row{scroll-behavior:auto}}
 @media(min-width:901px){html:has(.filters :focus){scroll-padding-top:0!important}} /* Tab po przyklejonych filtrach nie przewija strony */
-</style>
+
+.poster .yr:empty{display:none}/* 6.12: wpis bez przedmiotu nie pokazuje „×” zamiast roku */</style>
 <link rel="canonical" href="https://sloy.pl/en/dziennik/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -227,7 +228,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 const sil=p=>p.it&&p.it.path?`<span class="sk" aria-hidden="true">${SLOY.silhouette(p.it,'#18243E',1.6)}</span>`:'';
 // seria (koło + nazwa) pierwsza, potem format i dekada przedmiotu (kropka + tekst)
 const meta=p=>`<span class="meta"><span class="ser">${disc(p.series,20)}${p.s.name}</span><span>${p.meta}</span>${p.decName?`<span><span class="dot" style="--c:${p.kv}"></span>${p.decName}</span>`:''}</span>`;
-const big=p=>p.it?(p.it.approx?String(p.dec).slice(0,3)+'X':String(p.it.year)):'×';
+const big=p=>p.it?(p.it.approx?String(p.dec).slice(0,3)+'X':String(p.it.year)):'';
 const card=(p,i)=>p.fmt==='film'
  ?`<a class="film" href="${p.href}"><span class="fr">${p.cut?`<img src="${p.cut}" alt="${(p.title||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`:`<span class="bigdisc">${disc(p.series,120)}</span>`}<span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z"/></svg></span><span class="dur">${p.dur}</span></span>
    ${meta(p)}<h3>${p.title}</h3><span class="rd">Watch and read →</span>${p.real?'':'<span class="demo">example</span>'}</a>`
