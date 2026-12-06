@@ -408,7 +408,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .tbl .it .lbl .nm{white-space:normal;font-size:16px}.tbl .it .lbl .r2{flex-direction:column;align-items:flex-start}
   .three,.duo,.posts,.fgrid{grid-template-columns:1fr}.three div{border-right:0;border-bottom:1px solid var(--line);padding-bottom:16px}
   .duo > div{padding:32px 0;border-right:0;border-bottom:1px solid var(--line)}.duo > div + div{padding-left:0}.duo.tri{grid-template-columns:1fr}.duo.tri > div{padding:32px 0;border-right:0;border-bottom:1px solid var(--line)}
-  .track{height:195px}.mini{width:72px;height:91px;bottom:54px}.hint{display:none}.print{width:76vw;padding-bottom:92px}.print .obj{bottom:92px}.print .cap .t{font-size:15px}
+  .track{height:218px}.mini{width:90px;height:114px;bottom:54px}.hint{display:none}.print{width:76vw;padding-bottom:92px}.print .obj{bottom:92px}.print .cap .t{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.draw .box svg path{animation:none;stroke-dashoffset:0}.poster .yr path{transition:none;stroke-dashoffset:0}.print{transition:none;opacity:1;transform:rotate(-3deg)}}
 /* 2.12 właściciel: informacje o przedmiocie pod głównym opisem hero, jedno pod drugim (rocznik, nazwa, cena, przycisk) */
@@ -699,7 +699,7 @@ const RI=(window.LOTS||window.ITEMS||[]).map(it=>{const f=Object.entries(FIX).fi
 const TEST=+new URLSearchParams(location.search).get('test');
 if(TEST){const base=RI.filter(i=>i.dec===1970);let k=0;while(RI.filter(i=>i.dec===1970).length<TEST){const s=base[k++%base.length];RI.push({...s,year:1970+(k%10),approx:false,yearLabel:String(1970+(k%10))})}}
 const track=$('track'),ruler=$('ruler'),MOB=matchMedia('(max-width:900px)').matches;
-const SLOT=MOB?84:120,MINW=MOB?300:420,PAD=MOB?16:40;
+const SLOT=MOB?104:120,MINW=MOB?300:420,PAD=MOB?16:40;
 const ALLN=RI.filter(i=>!i.sold).length;for(let i=RI.length;i--;)if(RI[i].dec==='none')RI.splice(i,1); // 3.12 właściciel: bez Bez daty na miarce głównej (przedmioty są w kolekcji)
 const DECS=[1960,1970,1980,1990,2000,'none'].filter(d=>d!=='none'||RI.some(i=>i.dec==='none')); // ciągła miarka: każda dekada zawsze widoczna; na końcu „Bez daty”
 const yOf=it=>it.approx?it.dec+5:it.year;
