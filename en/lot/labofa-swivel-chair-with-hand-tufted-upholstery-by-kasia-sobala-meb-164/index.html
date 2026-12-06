@@ -8,7 +8,7 @@
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/shared.css?v=09b8d539">
-<link rel="stylesheet" href="/assets/produkt.css?v=7e24d828">
+<link rel="stylesheet" href="/assets/produkt.css?v=38d27204">
 <style>
   /* układ v2 (decyzja 25.11.2026): lewa = galeria + „Więcej o przedmiocie”, prawa = zakup, wyróżniki, metryczka, historia */
   @media(min-width:960px){
@@ -204,7 +204,7 @@ askf.addEventListener('submit', e => {
 
 /* z tych samych lat: dostępne przedmioty z tej samej dekady, bez tego kinkietu */
 const rel = [{"href": "/en/lot/small-square-royal-copenhagen-faience-vase-with-ornament-denmark-bezsku-04/", "bg": null, "kv": "#3CC4A6", "yearLabel": "196X", "cut": "/img/bezsku-04/small-square-royal-copenhagen-faience-vase-with-ornament-denmark-bezsku-04-cut.webp?v=1795703573", "short": "Royal Copenhagen vase", "priceNum": 120, "priceLabel": "120 zł"}, {"href": "/en/lot/west-german-fat-lava-ceramic-ashtray-with-red-brown-honey-and-celadon-dek-133/", "bg": null, "kv": "#3CC4A6", "yearLabel": "196X", "cut": "/img/dek-133/west-german-fat-lava-ceramic-ashtray-with-red-brown-honey-and-celadon-dek-133-cut.webp?v=1796222481", "short": "Fat lava ashtray", "priceNum": 120, "priceLabel": "120 zł"}, {"href": "/en/lot/blue-pottestuen-keramik-ceramic-desk-organiser-dek-150/", "bg": null, "kv": "#3CC4A6", "yearLabel": "196X", "cut": "/img/dek-150/blue-pottestuen-keramik-ceramic-desk-organiser-dek-150-cut.webp?v=1796222481", "short": "Pottestuen desk pot", "priceNum": 110, "priceLabel": "110 zł"}, {"href": "/en/lot/kaiser-porcelain-plate-with-a-view-of-the-pfalzbau-in-ludwigshafen-dek-166/", "bg": null, "kv": "#3CC4A6", "yearLabel": "196X", "cut": "/img/dek-166/kaiser-porcelain-plate-with-a-view-of-the-pfalzbau-in-ludwigshafen-dek-166-cut.webp?v=1796222481", "short": "Kaiser Pfalzbau plate", "priceNum": 180, "priceLabel": "180 zł"}];
-document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"><div class="ph"><span class="yr k" style="--c:${i.kv || 'var(--kno)'}">${i.yearLabel}</span><div class="pola"><div class="sq${/-cut\./.test(i.cut) ? '' : ' foto'}"><picture><source type="image/avif" srcset="${i.cut.replace(/\.webp$/, '.avif')}"><img src="${i.cut}" alt="${(i.alt||i.short||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></picture></div></div></div><b>${i.short}</b><span${i.priceNum != null ? ` data-pln="${i.priceNum}"` : ''}>${i.priceLabel}</span></a></li>`).join('');
+document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"><div class="ph"><span class="yr k" style="--c:${i.kv || 'var(--kno)'}">${i.yearLabel}</span><div class="pola"><div class="sq${/-cut\./.test(i.cut) ? '' : ' foto'}"><picture><source type="image/avif" srcset="${i.cut.replace(/\.webp$/, '.avif')}"><img src="${i.cut}" alt="${(i.alt||i.short||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></picture></div></div></div><b>${i.short}</b>${i.ob ? '<span class="obp">' : ''}<span${i.priceNum != null ? ` data-pln="${i.priceNum}"` : ''}>${i.priceLabel}</span>${i.ob ? '<em class="obb">' + i.ob + '</em></span>' : ''}</a></li>`).join('');
 
 /* waluta PLN / EUR: przelicza menu.js (elementy [data-pln]) */
 </script>

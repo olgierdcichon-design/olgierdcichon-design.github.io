@@ -8,7 +8,7 @@
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/shared.css?v=09b8d539">
-<link rel="stylesheet" href="/assets/produkt.css?v=d224e3ba">
+<link rel="stylesheet" href="/assets/produkt.css?v=38d27204">
 <style>
   /* układ v2 (decyzja 25.11.2026): lewa = galeria + „Więcej o przedmiocie”, prawa = zakup, wyróżniki, metryczka, historia */
   @media(min-width:960px){
@@ -369,7 +369,7 @@ askf.addEventListener('submit', e => {
 
 /* z tych samych lat: dostępne przedmioty z tej samej dekady, bez tego kinkietu */
 const rel = [{"href": "/en/lot/green-herlitz-big-butler-desk-organiser-akc-136/", "bg": null, "kv": "#B49CF0", "yearLabel": "198X", "cut": "/img/akc-136/green-herlitz-big-butler-desk-organiser-akc-136-cut.webp?v=1796222480", "short": "Herlitz Big Butler", "priceNum": 170, "priceLabel": "170 zł"}, {"href": "/en/lot/white-atelje-lyktan-skarabe-wall-light-with-black-rings-and-two-bezsku-01/", "bg": null, "kv": "#B49CF0", "yearLabel": "198X", "cut": "/img/bezsku-01/white-atelje-lyktan-skarabe-wall-light-with-black-rings-and-two-bezsku-01-cut.webp?v=1795703573", "short": "Skarabé wall light", "priceNum": 350, "priceLabel": "350 zł"}, {"href": "/en/lot/black-ceramic-bowl-by-roberto-rigon-dek-249/", "bg": null, "kv": "#B49CF0", "yearLabel": "198X", "cut": "/img/dek-249/black-ceramic-bowl-by-roberto-rigon-dek-249-cut.webp?v=1796222481", "short": "Rigon black bowl", "priceNum": 400, "priceLabel": "400 zł"}, {"href": "/en/lot/vintage-polish-stationery-set-with-poems-by-maria-konopnicka-dek-273/", "bg": null, "kv": "#B49CF0", "yearLabel": "198X", "cut": "/img/dek-273/vintage-polish-stationery-set-with-poems-by-maria-konopnicka-dek-273-cut.webp?v=1796222481", "short": "Konopnicka stationery", "priceNum": 100, "priceLabel": "100 zł"}];
-document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"><div class="ph"><span class="yr k" style="--c:${i.kv || 'var(--kno)'}">${i.yearLabel}</span><div class="pola"><div class="sq${/-cut\./.test(i.cut) ? '' : ' foto'}"><picture><source type="image/avif" srcset="${i.cut.replace(/\.webp$/, '.avif')}"><img src="${i.cut}" alt="${(i.alt||i.short||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></picture></div></div></div><b>${i.short}</b><span${i.priceNum != null ? ` data-pln="${i.priceNum}"` : ''}>${i.priceLabel}</span></a></li>`).join('');
+document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"><div class="ph"><span class="yr k" style="--c:${i.kv || 'var(--kno)'}">${i.yearLabel}</span><div class="pola"><div class="sq${/-cut\./.test(i.cut) ? '' : ' foto'}"><picture><source type="image/avif" srcset="${i.cut.replace(/\.webp$/, '.avif')}"><img src="${i.cut}" alt="${(i.alt||i.short||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></picture></div></div></div><b>${i.short}</b>${i.ob ? '<span class="obp">' : ''}<span${i.priceNum != null ? ` data-pln="${i.priceNum}"` : ''}>${i.priceLabel}</span>${i.ob ? '<em class="obb">' + i.ob + '</em></span>' : ''}</a></li>`).join('');
 
 /* waluta PLN / EUR: przelicza menu.js (elementy [data-pln]) */
 </script>

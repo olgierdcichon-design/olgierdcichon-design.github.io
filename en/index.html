@@ -391,6 +391,8 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 .s-none{margin-top:20px;font-size:17px}.s-none a{font-weight:600;text-underline-offset:4px}
 .s-grp mark{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 @media(max-width:600px){.s-grp .p{min-width:0}.s-grp .d{display:none}}
+/* 6.12 właściciel: „Obicie do wyboru” obok ceny (wygląd jak etykieta w Kolekcji) */
+.obb{display:inline-block;vertical-align:middle;margin-left:12px;padding:2px 10px;border:1.5px solid var(--navy);border-radius:999px;background:var(--sand);font-family:inherit;font-size:12px;font-weight:600;letter-spacing:0;line-height:1.5;color:var(--navy);white-space:nowrap}.s-grp .obb{margin:0}@media(max-width:600px){.obb{font-size:11px;padding:1px 8px}.s-grp a:has(.obb){display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:14px;row-gap:4px}.s-grp a:has(.obb) img{grid-row:span 2}.s-grp a:has(.obb) .obb{grid-row:2;grid-column:2;justify-self:start}.s-grp a:has(.obb) .p{grid-row:1;grid-column:3}}
 .fsoc{display:flex}.fsoc a{justify-content:flex-start;min-width:44px}.fsoc svg{margin-left:-3px}
 @media(max-width:900px){
   .box{width:min(74vw,46svh);top:47%}.knob{top:47%}/* telefon: połówki są za wąskie na dwulinijkowe hasło, więc hasło idzie na całą szerokość (zawsze 2 linie)
@@ -730,7 +732,7 @@ let pc=-1;const minis=RI.map((it,i)=>{const b=document.createElement('button');b
     const kol=()=>{const c=b.querySelector('.cl');if(!c.src)c.src=it.cut};b.addEventListener('pointerenter',kol);b.addEventListener('focus',kol);b.kol=kol}
   else b.innerHTML=`<img src="${it.cut}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`;b.onclick=()=>pick(i,true);track.appendChild(b);return b});
 function pick(i,center,instant){pc=i;const it=RI[i];minis.forEach((m,k)=>m.classList.toggle('on',k===i));minis[i].kol&&minis[i].kol();
-  $('pyr').textContent='[ '+it.yearLabel+' ]';$('pnm').textContent=it.short;$('ppr').innerHTML=plnTag(it.priceNum,it.price);$('pdec').innerHTML=`<i style="background:${it.kv}"></i><span class="mono">${it.decName}</span>`;
+  $('pyr').textContent='[ '+it.yearLabel+' ]';$('pnm').textContent=it.short;$('ppr').innerHTML=plnTag(it.priceNum,it.price)+(it.obicie?'<span class="obb">Choose your upholstery</span>':'');$('pdec').innerHTML=`<i style="background:${it.kv}"></i><span class="mono">${it.decName}</span>`;
   // poniżej hero przedmioty są od razu w kolorze (gest rysunek → kolor tylko raz, w hero)
   const o=$('pobj');o.href=it.href;o.innerHTML=`<img src="${it.cut}" alt="${it.short}: discover the story">`;$('pnm').href=it.href;$('pgo').href=it.href;$('pgo').style.visibility=it.sold?'hidden':'visible'; // miejsce zostaje — układ nie skacze
   markDec(it.dec);
@@ -811,7 +813,7 @@ const CATW={'Oświetlenie':'lampa lampy lampka oswietlenie swiatlo lamp lighting
 const WORDW=[[/ceram|fat lava|porcelan|kamionk/,'ceramika ceramic pottery'],[/fat lava/,'szkliwo glaze west german germany niemcy'],[/szkl|szkło|kryszt/,'szklo glass'],
   [/fotel|krzes|sofa|kanap|taboret|puf/,'siedzisko seating chair armchair seat'],[/kinkiet|zyrandol|żyrandol|plafon/,'lampa scienna wall sconce'],[/stol|stół|stolik/,'stol table']];
 const ctx=it=>{const n=(it.name+' '+it.sub).toLowerCase();return [DECW[it.dec]||'',CATW[it.cat]||'',...WORDW.filter(([r])=>r.test(n)).map(([,w])=>w)].join(' ')};
-let IDX=ALL.map(it=>({g:it.sold?'Archive':'Available',t:it.short,h:it.href,img:it.m||it.cut,d:it.decName,c:it.kv,p:it.priceLabel,n:it.sold?null:it.priceNum,
+let IDX=ALL.map(it=>({g:it.sold?'Archive':'Available',t:it.short,h:it.href,img:it.m||it.cut,d:it.decName,c:it.kv,p:it.priceLabel,n:it.sold?null:it.priceNum,ob:it.obicie&&!it.sold,
   b:norm([it.short,it.name,it.sub,it.cat,it.decName,it.yearLabel,it.year,ctx(it)].join(' ')),
   s:norm([it.short,it.name,it.sub,it.cat,it.decName,it.yearLabel,it.year,ctx(it),(window.SEARCHTXT||{})[it.slug]||''].join(' '))})) // s = + słowa z opisu produktu (../search-txt.js)
  .concat(POSTS.map(p=>({g:'Journal',t:p.title,h:p.href,img:p.mini,d:p.dateLabel,c:'var(--line)',s:norm(p.title+' '+p.lead+' '+p.tags.join(' '))})));
@@ -830,7 +832,7 @@ function run(){const raw=q.value.trim(),w=norm(raw).split(' ').filter(Boolean).m
   if(!hit.length){res.innerHTML=`<p class="s-none">Nothing for “${esc(raw)}” yet. <a href="/en/na-zamowienie/">Send a brief</a> and we’ll go looking for it.</p>`;st.textContent='No results';return}
   st.textContent=hit.length===1?'1 result':hit.length+' results';
   res.innerHTML=ORDER.map(g=>{const L=hit.filter(r=>r.g===g);if(!L.length)return'';
-    return `<section class="s-grp"><h2>${g} · ${L.length}</h2><ul>${L.slice(0,MAX).map(r=>`<li><a href="${r.h}">${r.img?`<img src="${r.img}" alt="${(r.t||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`:''}<span class="t">${esc(r.t)}</span>${r.d?`<span class="d" style="--c:${r.c}">${esc(r.d)}</span>`:''}${r.p?`<span class="p">${plnTag(r.n,esc(r.p))}</span>`:''}</a></li>`).join('')}</ul>${L.length>MAX&&g!=='Questions'?`<p class="s-none"><a href="${g==='Journal'?'/en/dziennik/':'/en/kolekcja/'}">Show all (${L.length}) →</a></p>`:''}</section>`}).join('')}
+    return `<section class="s-grp"><h2>${g} · ${L.length}</h2><ul>${L.slice(0,MAX).map(r=>`<li><a href="${r.h}">${r.img?`<img src="${r.img}" alt="${(r.t||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`:''}<span class="t">${esc(r.t)}</span>${r.ob?'<span class="obb">Choose your upholstery</span>':''}${r.d?`<span class="d" style="--c:${r.c}">${esc(r.d)}</span>`:''}${r.p?`<span class="p">${plnTag(r.n,esc(r.p))}</span>`:''}</a></li>`).join('')}</ul>${L.length>MAX&&g!=='Questions'?`<p class="s-none"><a href="${g==='Journal'?'/en/dziennik/':'/en/kolekcja/'}">Show all (${L.length}) →</a></p>`:''}</section>`}).join('')}
 function open(){S.hidden=false;btn.setAttribute('aria-expanded','true');q.focus();loadFaq()}
 function close(){S.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}
 btn.addEventListener('click',()=>S.hidden?open():close());

@@ -8,7 +8,7 @@
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/shared.css?v=09b8d539">
-<link rel="stylesheet" href="/assets/produkt.css?v=7e24d828">
+<link rel="stylesheet" href="/assets/produkt.css?v=38d27204">
 <style>
   /* układ v2 (decyzja 25.11.2026): lewa = galeria + „Więcej o przedmiocie”, prawa = zakup, wyróżniki, metryczka, historia */
   @media(min-width:960px){
@@ -202,7 +202,7 @@ askf.addEventListener('submit', e => {
 
 /* z tych samych lat: dostępne przedmioty z tej samej dekady, bez tego kinkietu */
 const rel = [{"href": "/en/lot/red-plastic-l-shaped-vinyl-record-holder-akc-196/", "bg": null, "kv": "#FF850C", "yearLabel": "197X", "cut": "/img/akc-196/red-plastic-l-shaped-vinyl-record-holder-akc-196-cut.webp?v=1796222480", "short": "Red L-shaped record rack", "priceNum": 150, "priceLabel": "150 zł"}, {"href": "/en/lot/polydor-vinyl-record-rack-for-50-lps-in-yellow-plastic-coated-wire-on-akc-227/", "bg": null, "kv": "#FF850C", "yearLabel": "197X", "cut": "/img/akc-227/polydor-vinyl-record-rack-for-50-lps-in-yellow-plastic-coated-wire-on-akc-227-cut.webp?v=1796222480", "short": "Yellow vinyl record rack", "priceNum": 220, "priceLabel": "220 zł"}, {"href": "/en/lot/vinyl-record-rack-in-red-plastic-coated-wire-on-a-wooden-base-akc-231/", "bg": null, "kv": "#FF850C", "yearLabel": "197X", "cut": "/img/akc-231/vinyl-record-rack-in-red-plastic-coated-wire-on-a-wooden-base-akc-231-cut.webp?v=1796222480", "short": "Red coated-wire LP rack", "priceNum": 190, "priceLabel": "190 zł"}, {"href": "/en/lot/yellow-plattofix-7-inch-singles-rack-in-plastic-coated-wire-akc-232/", "bg": null, "kv": "#FF850C", "yearLabel": "197X", "cut": "/img/akc-232/yellow-plattofix-7-inch-singles-rack-in-plastic-coated-wire-akc-232-cut.webp?v=1796222480", "short": "Plattofix singles rack", "priceNum": 190, "priceLabel": "190 zł"}];
-document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"><div class="ph"><span class="yr k" style="--c:${i.kv || 'var(--kno)'}">${i.yearLabel}</span><div class="pola"><div class="sq${/-cut\./.test(i.cut) ? '' : ' foto'}"><picture><source type="image/avif" srcset="${i.cut.replace(/\.webp$/, '.avif')}"><img src="${i.cut}" alt="${(i.alt||i.short||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></picture></div></div></div><b>${i.short}</b><span${i.priceNum != null ? ` data-pln="${i.priceNum}"` : ''}>${i.priceLabel}</span></a></li>`).join('');
+document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"><div class="ph"><span class="yr k" style="--c:${i.kv || 'var(--kno)'}">${i.yearLabel}</span><div class="pola"><div class="sq${/-cut\./.test(i.cut) ? '' : ' foto'}"><picture><source type="image/avif" srcset="${i.cut.replace(/\.webp$/, '.avif')}"><img src="${i.cut}" alt="${(i.alt||i.short||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></picture></div></div></div><b>${i.short}</b>${i.ob ? '<span class="obp">' : ''}<span${i.priceNum != null ? ` data-pln="${i.priceNum}"` : ''}>${i.priceLabel}</span>${i.ob ? '<em class="obb">' + i.ob + '</em></span>' : ''}</a></li>`).join('');
 
 /* waluta PLN / EUR: przelicza menu.js (elementy [data-pln]) */
 </script>

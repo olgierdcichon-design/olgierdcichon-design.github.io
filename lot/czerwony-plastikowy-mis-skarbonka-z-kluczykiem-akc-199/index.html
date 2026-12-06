@@ -8,7 +8,7 @@
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/shared.css?v=09b8d539">
-<link rel="stylesheet" href="/assets/produkt.css?v=d224e3ba">
+<link rel="stylesheet" href="/assets/produkt.css?v=38d27204">
 <style>
   /* układ v2 (decyzja 25.11.2026): lewa = galeria + „Więcej o przedmiocie”, prawa = zakup, wyróżniki, metryczka, historia */
   @media(min-width:960px){
@@ -367,7 +367,7 @@ askf.addEventListener('submit', e => {
 
 /* z tych samych lat: dostępne przedmioty z tej samej dekady, bez tego kinkietu */
 const rel = [{"href": "/lot/wieszak-scienny-adama-lozykowskiego-ze-szkla-fusingowego-trzy-haczyki-akc-151/", "bg": null, "kv": "#8EC1E6", "yearLabel": "200X", "cut": "/img/akc-151/adam-lozykowski-fused-glass-wall-coat-rack-with-three-hooks-akc-151-cut.webp?v=1796222480", "short": "Wieszak Łożykowskiego", "priceNum": 900, "priceLabel": "900 zł"}, {"href": "/lot/zielona-plastikowa-skarbonka-w-ksztalcie-misia-z-kluczykiem-akc-198/", "bg": null, "kv": "#8EC1E6", "yearLabel": "200X", "cut": "/img/akc-198/green-plastic-teddy-bear-money-box-with-key-akc-198-cut.webp?v=1796222480", "short": "Zielona skarbonka miś", "priceNum": 120, "priceLabel": "120 zł"}, {"href": "/lot/pomaranczowa-plastikowa-skarbonka-w-ksztalcie-misia-z-kluczykiem-akc-200/", "bg": null, "kv": "#8EC1E6", "yearLabel": "200X", "cut": "/img/akc-200/orange-plastic-teddy-bear-money-box-with-key-akc-200-cut.webp?v=1796222480", "short": "Pomarańczowa skarbonka", "priceNum": 135, "priceLabel": "135 zł"}, {"href": "/lot/pufa-moroso-sushi-donut-blue-edition-proj-edward-van-vliet-meb-066/", "bg": null, "kv": "#8EC1E6", "yearLabel": "200X", "cut": "/img/meb-066/moroso-sushi-donut-pouf-blue-edition-by-edward-van-vliet-meb-066-cut.webp?v=1796222481", "short": "Pufa Sushi Donut, Moroso", "priceNum": 9000, "priceLabel": "9000 zł"}];
-document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"><div class="ph"><span class="yr k" style="--c:${i.kv || 'var(--kno)'}">${i.yearLabel}</span><div class="pola"><div class="sq${/-cut\./.test(i.cut) ? '' : ' foto'}"><picture><source type="image/avif" srcset="${i.cut.replace(/\.webp$/, '.avif')}"><img src="${i.cut}" alt="${(i.alt||i.short||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></picture></div></div></div><b>${i.short}</b><span${i.priceNum != null ? ` data-pln="${i.priceNum}"` : ''}>${i.priceLabel}</span></a></li>`).join('');
+document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"><div class="ph"><span class="yr k" style="--c:${i.kv || 'var(--kno)'}">${i.yearLabel}</span><div class="pola"><div class="sq${/-cut\./.test(i.cut) ? '' : ' foto'}"><picture><source type="image/avif" srcset="${i.cut.replace(/\.webp$/, '.avif')}"><img src="${i.cut}" alt="${(i.alt||i.short||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></picture></div></div></div><b>${i.short}</b>${i.ob ? '<span class="obp">' : ''}<span${i.priceNum != null ? ` data-pln="${i.priceNum}"` : ''}>${i.priceLabel}</span>${i.ob ? '<em class="obb">' + i.ob + '</em></span>' : ''}</a></li>`).join('');
 
 /* waluta PLN / EUR: przelicza menu.js (elementy [data-pln]) */
 </script>
