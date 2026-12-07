@@ -36,7 +36,7 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
-    { slug: 'prezent-vintage-jak-wybrac', mini: '/assets/dziennik-foto/miniatura-prezent-vintage-talerz-royal-copenhagen.webp', series: 'sloy', real: true, date: '2026-12-07', min: 8, href: '/dziennik/prezent-vintage-jak-wybrac/',
+    { slug: 'prezent-vintage-jak-wybrac', mini: '/assets/dziennik-foto/miniatura-prezent-vintage-talerz-royal-copenhagen.webp', series: 'sloy', real: true, date: '2026-12-07', min: 10, href: '/dziennik/prezent-vintage-jak-wybrac/',
       title: 'Prezent vintage: jak wybrać przedmiot z historią',
       lead: 'Od talerza z 1970 roku po kanapę na pierwsze święta w nowym domu: jak dobrać prezent vintage, co sprawdzić i jak podarować jego historię.',
       img: '/assets/dziennik-foto/miniatura-prezent-vintage-talerz-royal-copenhagen.webp', tags: ['Prezent vintage', 'Święta'] },

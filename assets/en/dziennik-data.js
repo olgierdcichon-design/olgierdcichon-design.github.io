@@ -37,7 +37,7 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
-    { slug: 'vintage-gift-ideas-how-to-choose', mini: '/assets/dziennik-foto/miniatura-prezent-vintage-talerz-royal-copenhagen.webp', series: 'sloy', real: true, date: '2026-12-07', min: 9, href: '/en/journal/vintage-gift-ideas-how-to-choose/',
+    { slug: 'vintage-gift-ideas-how-to-choose', mini: '/assets/dziennik-foto/miniatura-prezent-vintage-talerz-royal-copenhagen.webp', series: 'sloy', real: true, date: '2026-12-07', min: 11, href: '/en/journal/vintage-gift-ideas-how-to-choose/',
       title: 'Vintage gift ideas: how to choose a gift with a story',
       lead: 'From a 1970 plate to a sofa for the first Christmas in a new home: how to choose a vintage gift, what to check and how to give its story too.',
       img: '/assets/dziennik-foto/miniatura-prezent-vintage-talerz-royal-copenhagen.webp', tags: ['Vintage gifts', 'Christmas'] },
