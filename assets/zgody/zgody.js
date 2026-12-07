@@ -22,8 +22,10 @@
   var JA = 'sloy-ja';
   try {
     var ja = new URLSearchParams(location.search).get('ja');
-    if (ja === '1') { localStorage.setItem(JA, '1'); alert('SLOY: to urządzenie jest oznaczone jako własne. Analityka się na nim nie włącza.'); }
-    if (ja === '0') { localStorage.removeItem(JA); alert('SLOY: znacznik usunięty. Analityka działa normalnie.'); }
+    // komunikat tylko przy pierwszym oznaczeniu; ?ja= znika z adresu, żeby nie wracał z historii przeglądarki
+    if (ja === '1' && localStorage.getItem(JA) !== '1') { localStorage.setItem(JA, '1'); alert('SLOY: to urządzenie jest oznaczone jako własne. Analityka się na nim nie włącza.'); }
+    if (ja === '0' && localStorage.getItem(JA) === '1') { localStorage.removeItem(JA); alert('SLOY: znacznik usunięty. Analityka działa normalnie.'); }
+    if (ja !== null && history.replaceState) { var u = new URL(location.href); u.searchParams.delete('ja'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
     if (localStorage.getItem(JA) === '1') return;
   } catch (e) {}
 
