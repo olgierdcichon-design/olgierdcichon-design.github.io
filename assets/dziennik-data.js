@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'prezent-vintage-jak-wybrac', mini: '/assets/dziennik-foto/miniatura-prezent-vintage-talerz-royal-copenhagen.webp', series: 'sloy', real: true, date: '2026-12-07', min: 8, href: '/dziennik/prezent-vintage-jak-wybrac/',
+      title: 'Prezent vintage: jak wybrać przedmiot z historią',
+      lead: 'Od talerza z 1970 roku po kanapę na pierwsze święta w nowym domu: jak dobrać prezent vintage, co sprawdzić i jak podarować jego historię.',
+      img: '/assets/dziennik-foto/miniatura-prezent-vintage-talerz-royal-copenhagen.webp', tags: ['Prezent vintage', 'Święta'] },
     { slug: 'sprzedane-listopad-2026', mini: '/assets/dziennik-foto/miniatura-sprzedane-listopad-mis-messow.webp', series: 'sloy', real: true, date: '2026-12-06', min: 2, href: '/dziennik/sprzedane-listopad-2026/',
       title: 'Listopad w SLOY: sześć rzeczy, które znalazły nowe domy',
       lead: 'Kinkiety fat lava, świecący miś Messow, biurko Colaniego, dwa stojaki na płyty i szklana miseczka. Wszystkie pokazuję w filmie.',
