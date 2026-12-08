@@ -130,7 +130,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 @media(max-width:1100px){.row,.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.row > :nth-child(4){display:none}}
 @media(max-width:900px){
   .intro,.poster,.lex{grid-template-columns:1fr;gap:18px}
-  .poster .pic{min-height:300px;border-right:0;border-bottom:1px solid var(--grid)}
+  .poster .pic{min-height:0;padding:20px 0 34px;border-right:0;border-bottom:1px solid var(--grid)}.poster .pic img.print.print{position:static;display:block;margin:0 auto;transform:none!important}.poster .pic .fot{left:0;right:0;text-align:center}
   .poster .txt{padding:20px 18px 64px}
   .filters{position:static}.count{margin-left:0;width:100%}
   /* rząd serii: przewijany w bok wewnątrz siebie (strona nie przewija się w poziomie) */
