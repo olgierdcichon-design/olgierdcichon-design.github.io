@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'pinterest-predicts-2027-trendy-wnetrza', mini: '/assets/dziennik-foto/pinterest-murano-zyrandol.webp', mfot: 'Fot. Didier Descouens, CC BY-SA 4.0', series: 'design', real: true, date: '2026-12-08', min: 7, href: '/dziennik/pinterest-predicts-2027-trendy-wnetrza/',
+      title: 'Pinterest Predicts 2027: trendy we wnętrzach, które mają przeszłość',
+      lead: 'Pięć trendów wnętrzarskich z raportu Pinteresta: szkło z Murano, patyna, płyty na półce, fiolet z czerwienią i hotel w domu. Do tego, jak czytać procenty. Omawiam je też w filmie.',
+      img: '/assets/dziennik-foto/pinterest-murano-zyrandol.webp', tags: ['Pinterest Predicts', 'Trendy 2027'] },
     { slug: 'prezent-vintage-jak-wybrac', mini: '/assets/dziennik-foto/miniatura-prezent-vintage-talerz-royal-copenhagen.webp', series: 'sloy', real: true, date: '2026-12-07', min: 10, href: '/dziennik/prezent-vintage-jak-wybrac/',
       title: 'Prezent vintage: jak wybrać przedmiot z historią',
       lead: 'Od talerza z 1970 roku po kanapę na pierwsze święta w nowym domu: jak dobrać prezent vintage, co sprawdzić i jak podarować jego historię.',

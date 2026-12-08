@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'pinterest-predicts-2027-interior-trends', mini: '/assets/dziennik-foto/pinterest-murano-zyrandol.webp', mfot: 'Photo: Didier Descouens, CC BY-SA 4.0', series: 'design', real: true, date: '2026-12-08', min: 6, href: '/en/journal/pinterest-predicts-2027-interior-trends/',
+      title: 'Pinterest Predicts 2027: interior trends with a past',
+      lead: 'Five interior trends from Pinterest’s report: Murano glass, patina, records on the shelf, purple with red and the hotel at home. Plus how to read the percentages. I cover them in the film too.',
+      img: '/assets/dziennik-foto/pinterest-murano-zyrandol.webp', tags: ['Pinterest Predicts', '2027 trends'] },
     { slug: 'vintage-gift-ideas-how-to-choose', mini: '/assets/dziennik-foto/miniatura-prezent-vintage-talerz-royal-copenhagen.webp', series: 'sloy', real: true, date: '2026-12-07', min: 11, href: '/en/journal/vintage-gift-ideas-how-to-choose/',
       title: 'Vintage gift ideas: how to choose a gift with a story',
       lead: 'From a 1970 plate to a sofa for the first Christmas in a new home: how to choose a vintage gift, what to check and how to give its story too.',
