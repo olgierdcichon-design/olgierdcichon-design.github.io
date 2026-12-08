@@ -83,3 +83,7 @@ h1,h2{overflow-wrap:break-word}header.head>*{min-width:0}
 @media(max-width:480px){h1{hyphens:auto}}
 /* 8.12 właściciel: stopka jasnoszara (pasek u góry zostaje biały); pełna szerokość ekranu */
 footer{background:#F4F5F7!important;box-shadow:0 0 0 100vmax #F4F5F7;clip-path:inset(0 -100vmax -100vmax)}
+
+/* 8.12: film z pełną okładką: tytuł pod ramką, nie na okładce */
+.video:has(img[style*="object-fit:cover"]){margin-bottom:96px!important}
+.video:has(img[style*="object-fit:cover"]) .t{position:absolute!important;top:calc(100% + 12px);left:0;right:0;background:none!important;padding:0!important}
