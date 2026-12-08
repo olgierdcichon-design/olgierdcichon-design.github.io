@@ -47,7 +47,7 @@
   /* Cała kolekcja (strona kolekcji): wszystkie przedmioty z data.js, także sprzedane i bez daty.
      Krótkie nazwy ≤ 24 znaki (docelowo pole w danych); ta sama lista co w glowna.html (SHORT2). */
   const SHORT_ALL = PICK.concat([['czerwony-stojak','Czerwony stojak na płyty'],['stolik-kawowy-waterfall','Stolik Waterfall, Driade'],['organizer-na-biurko-herlitz','Organizer Herlitz'],
-    ['pomaranczowy-stojak','Pomarańczowy organizer'],['zielony-stojak','Zielony stojak na płyty'],['lampka-nocna-mis-heico-pomaranczowa','Miś Heico, pomarańczowy'],
+    ['pomaranczowy-stojak','Pomarańczowy stojak LP'],['zielony-stojak','Zielony stojak na płyty'],['lampka-nocna-mis-heico-pomaranczowa','Miś Heico, pomarańczowy'],
     ['lampka-nocna-heico-w-ksztalcie','Lampka miś Heico'],['sofa-veranda-vico','Sofa Cassina Veranda'],['lampa-podlogowa-mis-messow-niebieska','Miś Messow, niebieski'],
     ['bialo-szary-kinkiet','Kinkiet UFO, szary'],['brutalistyczny-swiecznik','Świecznik fat lava'],['sofa-vico-magistretti-veranda-3','Sofa Veranda, 3-osobowa'],
     ['popielniczka-pamiatka','Popielniczka z Chicago'],['niebieski-kinkiet-belid','Kinkiet Belid'],['kinkiet-ceramiczny-hustadt','Kinkiet Hustadt fat lava'],
