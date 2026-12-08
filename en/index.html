@@ -7,7 +7,7 @@
 
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=ade137c4">
+<link rel="stylesheet" href="/assets/shared.css?v=733ea970">
 <style>
 /* STRONA GŁÓWNA — WERSJA ZŁOŻONA z najmocniejszych części 4 kierunków:
    01 Wielki gest (góra) · 02 Linijka czasu (kolekcja po latach) · 03 Stół (wybrane) · 04 Plakat (jedna historia) · 05 treści z sloy.pl */
@@ -121,7 +121,7 @@ input.rng{position:absolute;inset:0 0 92px 0;z-index:3;opacity:0;width:100%;heig
 .pick .info .dec i{width:12px;height:12px;border-radius:50%}
 .pick .info .row{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
 .pick .info .pr{font-weight:800;font-size:22px}
-.pick{margin-top:18px}
+.pick{margin-top:0;padding-top:28px;padding-bottom:28px;background:var(--pb,#fff);box-shadow:0 0 0 100vmax var(--pb,#fff);clip-path:inset(0 -100vmax)}/* 8.12 właściciel (wariant C): biały polaroid na pasie w kolorze dekady wybranego przedmiotu, pas na całą szerokość */
 /* nazwa zawsze w jednej linii (krótkie nazwy + zabezpieczenie wielokropkiem); stałe wysokości wierszy */
 .pick .info .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pick .info .yr,.pick .info .dec{min-height:1.4em}
@@ -191,7 +191,7 @@ a.obj{display:block}
 .it.big .lbl .nm,.it.big .lbl .pr{font-size:20px}
 .it.wide{grid-column:span 2}.it.wide .obj{aspect-ratio:2/1}
 /* nowości jak arkusze w Dzienniku: papier z kratką, cień, rocznik pismem technicznym; rocznik mono w etykiecie zbędny */
-.tbl .it{display:flex;flex-direction:column;padding:16px 18px 18px;background:var(--sand);/* 6.12 właściciel: gładki piasek jak w Kolekcji; bez cienia i kropki */}
+.tbl .it{display:flex;flex-direction:column;padding:16px 18px 18px;background:color-mix(in srgb,var(--dc,var(--kno)) 32%,#fff);/* 8.12 właściciel: tło karty = jasny odcień koloru dekady przedmiotu (wcześniej gładki piasek 6.12) */}
 .yrs{font-family:var(--mono);font-size:18px;letter-spacing:.08em;line-height:1;align-self:flex-start}
 .tbl .it .yrs{margin-bottom:6px}
 .it.big .yrs{font-size:22px}
@@ -409,7 +409,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .sheets{grid-template-columns:1fr;gap:30px}.tcta{margin-top:34px;gap:10px;font-size:12px}
   .c-grid{grid-template-columns:1fr;gap:30px}.cform{padding:30px 12px 16px 26px}.cform .rule.t{left:26px}.cform .rule.l{top:30px}.cells{grid-template-columns:1fr}.send{width:100%;justify-content:center}
   /* telefon: przedmiot po lewej, informacje i CTA po prawej — miarka zostaje w zasięgu wzroku */
-  .pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}/* 6.12 właściciel: linijka za duża względem zdjęcia pod nią → większe zdjęcie */.pick .info .nm{white-space:normal;overflow:visible}@media(max-width:400px){.pick .info .btn{white-space:normal}}
+  .pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}/* 6.12 właściciel: linijka za duża względem zdjęcia pod nią → większe zdjęcie */.pick .info .nm{white-space:normal;overflow:visible}@media(max-width:400px){.pick .info .btn{white-space:normal}} /* 8.12: wąskie telefony — przycisk się łamie zamiast wychodzić za ekran */
   .pick .obj{max-width:none;width:100%}
   .pick .info .nm{font-size:15px}.pick .info .row{margin-top:10px}.pick .info .pr{font-size:19px}
   #pgo{margin-top:12px;padding:0 14px;font-size:14px}
@@ -439,6 +439,41 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 
 /* 6.12 właściciel: polaroidy w Dzienniku nie mogą mieć tego samego przechyłu */
 .sh-card:nth-child(3n+2) .pic img.mfr{--rp:.9deg}.sh-card:nth-child(3n) .pic img.mfr{--rp:-.4deg}</style>
+<style>/* 8.12 właściciel: nowe hero jak na starej stronie — pole koloru dekady, wielki rok, zdjęcie od razu; bez siatki i animacji szkicu */
+.hx{position:relative;flex:1 1 auto;min-height:max(540px,calc(100svh - 172px));overflow:hidden;background:color-mix(in srgb,var(--hc,#B49CF0) 55%,#fff);transition:background .6s ease;color:var(--navy)}
+.hx .yr{margin:0 0 clamp(16px,3vh,32px) -.04em;font-weight:800;font-size:clamp(120px,14vw,240px);font-variant-numeric:tabular-nums;line-height:.8;letter-spacing:-.04em;color:#fff;opacity:.9;pointer-events:none;white-space:nowrap}
+.hx .in{position:relative;z-index:2;max-width:1360px;margin:0 auto;padding:clamp(40px,7vh,88px) var(--gut) 96px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:48px;min-height:inherit;box-sizing:border-box}
+.hx .in>div{min-width:0}.hx .in>div:first-child{align-self:end}/* 8.12 właściciel: rok nad tekstem po lewej, nie przy prawej krawędzi */
+.hx h1{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 18px;line-height:1.4}
+.hx .nm{font-size:clamp(34px,3.6vw,56px);line-height:1.05;font-weight:700;margin:0 0 10px;min-height:2.1em}/* stała wysokość: przyciski nie skaczą między przedmiotami */
+.hx .tag{font-size:clamp(18px,1.5vw,22px);margin:0 0 22px}
+.hx .meta{font-family:var(--mono,monospace);font-size:14px;margin:0 0 6px}
+.hx .pr{font-size:24px;font-weight:700;margin:0 0 28px}
+.hx .hbtns .btn{height:48px;padding:0 24px;font-size:16px;background:#fff}
+.hx .hbtns .btn.p{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hx .ph{position:relative;display:block;aspect-ratio:1/1;height:min(58vh,540px);max-width:100%;justify-self:center;align-self:center}
+.hx .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(24,36,62,.22));transition:opacity .35s}
+.hx .ph img.out{opacity:0}
+.hx .ctl{position:absolute;z-index:3;right:calc(max(0px,(100vw - 1360px)/2) + var(--gut));bottom:24px;display:flex;gap:10px;align-items:center}
+.hx .ctl button{width:52px;height:52px;border-radius:50%;border:2px solid transparent;background:rgba(255,255,255,.7);padding:6px;cursor:pointer}
+.hx .ctl button[aria-pressed="true"]{border-color:var(--navy);background:#fff}
+.hx .ctl img{width:100%;height:100%;object-fit:contain}
+.hx .ctl .pl{width:40px;height:40px;padding:10px}.hx .ctl .pl svg{width:100%;height:100%;fill:none;stroke:var(--navy);stroke-width:2.4}
+@media(max-width:900px){
+ .hx{min-height:auto}
+ .hx .in{grid-template-columns:minmax(0,1fr);padding:16px var(--gut) 84px;gap:8px}
+ .hx .ph{order:-1;height:auto;width:70%;margin-top:17vw;align-self:center}
+ .hx .yr{position:absolute;z-index:-1;margin:0;top:6px;font-size:34vw;left:var(--gut)}
+ .hx .nm{font-size:30px;min-height:2.1em}.hx .tag{margin-bottom:10px}.hx .pr{margin-bottom:16px}
+ .hx .hbtns .btn{height:44px;padding:0 18px}
+ .hx .ctl{left:var(--gut);right:auto;bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){.hx,.hx .ph img{transition:none}}
+</style>
+<style>/* 8.12 właściciel: Dziennik na głównej jak w Dzienniku — proste zdjęcia, bez obrotu, kratki i cieni */
+.sh-card{transform:none!important;background:none!important;background-image:none!important;box-shadow:none!important;padding:0!important}
+.sh-card .pic img.mfr{transform:none!important;border:0!important;box-shadow:none!important;background:none!important}
+</style>
 <link rel="canonical" href="https://sloy.pl/en/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -454,7 +489,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <meta property="og:description" content="Mid-century modern and space age furniture, lighting and objects, from Danish lamps to West German pottery. Cleaned, checked and ready for their next chapter. SLOY, Kraków.">
 <meta property="og:image" content="https://sloy.pl/assets/strona-glowna/photo/sofa-veranda-vico-magistretti-cassina-wlochy-1983.webp">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "SLOY", "alternateName": "Seems Like Only Yesterday", "url": "https://sloy.pl/", "email": "hello@sloy.pl", "telephone": "+48690640002", "logo": "https://sloy.pl/assets/strona-glowna/logo-pelne.webp", "image": "https://sloy.pl/assets/strona-glowna/logo-pelne.webp", "address": {"@type": "PostalAddress", "streetAddress": "ul. Przewóz 34", "addressLocality": "Kraków", "addressCountry": "PL"}, "hasMap": "https://maps.google.com/?cid=6932175115155097903", "sameAs": ["https://www.instagram.com/sloy_pl/", "https://www.facebook.com/profile.php?id=61583947125266", "https://www.tiktok.com/@sloypl", "https://www.linkedin.com/company/135677460", "https://www.youtube.com/@sloy_pl"]}</script>
-<link rel="stylesheet" href="/assets/zgody/zgody.css?v=6e3744eb">
+<link rel="stylesheet" href="/assets/zgody/zgody.css?v=eb8c5ccb">
 <script defer src="/assets/zgody/zgody.js?v=2f6a849f" data-polityka="/en/polityka-prywatnosci/#cookies"></script>
 </head>
 <body>
@@ -478,25 +513,13 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 
 <!-- 01 WIELKI GEST + pasek zaufania na jednym ekranie -->
 <div class="first">
-<section class="hero" id="hero" aria-label="Featured object: drawing and photo">
-  <div class="layer draw paper"><div class="box" id="dbox"></div></div>
-  <div class="layer col" id="col"><div class="box" id="cbox"></div></div>
-  <input class="rng" id="rng" type="range" min="0" max="100" value="45" aria-label="Dividing line: left for more photo, right for more drawing">
-  <div class="split" aria-hidden="true"><div class="knob"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
-  <span class="side l mono">[ drawing ]</span><span class="side r mono">[ photo ]</span>
-  <!-- dwa hasła: lewe żyje na rysunku, prawe na zdjęciu; linia podziału odsłania jedno albo drugie -->
-  <h1 class="cl-wrap">
-    <!-- druga linia claimu: przy rysunku „Historie, które trwają”, gdy wejdzie zdjęcie — wyróżnik kategorii przedmiotu -->
-    <!-- claim „Historie, które trwają” (nazwa marki jest w logo), pod nim wyróżnik przedmiotu wchodzący razem ze zdjęciem -->
-    <span class="cl l"><span class="t"><span class="ln ln1c"><span class="hl">Stories that <br class="brm">seem like only yesterday</span></span><span class="ln usp-ln swap"><span id="r3"></span></span></span></span>
-    <span class="cl r"><span class="t"><span class="ln" id="r1">Cleaned and checked</span><span class="ln ln2"><span class="hl" id="r2">Furniture ready to live with</span></span></span></span>
-  </h1>
-  <div class="bar">
-    <!-- lewo: rocznik, nazwa, cena, a pod nimi „Poznaj historię”; prawo: małe sterowanie (pauza + miniatury) -->
-    <div class="binfo"><div class="brow"><span class="yr" id="hyr"></span><span class="nm" id="hnm"></span><span class="pr" id="hpr"></span></div>
-      <div class="hbtns"><a class="btn" id="hgo" href="/en/kolekcja/">Discover the story →</a><a class="btn" id="hall" href="/en/kolekcja/">Shop the collection</a></div></div>
-    <div class="bctl"><div class="nav thumbs3" id="hthumbs" role="group" aria-label="Choose an object"></div></div>
+<section class="hx" id="hero" aria-label="Featured objects">
+  <div class="in">
+    <div><div class="yr" id="hbig" aria-hidden="true"></div><h1>Stories that seem like only yesterday</h1><p class="nm" id="hnm"></p><p class="tag" id="htag"></p><p class="meta" id="hyr"></p><p class="pr" id="hpr"></p>
+      <div class="hbtns"><a class="btn p" id="hgo" href="/en/kolekcja/">Discover the story →</a><a class="btn" id="hall" href="/en/kolekcja/">Shop the collection</a></div></div>
+    <a class="ph" id="hph" href="/en/kolekcja/" tabindex="-1" aria-hidden="true"><img id="himg" alt=""></a>
   </div>
+  <div class="ctl" role="group" aria-label="Choose an object"><button type="button" class="pl" id="hplay"></button><span class="nav" id="hthumbs" style="display:contents"></span></div>
 </section>
 
 <!-- PASEK ZAUFANIA (EN): te same fakty co PL; gratis tylko większość lamp i dodatków, do 15 km od Krakowa -->
@@ -605,9 +628,9 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 </div><nav class="wrap flegal" aria-label="Legal"><a href="/en/regulamin/">Terms and conditions</a><a href="/en/polityka-prywatnosci/">Privacy and cookies</a><a href="/en/zwroty/">Returns and complaints</a><button type="button" class="zgody-otworz" data-cookie-settings>Cookie settings</button></nav></footer>
 
 <script src="/assets/data-glowna-en.js?v=50f41976"></script>
-<script src="/assets/lots-en.js?v=0965eaf6"></script>
+<script src="/assets/lots-en.js?v=1af6db16"></script>
 <script src="/assets/en/shared.js?v=67a20c35"></script>
-<script src="/assets/en/dziennik-data.js?v=5e2eebc4"></script>
+<script src="/assets/en/dziennik-data.js?v=128f049e"></script>
 <script>
 const {items,silhouette,KV,DECN,reduce}=SLOY;
 const $=id=>document.getElementById(id);
@@ -615,70 +638,30 @@ const by=p=>items.find(i=>i.slug.startsWith(p));
 // cena z liczbą w data-pln: menu.js przelicza ją na EUR tak jak w kolekcji
 const plnTag=(n,label)=>n!=null?`<span data-pln="${n}">${label}</span>`:label;
 /* ---- 01 WIELKI GEST ---- */
-// trzy przedmioty: najciekawszy z każdej kategorii (meble, oświetlenie, dodatki); po sprzedaży podmieniamy na następny
 const H=['sofa-vico','bialy-kinkiet-ufo','czarna-misa-rigon'].map(by).filter(Boolean);
 const HK=['MEB-105','LMP-216','DEK-249']; // karta produktu pod „Poznaj historię”; kolejność jak w H
-// hasło po stronie zdjęcia przypięte do przedmiotu: wyróżnik pokazany na konkretnej rzeczy (teksty wg opisów jakości na sloy.pl)
-// pierwsza linia stała (wspólny wyróżnik), druga = wyróżnik kategorii przedmiotu (propozycje do akceptacji)
-// wyróżnik kategorii nie może być szerszy niż claim „Historie, które trwają” — sprawdzane niżej
-// zamiast wyróżników (te są w pasku pod banerem) — chwytliwa linia o samym przedmiocie, z opisów na sloy.pl (propozycje do akceptacji)
-//  sofa: Magistretti nazwał ją „pokojem w pokoju”; miś: Messow, lampy-misie-żelki; popielniczka: fat lava = grube, naciekowe szkliwa
 const HS=[['','“A room in a room”'],['','A ceramic UFO'],['','A sculpture for fruit']];
-const hero=$('hero'),rng=$('rng');let hc=0;const setCut=v=>{hero.style.setProperty('--cut',v+'%');hero.classList.toggle('photo',v<50)};
-const END=matchMedia('(max-width:900px)').matches?55:45; // na telefonie start z przewagą rysunku, żeby pierwszy był claim
-let tipTok=0;function hshow(k){hc=(k+H.length)%H.length;const it=H[hc];
-  $('dbox').innerHTML=silhouette(it,'#18243E',1.6);{const sv=$('dbox').querySelector('svg'),pa=sv&&sv.querySelector('path');if(pa&&!reduce){/* 3.12 właściciel: pomarańczowa kropka prowadzi rysowanie szkicu, jak na kartach produktów */
-    const L=pa.getTotalLength(),c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',(4*it.w/400).toFixed(1));pa.style.animation='none';pa.style.strokeDashoffset=1;c.style.fill='var(--orange)';{const q0=pa.getPointAtLength(0);c.setAttribute('cx',q0.x);c.setAttribute('cy',q0.y)}sv.appendChild(c);
-    const my=++tipTok;let t0=null;const f=now=>{if(my!==tipTok||!c.isConnected)return;if(!t0)t0=now;const k=(now-t0-100)/1100;if(k>=1){c.remove();pa.style.strokeDashoffset=0;return}
-      const e=k<0?0:1-Math.pow(1-k,3),q=pa.getPointAtLength(e*L);pa.style.strokeDashoffset=1-e;/* linia i kropka z jednego zegara: kropka nie zostaje w tyle */c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);requestAnimationFrame(f)};requestAnimationFrame(f)}}$('cbox').innerHTML=`<img src="${it.cut}" alt="${it.short}">`;$('col').style.background=it.bg||'#fff';
-  $('hyr').textContent='[ '+it.yearLabel+' ]';$('hnm').textContent=it.short;$('hpr').innerHTML=plnTag(it.priceNum,it.price);
-  const lot=(window.LOTS||[]).find(l=>l.sku===HK[hc]);if(lot)$('hgo').href=lot.href;
-  $('r1').textContent=HS[hc][0];$('r2').textContent=HS[hc][1];
-  [...$('hthumbs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===hc))}
-$('hthumbs').innerHTML=H.map((it,k)=>`<button type="button" class="th" aria-label="${it.short}"><img src="${it.cut}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}"></button>`).join('');
-/* Dwa tryby hero (test):
-   AUTO (domyślny): rysunek sam przechodzi w zdjęcie, w tym momencie pojawia się hasło przedmiotu, po chwili następny przedmiot.
-     Jeden pełny przebieg (3 przedmioty) i powrót do pierwszego, potem stop. Przycisk pauzy (WCAG 2.2.2), stop po każdej interakcji,
-     przy „ogranicz ruch” bez animacji.
-   SUWAK (?hero=suwak): poprzednia wersja z przeciąganą linią. */
-const AUTO=new URLSearchParams(location.search).get('hero')!=='suwak';
-const STOP=AUTO?0:END; // AUTO: linia przejeżdża do końca — pełne zdjęcie
-let tok=0,playing=false,step=0;const HT=[];const clearT=()=>{HT.splice(0).forEach(clearTimeout);tok++};
-// druga linia claimu: „Historie, które trwają” tylko na otwarcie (przy pierwszym przedmiocie), potem wyróżnik → wyróżnik.
-// Zmiana wyraźna: stara linia szybko znika, dopiero potem pojawia się nowa (bez nakładania).
-let swapT=0;function swapLine(txt){const el=$('r3');if(el.textContent===txt){el.classList.remove('out');return}clearTimeout(swapT);
-  if(reduce){el.textContent=txt;return}el.classList.add('out');swapT=setTimeout(()=>{el.textContent=txt;el.classList.remove('out')},220)}
-function reveal(k,then){clearT();const my=tok;hshow(k);hero.classList.remove('cta');
-  // poprzedni wyróżnik nie może wisieć nad rysunkiem nowego przedmiotu: znika od razu, nowy wchodzi razem ze zdjęciem
-  {const r3=$('r3');clearTimeout(swapT);r3.textContent=HS[hc][1];r3.classList.remove('out')} // 3.12 właściciel: wyróżnik pojawia się razem z rokiem, nazwą i ceną, nie po chwili
-  if(reduce){setCut(STOP);swapLine(HS[hc][1]);hero.classList.add('cta');then&&then();return}
-  setCut(100);let t0=null;
-  HT.push(setTimeout(()=>{const go=now=>{if(my!==tok)return;if(!t0)t0=now;const p=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-p,3);
-    setCut(100-(100-STOP)*e);if(p<1)requestAnimationFrame(go);else{hero.classList.add('cta');then&&then()}};requestAnimationFrame(go)},1300))}
-function chain(k){reveal(k,()=>{if(!playing)return;HT.push(setTimeout(()=>{step++;if(step<H.length)chain(k+1);else{playing=false;syncPlay();reveal(0)}},5000))})}
-function stopAuto(){playing=false;syncPlay()}
-function syncPlay(){const b=$('hplay');if(!b)return;b.setAttribute('aria-label',playing?'Pause the slideshow':'Resume the slideshow');b.innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>'}
-const pick3=k=>{if(AUTO){stopAuto();reveal(k)}else hshow(k)};
-[...$('hthumbs').children].forEach((b,k)=>b.onclick=()=>pick3(k));
-// przesunięcie palcem po zdjęciu też zmienia przedmiot
-let sx=null;$('hero').addEventListener('touchstart',e=>{if(e.target!==rng)sx=e.touches[0].clientX},{passive:true});
-$('hero').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)pick3(hc+(dx<0?1:-1));sx=null},{passive:true});
-// strażnik szerokości: żaden wyróżnik nie może być szerszy niż claim „Historie, które trwają” (ostrzeżenie w konsoli przy edycji tekstów)
-{const l1=document.querySelector('.cl.l .ln1c .hl'),u=$('r3'),w=l1.getBoundingClientRect().width,old=u.textContent;
- HS.forEach(([,t])=>{u.textContent=t;if(u.getBoundingClientRect().width>w+1)console.warn('Hero line too long (wider than the claim):',t)});u.textContent=old}
-if(AUTO){hero.classList.add('auto');
-  // tapnięcie/klik w przedmiot prowadzi tam co „Poznaj historię →” (przesunięcie palcem dalej zmienia przedmiot; klawiatura: przycisk)
-  hero.addEventListener('click',e=>{if(e.target.closest('.box'))location.href=$('hgo').href});
-  $('hthumbs').insertAdjacentHTML('beforebegin','<button type="button" class="circle" id="hplay"></button>');$('hplay').style.marginLeft='0';
-  $('hplay').onclick=()=>{if(playing){stopAuto();clearT();setCut(STOP);swapLine(HS[hc][1]);hero.classList.add('cta')}else{playing=true;step=0;syncPlay();chain(hc+1)}};
-  playing=!reduce;syncPlay();if(playing)chain(0);else reveal(0);
-}else{
-  // linia idzie tam, gdzie palec: przesuwam w lewo = linia w lewo (więcej zdjęcia), w prawo = więcej rysunku
-  let touched=false;rng.addEventListener('input',()=>{touched=true;setCut(rng.value)});
-  hshow(0);hero.classList.add('cta');
-  if(reduce){setCut(END);rng.value=END}else{let t0=null;setCut(100);const go=now=>{if(!t0)t0=now;const p=Math.min(1,(now-t0-900)/1100);const e=p<0?0:1-Math.pow(1-p,3);
-    if(touched)return;const v=100-(100-END)*e;setCut(v);rng.value=v;if(p<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
-}
+// 8.12 właściciel: hero jak na starej stronie — tło w kolorze dekady, wielki rok, zdjęcie od razu (bez siatki i rysowania szkicu).
+// Jeden przebieg przez trzy przedmioty co 6 s i powrót do pierwszego, potem stop; pauza (WCAG 2.2.2); przy „ogranicz ruch” bez autoprzewijania.
+const hero=$('hero');let hc=0,playing=false,step=0,HT=0;
+H.forEach(it=>{const i=new Image();i.src=it.cut});
+// licznik roku: cyfry dobiegają do roku przedmiotu (jak licznik na starej stronie), bez przejmowania przewijania; przy „ogranicz ruch” od razu
+let rollT=0;function rollYear(lbl){const el=$('hbig'),num=s=>parseInt(String(s).replace(/X/g,'0'),10),a=num(el.textContent),b=num(lbl);cancelAnimationFrame(rollT);
+  if(reduce||!a||!b||a===b){el.textContent=lbl;return}let t0=null;const f=now=>{if(!t0)t0=now;const p=Math.min(1,(now-t0)/900),e=1-Math.pow(1-p,3);el.textContent=p<1?String(Math.round(a+(b-a)*e)):lbl;if(p<1)rollT=requestAnimationFrame(f)};rollT=requestAnimationFrame(f)}
+function hshow(k){hc=(k+H.length)%H.length;const it=H[hc];hero.style.setProperty('--hc',it.kv);rollYear(it.yearLabel);
+  $('hnm').textContent=it.short;$('htag').textContent=HS[hc][1];$('hyr').textContent='[ '+it.yearLabel+' ]';$('hpr').innerHTML=plnTag(it.priceNum,it.price);
+  const lot=(window.LOTS||[]).find(l=>l.sku===HK[hc]);if(lot){$('hgo').href=lot.href;$('hph').href=lot.href}
+  const im=$('himg');if(reduce||!im.src){im.src=it.cut;im.alt=it.short}else{im.classList.add('out');setTimeout(()=>{im.src=it.cut;im.alt=it.short;im.classList.remove('out')},350)}
+  [...$('hthumbs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===hc))}
+$('hthumbs').innerHTML=H.map(it=>`<button type="button" class="th" aria-label="${it.short}"><img src="${it.cut}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}"></button>`).join('');
+function syncPlay(){const b=$('hplay');b.setAttribute('aria-label',playing?'Pause automatic rotation':'Resume automatic rotation');b.innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>'}
+function tick(){clearTimeout(HT);if(!playing)return;HT=setTimeout(()=>{step++;hshow(hc+1);if(step>=H.length){playing=false;syncPlay()}else tick()},6000)}
+const stopAuto=()=>{playing=false;clearTimeout(HT);syncPlay()};
+[...$('hthumbs').children].forEach((b,k)=>b.onclick=()=>{stopAuto();hshow(k)});
+$('hplay').onclick=()=>{if(playing)stopAuto();else{playing=true;step=0;syncPlay();hshow(hc+1);tick()}};
+let sx=null;hero.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+hero.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){stopAuto();hshow(hc+(dx<0?1:-1))}sx=null},{passive:true});
+if(!reduce)$('hbig').textContent='1950';hshow(0);playing=!reduce;syncPlay();tick();
 /* ---- 02 LINIJKA ---- */
 /* Miarka dekad od lat 60. Każda dekada to odcinek, którego szerokość rośnie z liczbą przedmiotów:
    każdy przedmiot ma własne miejsce (slot), więc nic się nie nakłada, a przy 30 przedmiotach dekada po prostu się wydłuża.
@@ -732,7 +715,7 @@ let pc=-1;const minis=RI.map((it,i)=>{const b=document.createElement('button');b
     const kol=()=>{const c=b.querySelector('.cl');if(!c.src)c.src=it.cut};b.addEventListener('pointerenter',kol);b.addEventListener('focus',kol);b.kol=kol}
   else b.innerHTML=`<img src="${it.cut}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`;b.onclick=()=>pick(i,true);track.appendChild(b);return b});
 function pick(i,center,instant){pc=i;const it=RI[i];minis.forEach((m,k)=>m.classList.toggle('on',k===i));minis[i].kol&&minis[i].kol();
-  $('pyr').textContent='[ '+it.yearLabel+' ]';$('pnm').textContent=it.short;$('ppr').innerHTML=plnTag(it.priceNum,it.price)+(it.obicie?'<span class="obb">Choose your upholstery</span>':'');$('pdec').innerHTML=`<i style="background:${it.kv}"></i><span class="mono">${it.decName}</span>`;
+  $('pyr').textContent='[ '+it.yearLabel+' ]';$('pnm').textContent=it.short;$('ppr').innerHTML=plnTag(it.priceNum,it.price)+(it.obicie?'<span class="obb">Choose your upholstery</span>':'');$('pdec').innerHTML=`<i style="background:${it.kv}"></i><span class="mono">${it.decName}</span>`;document.querySelector('.pick').style.setProperty('--pb',`color-mix(in srgb,${it.kv} 32%,#fff)`);
   // poniżej hero przedmioty są od razu w kolorze (gest rysunek → kolor tylko raz, w hero)
   const o=$('pobj');o.href=it.href;o.innerHTML=`<img src="${it.cut}" alt="${it.short}: discover the story">`;$('pnm').href=it.href;$('pgo').href=it.href;$('pgo').style.visibility=it.sold?'hidden':'visible'; // miejsce zostaje — układ nie skacze
   markDec(it.dec);
@@ -763,7 +746,7 @@ const SZ={}; // równe arkusze (bez dużej i szerokiej karty) — spokojny rytm
 // 23.11.2026: na kartach już nie pokazujemy (na liście wybiera się oczami); dane zostają na stronę produktu
 const SHIP={'zestaw-krzesla-lord':'Delivery: quoted','popielniczka-fat':'Delivery: PLN 22.34','lampa-stolowa-kot':'Delivery: PLN 22.34','2-kinkiety-lumina':'Delivery: PLN 22.34'};
 const shipOf=it=>{const k=Object.keys(SHIP).find(p=>it.slug.startsWith(p));return k?SHIP[k]:''};
-const tbl=$('tbl');T.forEach((it,i)=>{const a=document.createElement('a');a.href=it.href;a.className='it'+(SZ[i]||'');a.setAttribute('aria-label',`${it.short}, ${it.yearLabel}, ${it.price}`);
+const tbl=$('tbl');T.forEach((it,i)=>{const a=document.createElement('a');a.href=it.href;a.style.setProperty('--dc',it.kv);a.className='it'+(SZ[i]||'');a.setAttribute('aria-label',`${it.short}, ${it.yearLabel}, ${it.price}`);
   a.innerHTML=`<div class="obj still"><div class="pola"><div class="sq${/-cut\./.test(it.cut)?'':' foto'}"><img src="${it.cut}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"></div></div></div><div class="lbl"><span class="nm">${it.short}</span><span class="yr">[ ${it.yearLabel} ]</span><span class="r2"><span class="pr">${plnTag(it.priceNum,it.price)}</span></span></div>`;tbl.appendChild(a)});
 /* ---- 04 PLAKAT ---- */
 const G={'0':'M3 0C0.6 0 0 2.2 0 5S0.6 10 3 10S6 7.8 6 5S5.4 0 3 0Z','1':'M1.2 2.2L3.6 0V10','7':'M0 0H6L2 10','9':'M6 4C5.5 5.2 4.4 6 3 6C1.2 6 0 4.8 0 3S1.2 0 3 0S6 1.5 6 4.6C6 7.9 4.9 10 2.9 10C2 10 1.3 9.7 0.7 9.2','X':'M0 0L6 10M6 0L0 10',

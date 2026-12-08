@@ -6,7 +6,7 @@
 <meta name="description" content="Historia SLOY, czyli Seems Like Only Yesterday: założyciel, kolory dekad, karta jakości, katalog i współpraca artystyczna z Kasią Sobalą.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=ade137c4">
+<link rel="stylesheet" href="/assets/shared.css?v=733ea970">
 <style>
 /* NASZA OPOWIEŚĆ — wariant A „S·L·Ø·Y” (wybór właściciela 23.11.2026)
    Rozwinięcie logo prowadzi opowieść: cztery litery = cztery rozdziały. Ø kreśli pomarańczowy rysik jako symbol średnicy
@@ -30,7 +30,7 @@
 .letters a:hover .w,.letters a:focus-visible .w{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:30px;align-items:start} /* claim (2 wiersze) i akapit (3 wiersze) mają tę samą wysokość: równa góra i dół */
 .lead .claim{font-weight:400;font-size:clamp(24px,2.6vw,34px);line-height:1.25;letter-spacing:-.01em;max-width:none}
-.claim > span{display:block;white-space:nowrap}@media(max-width:374px){.claim > span{white-space:normal}}
+.claim > span{display:block;white-space:nowrap}@media(max-width:374px){.claim > span{white-space:normal}} /* 8.12: wąskie telefony — hasło się łamie, tekst nie wychodzi za ekran */
 .lead p{font-size:18px;line-height:1.55;max-width:none}
 
 /* Ø: linia granatowa, rysik pomarańczowy na czele linii */
@@ -152,7 +152,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 @media(max-width:900px){
   .letters a{padding:16px 0 10px 10px;gap:10px}.w{font-size:11px;letter-spacing:.02em}
   .lead,.two,.y-grid{grid-template-columns:1fr;gap:22px}
-  .ch{grid-template-columns:minmax(0,1fr);gap:18px;padding:32px 0 52px}.kat-tabs{flex-wrap:wrap}
+  .ch{grid-template-columns:minmax(0,1fr);gap:18px;padding:32px 0 52px}.kat-tabs{flex-wrap:wrap} /* 8.12: kolumna nie rozpycha się na wąskich telefonach */
   .side{position:static;display:flex;align-items:flex-end;gap:16px}
   .side .g{font-size:72px}.side .w{margin-top:0}
   .sheet{padding:30px 10px 14px 24px}.rule.t{left:24px}.rule.l{top:30px}
@@ -175,7 +175,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <meta property="og:locale" content="pl_PL">
 <meta property="og:description" content="Historia SLOY, czyli Seems Like Only Yesterday: założyciel, kolory dekad, karta jakości, katalog i współpraca artystyczna z Kasią Sobalą.">
 <meta property="og:image" content="https://sloy.pl/assets/strona-glowna/photo/sofa-veranda-vico-magistretti-cassina-wlochy-1983.webp">
-<link rel="stylesheet" href="/assets/zgody/zgody.css?v=6e3744eb">
+<link rel="stylesheet" href="/assets/zgody/zgody.css?v=eb8c5ccb">
 <script defer src="/assets/zgody/zgody.js?v=2f6a849f" data-polityka="/polityka-prywatnosci/#cookies"></script>
 </head>
 <body>

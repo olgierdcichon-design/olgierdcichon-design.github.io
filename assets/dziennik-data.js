@@ -27,7 +27,7 @@
     design:   { name: 'Historie designu', kv: '#8EC1E6', icon: 'meble',   about: 'historie przedmiotów i projektantów' },
     sloy:     { name: 'SLOY',             kv: '#B49CF0', icon: 'sloy',    about: 'marka, nowości, współprace' },
   };
-  // koło serii jako SVG (granatowa linia na kole w kolorze serii); SLOY: Ø z logo
+  // koło serii jako SVG (granatowa linia na kole w kolorze serii); SLOY: Ø wycięte z logo (jak koło serii na filmach)
   function disc(key, size = 22) {
     const s = SERIES[key], k = 0.52, sw = size < 30 ? 0.13 : 0.09;
     const ink = s.icon === 'sloy'

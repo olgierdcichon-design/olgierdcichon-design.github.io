@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://sloy.pl/assets/dziennik-foto/miniatura-krzeslo-labofa-tufting.webp">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=ade137c4">
+<link rel="stylesheet" href="/assets/shared.css?v=733ea970">
 <!-- Dane strukturalne (szkic): BlogPosting (autor + współautorka), temat DefinedTerm Tufting, wzmianki, okruszki, FAQ -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -168,6 +168,29 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 @media(max-width:960px){.body>.tldr{order:0}.body .card{order:1}.body>.txt{order:2}.body .buy{order:3}}
 .txt h3:has(+figure){clear:right}
 </style>
+<style id="dziennik-8-12">img.print.print{border:0!important;box-shadow:none!important;rotate:0deg!important;padding:0!important;background:none!important}/* 8.12: proste zdjęcie bez ramki */.sheet.sheet:has(img.solo){aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:0!important;display:block!important}.sheet.sheet img.solo{border:0!important;box-shadow:none!important;padding:0!important;background:none!important;position:static!important;display:block!important;transform:none!important;inset:auto!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:min(70vh,640px)!important;margin:0!important}/* 8.12 właściciel „nierówne”: zdjęcie przy lewej krawędzi, równo z podpisem *//* 8.12 właściciel: proste zdjęcia (bez przechylonych polaroidów, kratki i cieni); beżowa kratka tylko przy filmach (KV wideo); karta faktów w kolorze serii */
+/* lista */
+.poster{background:#fff!important;background-image:none!important;box-shadow:none!important;border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy)}
+.poster .pic{border-right:0!important}
+.poster .pic img.print{transform:translate(-50%,-50%)!important;border:0!important;box-shadow:none!important;background:none!important}
+.series .card,.grid .card{background:none!important;background-image:none!important;box-shadow:none!important;padding:0!important}
+.card .pic img.print{transform:none!important;border:0!important;box-shadow:none!important;background:none!important}
+/* film = KV filmów: beżowa kratka zostaje tylko tu */
+.film .fr,.video{background-color:#EDE5D6!important;background-image:linear-gradient(#DED4C2 1px,transparent 1px),linear-gradient(90deg,#DED4C2 1px,transparent 1px)!important}
+/* wpis */
+.sheet{background:none!important;box-shadow:none!important;transform:none!important}
+.sheet .yr{display:none}
+.sheet img.solo{transform:translate(-50%,-50%)!important;max-width:100%!important;max-height:100%!important}
+.mc{background:none!important;background-image:none!important;box-shadow:none!important;padding:0!important}
+.side .card{background:var(--st,#fff)!important;background-image:none!important;box-shadow:none!important}
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+  const S={'Formy zastane':'#FF850C','Starocie':'#FCD857','Sztuka':'#E8508C','Architektura':'#3CC4A6','Historie designu':'#8EC1E6','SLOY':'#B49CF0','Design stories':'#8EC1E6','Found forms':'#FF850C','Flea finds':'#FCD857','Art':'#E8508C','Architecture':'#3CC4A6'};
+  const h=document.querySelector('.side .card .f-head span:last-child');
+  if(h&&S[h.textContent.trim()]) h.closest('.card').style.setProperty('--st',`color-mix(in srgb,${S[h.textContent.trim()]} 32%,#fff)`);
+});
+</script>
 <link rel="canonical" href="https://sloy.pl/dziennik/kasia-sobala-meble-z-powrotem-tufting/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -181,7 +204,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <meta property="og:url" content="https://sloy.pl/dziennik/kasia-sobala-meble-z-powrotem-tufting/">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:description" content="Krzesło Labofa z lat 60. w tuftowanym obiciu Kasi Sobali z Meble z Powrotem. Jak powstaje tufting i co zostało z duńskiego oryginału.">
-<link rel="stylesheet" href="/assets/zgody/zgody.css?v=6e3744eb">
+<link rel="stylesheet" href="/assets/zgody/zgody.css?v=eb8c5ccb">
 <script defer src="/assets/zgody/zgody.js?v=2f6a849f" data-polityka="/polityka-prywatnosci/#cookies"></script>
 </head>
 <body>
@@ -320,8 +343,8 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
     <span class="mono">ul.&nbsp;Przewóz 34 (wjazd od ul.&nbsp;Myśliwskiej), Kraków · wizyty po umówieniu · prowadź z pinezki, nie z adresu: Mapy Google ↗</span></a></div>
 </div><nav class="wrap flegal" aria-label="Dokumenty"><a href="/regulamin/">Regulamin</a><a href="/polityka-prywatnosci/">Polityka prywatności i&nbsp;cookies</a><a href="/zwroty/">Odstąpienie i&nbsp;reklamacje</a><button type="button" class="zgody-otworz" data-cookie-settings>Ustawienia cookies</button></nav></footer>
 <script src="/assets/data-glowna.js?v=ad3aec77"></script>
-<script src="/assets/lots.js?v=ff289f7e"></script>
-<script src="/assets/dziennik-data.js?v=b2e5e36c"></script>
+<script src="/assets/lots.js?v=d1119369"></script>
+<script src="/assets/dziennik-data.js?v=a1dec873"></script>
 <script>
 (()=>{document.getElementById('ser').insertAdjacentHTML('afterbegin',DZ.disc('sloy',20));
   const pr=document.getElementById('prog'),art=document.querySelector('article');

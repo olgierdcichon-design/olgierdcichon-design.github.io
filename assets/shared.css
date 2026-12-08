@@ -5,11 +5,10 @@
 @font-face{font-family:M;src:url(/assets/fonts/Montserrat-600.woff2);font-weight:600;font-display:swap}
 @font-face{font-family:M;src:url(/assets/fonts/Montserrat-800.woff2);font-weight:800;font-display:swap}
 :root{
-  --navy:#18243E;--page:#FFFFFF;--soft:#F6F3EE;--line:#E7E1D6;--sand:#EDE5D6;--grid:#DED4C2;--orange:#FF850C;
+  /* 8.12 audyt kolorów (właściciel zatwierdził): biel zamiast piasku i kremu; kolor niesie dekada (--k*), nie tło. Było: soft #F6F3EE, line #E7E1D6, sand #EDE5D6, grid #DED4C2, polaroid #FAF9F6 */
+  --navy:#18243E;--page:#FFFFFF;--soft:#FFFFFF;--line:#E3E5EA;--sand:#FFFFFF;--grid:#EEF0F3;--orange:#FF850C;
   --k60:#3CC4A6;--k70:#FF850C;--k80:#B49CF0;--k90:#E8508C;--k00:#8EC1E6;--kno:#FCD857;
-  /* 6.12 karty: biała ramka polaroidu; tło pod przedmiotem = --soft */
-  --polaroid:#FAF9F6;
-  --ease:cubic-bezier(.32,.72,0,1);--gut:clamp(16px,4vw,48px);
+  --polaroid:#FFFFFF;  --ease:cubic-bezier(.32,.72,0,1);--gut:clamp(16px,4vw,48px);
   /* krój techniczny: na prototypie systemowy mono; na produkcję np. IBM Plex Mono (self-host) */
   /* font techniczny marki: IBM Plex Mono (decyzja 2026-11-24); w produkcji hostowany lokalnie jako WOFF2, przycięty do potrzebnych znaków */
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,Menlo,monospace;
@@ -26,7 +25,7 @@ img{display:block;max-width:100%}
 @keyframes hlin{to{background-size:100% 100%}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:var(--navy);
   box-shadow:inset 0 0 0 2px var(--navy);font:600 16px M,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
-.btn:hover{background:var(--soft)}
+.btn:hover{background:#EEF0F3}
 .btn.main{background:var(--orange);box-shadow:none}
 :focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;font-weight:600;text-decoration:none}
@@ -79,3 +78,8 @@ img[src$="logo-pelne.webp"]{aspect-ratio:520/249} /* logo bez width/height w HTM
 /* stopka: rząd dokumentów prawnych (26.11.2026) */
 footer .flegal{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:28px;padding-top:8px;border-top:1px solid var(--line);font-size:14px}
 footer .flegal a{font-weight:400}
+/* 8.12 przegląd: długie słowo w tytule (np. „zachodnioniemiecka” na 360 px) nie może rozpychać strony w bok */
+h1,h2{overflow-wrap:break-word}header.head>*{min-width:0}
+@media(max-width:480px){h1{hyphens:auto}}
+/* 8.12 właściciel: stopka jasnoszara (pasek u góry zostaje biały); pełna szerokość ekranu */
+footer{background:#F4F5F7!important;box-shadow:0 0 0 100vmax #F4F5F7;clip-path:inset(0 -100vmax -100vmax)}
