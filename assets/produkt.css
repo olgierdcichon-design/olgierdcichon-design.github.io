@@ -131,7 +131,7 @@ h1{font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0 0 8
 .todo{border:1.5px dashed #8A8172;border-radius:4px;padding:1px 6px;font-size:13px}
 .rel{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(min-width:760px){.rel{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.rel li{display:flex}.rel a{display:block;flex:1;text-decoration:none;background:var(--sand);padding:0 14px 14px}/* 6.12 właściciel: nazwa i cena w piasku, jak karty w Kolekcji */
+.rel li{display:flex}.rel a{display:block;flex:1;min-width:0;overflow-wrap:anywhere;text-decoration:none;background:var(--sand);padding:0 14px 14px}/* 6.12 właściciel: nazwa i cena w piasku, jak karty w Kolekcji */
 /* 2.12: siatka techniczna i linia pod przedmiotem, jak karty w Kolekcji */
 .rel .ph{aspect-ratio:1;display:grid;place-items:center;padding:12%;position:relative;border-bottom:1px solid var(--navy);background-color:var(--sand)/* 6.12 właściciel: gładki piasek, kratka tylko na linijce i w kolorowankach */}
 /* 6.12 właściciel (A2): przedmiot w polaroidzie, prosto, na jednym jasnym tle (--soft) dla wszystkich; rok na apli w kolorze dekady */

@@ -9,7 +9,7 @@
   --k60:#3CC4A6;--k70:#FF850C;--k80:#B49CF0;--k90:#E8508C;--k00:#8EC1E6;--kno:#FCD857;
   /* 6.12 karty: biała ramka polaroidu; tło pod przedmiotem = --soft */
   --polaroid:#FAF9F6;
-  --ease:cubic-bezier(.32,.72,0,1);--gut:16px;
+  --ease:cubic-bezier(.32,.72,0,1);--gut:clamp(16px,4vw,48px);
   /* krój techniczny: na prototypie systemowy mono; na produkcję np. IBM Plex Mono (self-host) */
   /* font techniczny marki: IBM Plex Mono (decyzja 2026-11-24); w produkcji hostowany lokalnie jako WOFF2, przycięty do potrzebnych znaków */
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,Menlo,monospace;
