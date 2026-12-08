@@ -190,17 +190,17 @@ a.obj{display:block}
 .it.big .lbl .nm,.it.big .lbl .pr{font-size:20px}
 .it.wide{grid-column:span 2}.it.wide .obj{aspect-ratio:2/1}
 /* nowości jak arkusze w Dzienniku: papier z kratką, cień, rocznik pismem technicznym; rocznik mono w etykiecie zbędny */
-.tbl .it{display:flex;flex-direction:column;padding:16px 18px 18px;background:color-mix(in srgb,var(--dc,var(--kno)) 32%,#fff);/* 8.12 właściciel: tło karty = jasny odcień koloru dekady przedmiotu (wcześniej gładki piasek 6.12) */}
+.tbl .it{display:flex;flex-direction:column;padding:12px 14px 14px;background:color-mix(in srgb,var(--dc,var(--kno)) 15%,#fff);/* 8.12 właściciel: tło karty = jasny odcień koloru dekady przedmiotu (wcześniej gładki piasek 6.12) */}
 .yrs{font-family:var(--mono);font-size:18px;letter-spacing:.08em;line-height:1;align-self:flex-start}
 .tbl .it .yrs{margin-bottom:6px}
 .it.big .yrs{font-size:22px}
-.tbl .it .obj{flex:0 0 auto;margin-bottom:14px}.tbl .it .lbl{margin-top:auto}
+.tbl .it .obj{flex:0 0 auto;margin-bottom:10px}.tbl .it .lbl{margin-top:auto}
 /* etykiety na tej samej wysokości we wszystkich arkuszach; nazwa w jednej linii */
 .tbl .it .lbl{margin-top:0}.tbl .it .lbl .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;flex:1 1 auto;min-width:0}
 .tbl .it .lbl .yr{display:none}
 /* 6.12 właściciel (A2): przedmiot w polaroidzie, prosto, na jednym jasnym tle (--soft) dla wszystkich; rok na apli w kolorze dekady */
 .tbl .it .obj{display:grid;place-items:center}
-.pola{width:86%;padding:0;background:var(--polaroid);box-shadow:0 1px 2px rgba(24,36,62,.10),0 10px 22px rgba(24,36,62,.16)}
+.pola{width:100%;padding:0;background:var(--polaroid);box-shadow:0 1px 2px rgba(24,36,62,.10),0 10px 22px rgba(24,36,62,.16)}
 .pola .sq{background:var(--soft)}.pola .sq picture{display:block}
 .tbl .pola img{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;padding:9%;box-sizing:border-box}/* zawsze kwadrat */
 .tbl .pola .sq.foto img{object-fit:cover;padding:0}
@@ -728,7 +728,7 @@ let pc=-1;const minis=RI.map((it,i)=>{const b=document.createElement('button');b
     const kol=()=>{const c=b.querySelector('.cl');if(!c.src)c.src=it.cut};b.addEventListener('pointerenter',kol);b.addEventListener('focus',kol);b.kol=kol}
   else b.innerHTML=`<img src="${it.cut}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`;b.onclick=()=>pick(i,true);track.appendChild(b);return b});
 function pick(i,center,instant){pc=i;const it=RI[i];minis.forEach((m,k)=>m.classList.toggle('on',k===i));minis[i].kol&&minis[i].kol();
-  $('pyr').textContent='[ '+it.yearLabel+' ]';$('pnm').textContent=it.short;$('ppr').innerHTML=plnTag(it.priceNum,it.price)+(it.obicie?'<span class="obb">Obicie do wyboru</span>':'');$('pdec').innerHTML=`<i style="background:${it.kv}"></i><span class="mono">${it.decName}</span>`;document.querySelector('.pick').style.setProperty('--pb',`color-mix(in srgb,${it.kv} 32%,#fff)`);
+  $('pyr').textContent='[ '+it.yearLabel+' ]';$('pnm').textContent=it.short;$('ppr').innerHTML=plnTag(it.priceNum,it.price)+(it.obicie?'<span class="obb">Obicie do wyboru</span>':'');$('pdec').innerHTML=`<i style="background:${it.kv}"></i><span class="mono">${it.decName}</span>`;document.querySelector('.pick').style.setProperty('--pb',`color-mix(in srgb,${it.kv} 15%,#fff)`);
   // poniżej hero przedmioty są od razu w kolorze (gest rysunek → kolor tylko raz, w hero)
   const o=$('pobj');o.href=it.href;o.innerHTML=`<img src="${it.cut}" alt="${it.short}: poznaj historię">`;$('pnm').href=it.href;$('pgo').href=it.href;$('pgo').style.visibility=it.sold?'hidden':'visible'; // miejsce zostaje — układ nie skacze
   markDec(it.dec);

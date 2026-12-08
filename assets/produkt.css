@@ -131,7 +131,7 @@ h1{font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0 0 8
 .todo{border:1.5px dashed #8A8172;border-radius:4px;padding:1px 6px;font-size:13px}
 .rel{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(min-width:760px){.rel{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.rel li{display:flex}.rel a{display:block;flex:1;min-width:0;overflow-wrap:anywhere;text-decoration:none;background:color-mix(in srgb,var(--dc,#fff) 32%,#fff);padding:0 14px 14px}/* 8.12 właściciel: tło karty = odcień koloru dekady, jak w Kolekcji (było: piasek 6.12) */
+.rel li{display:flex}.rel a{display:block;flex:1;min-width:0;overflow-wrap:anywhere;text-decoration:none;background:color-mix(in srgb,var(--dc,#fff) 15%,#fff);padding:0 14px 14px}/* 8.12 właściciel: tło karty = odcień koloru dekady, jak w Kolekcji (było: piasek 6.12) */
 /* kolor dekady z apli roku (te same 6 kolorów KV) — karty „Z tych samych lat” i „Przedmioty z tego wpisu” w Dzienniku */
 .rel a:has(.yr[style*="3CC4A6" i]){--dc:#3CC4A6}.rel a:has(.yr[style*="FF850C" i]){--dc:#FF850C}.rel a:has(.yr[style*="B49CF0" i]){--dc:#B49CF0}.rel a:has(.yr[style*="E8508C" i]){--dc:#E8508C}.rel a:has(.yr[style*="8EC1E6" i]){--dc:#8EC1E6}.rel a:has(.yr[style*="FCD857" i]),.rel a:has(.yr[style*="--kno"]){--dc:#FCD857}
 /* 2.12: siatka techniczna i linia pod przedmiotem, jak karty w Kolekcji */
