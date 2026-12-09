@@ -145,7 +145,9 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 @media (prefers-reduced-motion:reduce){.row{scroll-behavior:auto}}
 @media(min-width:901px){html:has(.filters :focus){scroll-padding-top:0!important}} /* Tab po przyklejonych filtrach nie przewija strony */
 
-.poster .yr:empty{display:none}/* 6.12: wpis bez przedmiotu nie pokazuje „×” zamiast roku */</style>
+.poster .yr:empty{display:none}/* 6.12: wpis bez przedmiotu nie pokazuje „×” zamiast roku *//* 9.12 wlasciciel: na telefonie tabliczka z data nie miala prawej krawedzi */
+.poster .tb{border-right:1.5px solid var(--navy)}
+</style>
 <style id="dziennik-8-12">.sheet.sheet:has(img.solo){aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:0!important;display:block!important}.sheet.sheet img.solo{border:0!important;box-shadow:none!important;padding:0!important;background:none!important;position:static!important;display:block!important;transform:none!important;inset:auto!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:min(70vh,640px)!important;margin:0!important}/* 8.12 właściciel „nierówne”: zdjęcie przy lewej krawędzi, równo z podpisem *//* 8.12 właściciel: proste zdjęcia (bez przechylonych polaroidów, kratki i cieni); beżowa kratka tylko przy filmach (KV wideo); karta faktów w kolorze serii */
 .poster{border-top:0!important}/* 8.12: bez tła karty dwie linie (intro + poster) stały 34 px od siebie */
 /* lista */

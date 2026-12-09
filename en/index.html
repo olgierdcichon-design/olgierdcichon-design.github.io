@@ -515,7 +515,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <div class="first">
 <section class="hx" id="hero" aria-label="Featured objects">
   <div class="in">
-    <div><div class="yr" id="hbig" aria-hidden="true"></div><h1>Stories that seem like only yesterday</h1><p class="nm" id="hnm"></p><p class="tag" id="htag"></p><p class="meta" id="hyr"></p><p class="pr" id="hpr"></p>
+    <div><div class="yr" id="hbig" aria-hidden="true"></div><h1>Stories that seem like only yesterday</h1><p class="nm" id="hnm"></p><p class="pr" id="hpr"></p>
       <div class="hbtns"><a class="btn p" id="hgo" href="/en/kolekcja/">Discover the story →</a><a class="btn" id="hall" href="/en/kolekcja/">Shop the collection</a></div></div>
     <a class="ph" id="hph" href="/en/kolekcja/" tabindex="-1" aria-hidden="true"><img id="himg" alt=""></a>
   </div>
@@ -640,7 +640,6 @@ const plnTag=(n,label)=>n!=null?`<span data-pln="${n}">${label}</span>`:label;
 /* ---- 01 WIELKI GEST ---- */
 const H=['sofa-vico','bialy-kinkiet-ufo','czarna-misa-rigon'].map(by).filter(Boolean);
 const HK=['MEB-105','LMP-216','DEK-249']; // karta produktu pod „Poznaj historię”; kolejność jak w H
-const HS=[['','“A room in a room”'],['','A ceramic UFO'],['','A sculpture for fruit']];
 // 8.12 właściciel: hero jak na starej stronie — tło w kolorze dekady, wielki rok, zdjęcie od razu (bez siatki i rysowania szkicu).
 // Jeden przebieg przez trzy przedmioty co 6 s i powrót do pierwszego, potem stop; pauza (WCAG 2.2.2); przy „ogranicz ruch” bez autoprzewijania.
 const hero=$('hero');let hc=0,playing=false,step=0,HT=0;
@@ -649,7 +648,7 @@ H.forEach(it=>{const i=new Image();i.src=it.cut});
 let rollT=0;function rollYear(lbl){const el=$('hbig'),num=s=>parseInt(String(s).replace(/X/g,'0'),10),a=num(el.textContent),b=num(lbl);cancelAnimationFrame(rollT);
   if(reduce||!a||!b||a===b){el.textContent=lbl;return}let t0=null;const f=now=>{if(!t0)t0=now;const p=Math.min(1,(now-t0)/900),e=1-Math.pow(1-p,3);el.textContent=p<1?String(Math.round(a+(b-a)*e)):lbl;if(p<1)rollT=requestAnimationFrame(f)};rollT=requestAnimationFrame(f)}
 function hshow(k){hc=(k+H.length)%H.length;const it=H[hc];hero.style.setProperty('--hc',it.kv);rollYear(it.yearLabel);
-  $('hnm').textContent=it.short;$('htag').textContent=HS[hc][1];$('hyr').textContent='[ '+it.yearLabel+' ]';$('hpr').innerHTML=plnTag(it.priceNum,it.price);
+  $('hnm').textContent=it.short;$('hpr').innerHTML=plnTag(it.priceNum,it.price);
   const lot=(window.LOTS||[]).find(l=>l.sku===HK[hc]);if(lot){$('hgo').href=lot.href;$('hph').href=lot.href}
   const im=$('himg');if(reduce||!im.src){im.src=it.cut;im.alt=it.short}else{im.classList.add('out');setTimeout(()=>{im.src=it.cut;im.alt=it.short;im.classList.remove('out')},350)}
   [...$('hthumbs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===hc))}
