@@ -250,3 +250,8 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 /* 9.12 wlasciciel: kafelki USP w 3 kolumnach byly za ciasne (ucinaly np. „Nieuzywane”); ikona nad tekstem, tekst sie zawija */
 .usp li{flex-direction:column!important;text-align:center;gap:8px!important;padding:12px 8px!important;justify-content:flex-start}
 .usp b{font-size:15px!important;line-height:1.25;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
+/* 9.12 wlasciciel (powtorzone): USP jak na starej stronie: prostokatne, wyszarzone kafle jak w stopce, ostre rogi, pomaranczowe ikony, bez obwodek i kol */
+.buycol .usp li,.usp li{background:#F4F5F7!important;border:0!important;border-radius:0!important;color:var(--navy)!important}
+.buycol .uic,.uic{background:none!important;border:0!important;border-radius:0!important;width:32px!important;height:32px!important}
+.buycol .uic svg,.uic svg{width:30px!important;height:30px!important;stroke:var(--orange)!important;stroke-width:1.9!important}
+.uic::after{display:none!important}
