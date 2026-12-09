@@ -68,7 +68,29 @@
   prices();
 
   const btn = top.querySelector('.burger'), nav = top.querySelector('nav');
-  if (!btn || !nav) return;
+  // 9.12: nagłówek znika przy przewijaniu w dół i wraca przy przewijaniu w górę; zawsze widoczny przy górze strony, przy otwartym menu lub wyszukiwarce i przy fokusie klawiatury w nagłówku
+  (function () {
+    let last = window.scrollY, tick = false;
+    const busy = () => top.querySelector('[aria-expanded="true"]') || top.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+    const upd = () => {
+      tick = false; const y = window.scrollY, d = y - last;
+      if (y < 80 || busy() || d < -4) top.classList.remove('is-hid');
+      else if (d > 6) top.classList.add('is-hid');
+      if (Math.abs(d) > 4) last = y;
+    };
+    window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    top.addEventListener('focusin', () => top.classList.remove('is-hid'));
+  })();  // 9.12: „Kontakt” w menu na każdej stronie (formularz i dane są w sekcji 07 na głównej)
+  if (nav && !nav.querySelector('[data-kontakt]')) {
+    const en = (document.documentElement.lang || '').startsWith('en'), k = document.createElement('a');
+    k.setAttribute('data-kontakt', ''); k.href = (en ? '/en/' : '/') + '#kontakt'; k.textContent = en ? 'Contact' : 'Kontakt';
+    nav.append(k);
+  }
+  // 9.12: interaktywne menu jak na starej stronie: napis przewija się po najechaniu (.roll); PL/EN i PLN/EUR bez pigułek (.swap)
+  const roll = el => { if (el.dataset.roll || el.children.length || !el.textContent.trim()) return; el.dataset.roll = '1'; const t = el.textContent.trim(); el.innerHTML = '<span class="roll"><span>' + t + '</span><span aria-hidden="true">' + t + '</span></span>'; };
+  top.querySelectorAll('nav a').forEach(roll);
+  
+  tg.querySelectorAll('.cur').forEach(g => g.classList.add('swap'));  if (!btn || !nav) return;
   const p = document.createElement('nav');
   p.className = 'mmenu'; p.id = 'mmenu'; p.setAttribute('aria-label', 'Menu'); p.hidden = true;
   p.innerHTML = nav.innerHTML;
