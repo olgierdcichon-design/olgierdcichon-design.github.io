@@ -255,3 +255,5 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 .buycol .uic,.uic{background:none!important;border:0!important;border-radius:0!important;width:32px!important;height:32px!important}
 .buycol .uic svg,.uic svg{width:30px!important;height:30px!important;stroke:var(--orange)!important;stroke-width:1.9!important}
 .uic::after{display:none!important}
+/* 9.12 wlasciciel: dolny pasek na karcie produktu (nazwa, cena, Kupuje) usuniety */
+.sbar{display:none!important}
