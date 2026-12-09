@@ -259,3 +259,6 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 .sbar{display:none!important}
 /* 9.12 wlasciciel: ikony akordeonow pomaranczowe (ikony akordeonow pomaranczowe) */
 .acc details[class^="ai-"] summary::before{background:var(--orange)}
+
+/* 9.12 właściciel: miniatura rysunku w beżu jak okno rysunku (po 8.12 --sand = biel) */
+.thumbs .rys{background:#EDE5D6!important}
