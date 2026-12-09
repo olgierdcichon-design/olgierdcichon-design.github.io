@@ -7,7 +7,7 @@
 
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=a40d975f">
+<link rel="stylesheet" href="/assets/shared.css?v=da2509e7">
 <style>
 /* STRONA GŁÓWNA — WERSJA ZŁOŻONA z najmocniejszych części 4 kierunków:
    01 Wielki gest (góra) · 02 Linijka czasu (kolekcja po latach) · 03 Stół (wybrane) · 04 Plakat (jedna historia) · 05 treści z sloy.pl */
@@ -638,7 +638,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <script src="/assets/data-glowna.js?v=ad3aec77"></script>
 <script src="/assets/lots.js?v=1af1f00c"></script>
 <script src="/assets/shared.js?v=bc7a8d63"></script>
-<script src="/assets/dziennik-data.js?v=7065a931"></script>
+<script src="/assets/dziennik-data.js?v=7065a931b"></script>
 <script>
 const {items,silhouette,KV,DECN,reduce}=SLOY;
 const $=id=>document.getElementById(id);
@@ -782,7 +782,7 @@ const SK=+(new URLSearchParams(location.search).get('szkic')??1);
 const sketch=it=>!SK?'':`<div class="sk sk${SK}" aria-hidden="true">${silhouette(it,SK>1?'#18243E':'#B0ADA8',SK>1?1.3:1.5)}</div>
   <svg class="guides g${SK}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="${SK>1?'#18243E':'#B0ADA8'}" vector-effect="non-scaling-stroke">
   <line x1="50" y1="1" x2="50" y2="99" stroke-dasharray="6 3 1 3" vector-effect="non-scaling-stroke"/><line x1="4" y1="95" x2="96" y2="95" vector-effect="non-scaling-stroke"/></g></svg>`; // bez narożników obrysu: papier i tak czyta się jako techniczny
-$('sheets').innerHTML=POSTS.slice(0,3).map(p=>`<a class="sh-card" href="${p.href}"><span class="mono">${p.s.name}</span><div class="pic"><span class="ph"><img class="mfr" src="${p.mini||p.photo}" alt="${(p.title||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">${p.mfot?`<span class="fot">${p.mfot}</span>`:''}</span></div><h3>${p.title}</h3><span class="mono rd">Czytaj →</span></a>`).join('');
+$('sheets').innerHTML=POSTS.slice(0,3).map(p=>`<a class="sh-card" href="${p.href}"><span class="mono ser">${DZ.disc(p.series,20)}${p.s.name}</span><div class="pic"><span class="ph"><img class="mfr" src="${p.mini||p.photo}" alt="${(p.title||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">${p.mfot?`<span class="fot">${p.mfot}</span>`:''}</span></div><h3>${p.title}</h3><span class="mono rd">Czytaj →</span></a>`).join('');
 /* ---- 07 KONTAKT ---- */
 const cf=$('cform');
 // „Zapytaj o wycenę transportu” w dostawie: przewija do formularza i zaczyna wiadomość

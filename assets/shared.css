@@ -422,3 +422,31 @@ details.tr p{font-size:var(--t-base)!important}
 .doc h2{font-size:var(--t-xl)!important}
 /* regulamin/polityka: .doc h3 było 19 px → 22 */
 .doc h3{font-size:var(--t-l)!important}
+
+/* 9.12 dopracowanie: główna i Nasza opowieść w skali */
+.trust .lead2{font-size:var(--t-xl)!important}
+.tbl .yrs{font-size:17px!important}
+.kat p,.c-info dd,.c-info dd a{font-size:var(--t-base)!important}
+
+/* 9.12 marginesy: menu na laptopach 1024-1180, pasek USP i przycisk na wąskich telefonach */
+@media(max-width:1180px){.top nav a{font-size:var(--t-m)!important}}
+@media(max-width:420px){.strip,.strip span{font-size:var(--t-base)!important}}
+.info a.btn{max-width:100%;white-space:normal}
+
+/* 9.12 właściciel: „dlaczego to dziwnie wygląda” – pasek USP: jeden rozmiar w wierszu, słowo-klucz tylko grubsze z aplą */
+main .strip li>span,main .strip li .k{font-size:var(--t-base)!important}
+main .strip li>span{font-weight:600}
+main .strip li .k{font-weight:800}
+main .strip li small{font-size:var(--t-s)!important;font-weight:400}
+@media(max-width:430px){.claim{font-size:var(--t-l)!important}}
+
+/* 9.12 właściciel: plakietka „Obicie do wyboru” najeżdża na zdjęcie w Kolekcji */
+.card .obb{line-height:1.2!important;padding:1px 10px!important}
+
+/* 9.12 właściciel: opis w sekcji zaufania na głównej jak inne opisy; odstęp metryczka–tytuł w hero Dziennika */
+main .trust .lead2{font-size:var(--t-base)!important;line-height:1.6!important}
+.txt > .meta + h2{margin-top:18px!important}
+
+/* 9.12 właściciel: „dziwne podkreślenie pomarańczowe” na okrągłych miniaturach w hero */
+.hx .ctl button{box-shadow:none!important}
+.sh-card .disc{margin-right:8px}
