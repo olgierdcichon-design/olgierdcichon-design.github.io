@@ -89,6 +89,7 @@
   // 9.12: interaktywne menu jak na starej stronie: napis przewija się po najechaniu (.roll); PL/EN i PLN/EUR bez pigułek (.swap)
   const roll = el => { if (el.dataset.roll || el.children.length || !el.textContent.trim()) return; el.dataset.roll = '1'; const t = el.textContent.trim(); el.innerHTML = '<span class="roll"><span>' + t + '</span><span aria-hidden="true">' + t + '</span></span>'; };
   top.querySelectorAll('nav a').forEach(roll);
+    document.querySelectorAll('.btn, .send .tx').forEach(roll);
   
   tg.querySelectorAll('.cur').forEach(g => g.classList.add('swap'));  if (!btn || !nav) return;
   const p = document.createElement('nav');

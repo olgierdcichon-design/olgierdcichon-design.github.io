@@ -484,3 +484,8 @@ a:hover>.roll>span+span,button:hover>.roll>span+span,a:focus-visible>.roll>span+
 .btn,.send,.chip,.opt,.opt.box,.opt.box::before,.tab,.views button,.kat-tabs button,.sortw select,.s-hint button,.obb,.tag,.mob,.fpanel.open,.side,.s-x,.th,.bctl .th,.how,.done,input[type=file]::file-selector-button,.hx .hbtns .btn,.hx .hbtns a,.cur,.cur button{border-radius:0!important}
 /* 9.12 wlasciciel: plakietka Obicie do wyboru przy cenie na linijce mniejsza */
 #ppr .obb{font-size:15px!important;line-height:1.3!important;padding:1px 8px!important;margin-left:10px}
+/* 9.12 wlasciciel: przyciski interaktywne jak na starej stronie */
+.btn{transition:background-color .3s,color .3s,scale .25s}
+.btn:active{scale:.97}
+.btn.main:hover,.btn.main:focus-visible{background:var(--navy);color:#fff}
+.btn:not(.main):hover,.btn:not(.main):focus-visible{background:var(--orange);color:var(--navy)}
