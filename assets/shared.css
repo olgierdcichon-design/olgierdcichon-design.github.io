@@ -489,3 +489,8 @@ a:hover>.roll>span+span,button:hover>.roll>span+span,a:focus-visible>.roll>span+
 .btn:active{scale:.97}
 .btn.main:hover,.btn.main:focus-visible{background:var(--navy);color:#fff}
 .btn:not(.main):hover,.btn:not(.main):focus-visible{background:var(--orange);color:var(--navy)}
+/* 9.12 wlasciciel: gdy menu sie chowa przy przewijaniu, lepkie paski (filtry Dziennika, filtry Kolekcji, boczne kolumny, spisy tresci) przesuwaja sie do gory, bez szczeliny */
+.filters,.kside,.side,.card-col,.buycol,.toc{transition:top .35s cubic-bezier(.2,.7,.2,1)}
+.top.is-hid~main .filters{top:0!important}
+.top.is-hid~main :is(.kside,.side,.card-col,.buycol,.toc){top:24px!important}
+@media(prefers-reduced-motion:reduce){.filters,.kside,.side,.card-col,.buycol,.toc{transition:none}}
