@@ -175,6 +175,7 @@ small,.small,.rodo,.rodo a,.fmap span,.lab,.lab.dec,dt,dd.mono,.c label,.c > lab
 .seg .lb b{font-size:17px !important}
 /* kolekcja: .seg .lb .n było 12 px mono → 14, bez rozstrzelenia */
 .seg .lb .n{font-family:inherit !important;font-size:14px !important;font-weight:600 !important;letter-spacing:0 !important}
+@media(max-width:900px){.seg .lb b{font-size:14px !important}}
 /* kolekcja: .fgroup legend, .fgroup .gl było 12 px mono uppercase → 14, bez wersalików */
 .fgroup legend,.fgroup .gl{font-family:inherit !important;font-size:14px !important;font-weight:600 !important;letter-spacing:0 !important;text-transform:none !important}
 /* kolekcja: .sortw label było 12 px mono uppercase → 14 */
