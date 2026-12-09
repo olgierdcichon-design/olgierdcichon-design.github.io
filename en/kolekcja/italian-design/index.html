@@ -159,7 +159,11 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .lbl .nm{white-space:normal;font-size:17px}
   .lbl .r2{flex-direction:column;align-items:flex-start;gap:4px}
 }
-.obb{position:absolute;top:16px;right:18px;padding:2px 10px;border:1.5px solid var(--navy);border-radius:999px;background:var(--sand);font-size:12px;font-weight:600;line-height:1.5}@media(max-width:600px){.obb{top:14px;right:14px;font-size:11px}}.kat-lead{min-height:48px}@media(max-width:900px){.kat-lead{min-height:72px}}.kat-about{padding-top:40px}.kat-about p{max-width:820px;margin:0;line-height:1.6}@media(max-width:600px){.kat-crumb+h1{font-size:6.6vw}}a.chip{text-decoration:none}.fbar{align-items:flex-start}@media(min-width:901px){.fpanel{display:flex;flex-wrap:wrap;gap:14px 40px;flex:1 1 0;min-width:0}.fpanel .fgroup legend,.fpanel .fgroup .gl{margin-right:12px}}.fpanel.open .kstyl{margin:16px 0 0}.fpanel.open .kstyl .gl{float:none;display:block;width:100%;margin-bottom:8px}.kat-faq{padding-top:40px}.kat-faq>*{max-width:820px}.kat-faq h2{margin:0 0 12px}.kat-faq details{border-top:1px solid rgba(24,36,62,.2)}.kat-faq summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:600}.kat-faq p{margin:0 0 16px;line-height:1.55}</style>
+.obb{position:absolute;top:16px;right:18px;padding:2px 10px;border:1.5px solid var(--navy);border-radius:999px;background:var(--sand);font-size:12px;font-weight:600;line-height:1.5}@media(max-width:600px){.obb{top:14px;right:14px;font-size:11px}}.kat-lead{min-height:48px}@media(max-width:900px){.kat-lead{min-height:72px}}.kat-about{padding-top:40px}.kat-about p{max-width:820px;margin:0;line-height:1.6}@media(max-width:600px){.kat-crumb+h1{font-size:6.6vw}}a.chip{text-decoration:none}.fbar{align-items:flex-start}@media(min-width:901px){.fpanel{display:flex;flex-wrap:wrap;gap:14px 40px;flex:1 1 0;min-width:0}.fpanel .fgroup legend,.fpanel .fgroup .gl{margin-right:12px}}.fpanel.open .kstyl{margin:16px 0 0}.fpanel.open .kstyl .gl{float:none;display:block;width:100%;margin-bottom:8px}.kat-faq{padding-top:40px}.kat-faq>*{max-width:820px}.kat-faq h2{margin:0 0 12px}.kat-faq details{border-top:1px solid rgba(24,36,62,.2)}.kat-faq summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:600}.kat-faq p{margin:0 0 16px;line-height:1.55}/* 9.12 wlasciciel: plakietka Obicie do wyboru w jednym rzedzie z rokiem, wysrodkowana pionowo, do lewej */
+.card .yrow{grid-area:yr;display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;flex-wrap:wrap}
+.card .yrow .yrs{grid-area:auto}
+.card .yrow .obb{position:static!important;margin:0!important}
+</style>
 <link rel="canonical" href="https://sloy.pl/en/kolekcja/italian-design/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -301,7 +305,7 @@ const cmp={dom:(a,b)=>dpos(a)-dpos(b),rok:(a,b)=>a.yearSort-b.yearSort||a.n-b.n,
 document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;S.shown=PAGE;render()});
 
 function card(it){
-  const yr=`<span class="yrs" style="--c:${it.kv}">[ ${it.yearLabel} ]</span>${it.obicie&&!it.sold?'<span class=\"obb\">Choose your upholstery</span>':''}`;
+  const yr=`<span class="yrow"><span class="yrs" style="--c:${it.kv}">[ ${it.yearLabel} ]</span>${it.obicie&&!it.sold?'<span class=\"obb\">Choose your upholstery</span>':''}</span>`;
   // 25.11.2026: sprzedane = ta sama karta co dostępne (kolor, link do produktu), zamiast ceny „Sprzedane”;
   // „Znajdź podobne” jest na stronie produktu, nie na karcie
   return `<li><a class="card" style="--dc:${it.kv}" href="${it.href}" aria-label="${it.short}, ${it.decName}, ${it.yearLabel}, ${it.priceLabel}">${yr}

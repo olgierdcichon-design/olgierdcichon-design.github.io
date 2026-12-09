@@ -257,3 +257,5 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 .uic::after{display:none!important}
 /* 9.12 wlasciciel: dolny pasek na karcie produktu (nazwa, cena, Kupuje) usuniety */
 .sbar{display:none!important}
+/* 9.12 wlasciciel: ikony akordeonow pomaranczowe (ikony akordeonow pomaranczowe) */
+.acc details[class^="ai-"] summary::before{background:var(--orange)}

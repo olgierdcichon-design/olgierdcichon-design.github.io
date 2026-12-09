@@ -159,7 +159,11 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .lbl .nm{white-space:normal;font-size:17px}
   .lbl .r2{flex-direction:column;align-items:flex-start;gap:4px}
 }
-.obb{position:absolute;top:16px;right:18px;padding:2px 10px;border:1.5px solid var(--navy);border-radius:999px;background:var(--sand);font-size:12px;font-weight:600;line-height:1.5}@media(max-width:600px){.obb{top:14px;right:14px;font-size:11px}}@media(max-width:600px){.kat-crumb+h1{font-size:6.6vw}}.obj picture{display:contents}</style>
+.obb{position:absolute;top:16px;right:18px;padding:2px 10px;border:1.5px solid var(--navy);border-radius:999px;background:var(--sand);font-size:12px;font-weight:600;line-height:1.5}@media(max-width:600px){.obb{top:14px;right:14px;font-size:11px}}@media(max-width:600px){.kat-crumb+h1{font-size:6.6vw}}.obj picture{display:contents}/* 9.12 wlasciciel: plakietka Obicie do wyboru w jednym rzedzie z rokiem, wysrodkowana pionowo, do lewej */
+.card .yrow{grid-area:yr;display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;flex-wrap:wrap}
+.card .yrow .yrs{grid-area:auto}
+.card .yrow .obb{position:static!important;margin:0!important}
+</style>
 <link rel="canonical" href="https://sloy.pl/en/kolekcja/archiwum/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -294,7 +298,7 @@ const cmp={dom:(a,b)=>dpos(a)-dpos(b),rok:(a,b)=>a.yearSort-b.yearSort||a.n-b.n,
 document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;S.shown=PAGE;render()});
 
 function card(it){
-  const yr=`<span class="yrs" style="--c:${it.kv}">[ ${it.yearLabel} ]</span>${it.obicie&&!it.sold?'<span class=\"obb\">Choose your upholstery</span>':''}`;
+  const yr=`<span class="yrow"><span class="yrs" style="--c:${it.kv}">[ ${it.yearLabel} ]</span>${it.obicie&&!it.sold?'<span class=\"obb\">Choose your upholstery</span>':''}</span>`;
   // 25.11.2026: sprzedane = ta sama karta co dostępne (kolor, link do produktu), zamiast ceny „Sprzedane”;
   // „Znajdź podobne” jest na stronie produktu, nie na karcie
   return `<li><a class="card" style="--dc:${it.kv}" href="${it.href}" aria-label="${it.short}, ${it.decName}, ${it.yearLabel}, ${it.priceLabel}">${yr}
