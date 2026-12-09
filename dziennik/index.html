@@ -42,7 +42,7 @@
 .poster .pic .sk{position:absolute;inset:8% 12%;transform:translate(-6%,-5%);opacity:.9}
 .poster .pic .sk svg{width:100%;height:100%}
 .poster .pic img.print{inset:auto;left:50%;top:50%;width:min(76%,400px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-1.5deg);object-fit:contain;background:#fff;border:10px solid #fff;box-sizing:border-box;filter:none;box-shadow:0 14px 24px rgba(24,36,62,.2)}
-.poster .pic .fot{position:absolute;left:12%;bottom:10px;font-family:var(--mono);font-size:9px}
+.poster .pic{display:flex;align-items:center;justify-content:center;padding:30px 0}.poster .pic .ph{display:block;max-width:76%}.poster .pic .ph img.print{position:static;display:block;width:auto;height:auto;max-width:100%;max-height:min(400px,80vw);aspect-ratio:auto;transform:none!important}.poster .pic .fot{display:block;margin-top:8px;text-align:left;font-family:var(--mono);font-size:9px;line-height:1.3}
 .poster .txt{display:flex;flex-direction:column;padding:28px 32px 30px}
 .poster .yr{font-family:var(--mono);font-weight:400;font-size:clamp(56px,7vw,112px);line-height:1;letter-spacing:-.02em;margin:18px 0 22px}
 .poster h2{font-weight:300;font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-.02em}
@@ -130,7 +130,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 @media(max-width:1100px){.row,.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.row > :nth-child(4){display:none}}
 @media(max-width:900px){
   .intro,.poster,.lex{grid-template-columns:1fr;gap:18px}
-  .poster .pic{min-height:0;padding:20px 0 34px;border-right:0;border-bottom:1px solid var(--grid)}.poster .pic img.print.print{position:static;display:block;margin:0 auto;transform:none!important}.poster .pic .fot{left:0;right:0;text-align:center}
+  .poster .pic{min-height:0;padding:20px 0 24px;border-right:0;border-bottom:1px solid var(--grid)}
   .poster .txt{padding:20px 18px 64px}
   .filters{position:static}.count{margin-left:0;width:100%}
   /* rząd serii: przewijany w bok wewnątrz siebie (strona nie przewija się w poziomie) */
@@ -263,7 +263,7 @@ const card=(p,i)=>p.fmt==='film'
 // plakat
 const F=POSTS.find(p=>p.fmt==='tekst'); // najnowszy wpis tekstowy z dowolnej serii (właściciel 7.12.2026)
 $('poster').href=F.href;
-$('poster').innerHTML=`<span class="pic"><img class="print" src="${F.mini||F.cut||F.photo}" alt="${(F.title||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}">${F.mfot?`<span class="fot">${F.mfot}</span>`:''}</span><span class="txt">${meta(F)}<span class="yr" aria-hidden="true">${big(F)}</span>
+$('poster').innerHTML=`<span class="pic"><span class="ph"><img class="print" src="${F.mini||F.cut||F.photo}" alt="${(F.title||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}">${F.mfot?`<span class="fot">${F.mfot}</span>`:''}</span></span><span class="txt">${meta(F)}<span class="yr" aria-hidden="true">${big(F)}</span>
   <h2>${F.title}</h2><p>${F.lead}</p><span class="rd">Czytaj historię →</span></span><span class="tb" aria-hidden="true"><span>Najnowsza historia</span><span>${F.dateLabel}</span></span>`;
 
 // filtry
