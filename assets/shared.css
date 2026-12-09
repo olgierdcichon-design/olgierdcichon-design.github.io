@@ -87,3 +87,338 @@ footer{background:#F4F5F7!important;box-shadow:0 0 0 100vmax #F4F5F7;clip-path:i
 /* 8.12: film z pełną okładką: tytuł pod ramką, nie na okładce */
 .video:has(img[style*="object-fit:cover"]){margin-bottom:96px!important}
 .video:has(img[style*="object-fit:cover"]) .t{position:absolute!important;top:calc(100% + 12px);left:0;right:0;background:none!important;padding:0!important}
+
+/* === 9.12.2026 właściciel: „Tak, zacznij” – system typografii na całą stronę (kopia: _kopie/shared-przed-typografia-09-12.css) === */
+/* SYSTEM TYPOGRAFII 9.12.2026 (propozycja, nakładka do podglądu).
+   Jeden krój (Montserrat), 6 rozmiarów: 14 / 15 / 17 / 22 / xl / h1, nic poniżej 14 px,
+   bez wersalików i rozstrzeleń; Plex Mono tylko dla roku [ 197X ] i kodu SKU. */
+:root{--mono:M,system-ui,sans-serif;--plex:"IBM Plex Mono",ui-monospace,monospace;
+  --t-s:14px;--t-m:15px;--t-base:17px;--t-l:22px;--t-xl:clamp(28px,3.2vw,40px)}
+body{font-size:var(--t-base);line-height:1.6}
+main *,footer *,.top *,.subnav *{text-transform:none!important;letter-spacing:0!important}
+main h1{letter-spacing:-.02em!important}
+.mono{font-size:var(--t-s);font-weight:600}
+.cur button{font-size:var(--t-s)}
+.yr,.yrs,.sku{font-family:var(--plex)!important}
+/* minimum 14 px (etykiety, przypisy, metryczka, pola) */
+small,.small,.rodo,.rodo a,.fmap span,.lab,.lab.dec,dt,dd.mono,.c label,.c > label,.c legend,label b,label i,legend i,.sub,.no,.pchip,.pback,.pprev,.pnext,.go a,span.fot,main li > span:not([class]){font-size:var(--t-s)!important}
+/* 17: menu, przyciski, akordeony, tekst kart */
+.top nav a,.mmenu a,.btn,summary,.tag,.zl{font-size:var(--t-base)!important}
+/* 22: śródtytuły */
+.sh-card h3,.tile h3,.strip,.strip span,.ask-top h2,.pr span{font-size:var(--t-l)!important}
+
+/* --- poprawki-1 --- */
+/* poprawki-1: strona główna + stopka/formularz kontaktu (glowna.html). Do dopisania po nakładce typo-9-12 */
+/* wspólna stopka/formularz: .f-head było 11 px uppercase → 14, bez wersalików */
+.f-head,.f-head span{font-size:var(--t-s,14px)!important;letter-spacing:0!important;text-transform:none!important}
+/* glowna: .cells label było 11 px mono uppercase → 14 */
+.cells label{font-size:var(--t-s,14px)!important;letter-spacing:0!important;text-transform:none!important}
+/* glowna: .cells input/textarea było 16 px → 17 */
+.cells input,.cells textarea{font-size:var(--t-base,17px)!important}
+/* glowna: .err było 12 px → 14 */
+.err{font-size:var(--t-s,14px)!important}
+/* glowna: .c-info dt było 11 px uppercase → 14 */
+.c-info dt{font-size:var(--t-s,14px)!important;letter-spacing:0!important;text-transform:none!important}
+/* glowna: .map .mono było 11.5 px → 14 */
+.map .mono{font-size:var(--t-s,14px)!important}
+/* glowna: .rodo było 13 px (nakładka obejmuje; zabezpieczenie) → 14 */
+.rodo,.rodo a{font-size:var(--t-s,14px)!important}
+/* glowna: .fmap span było 11 px → 14 */
+.fmap span{font-size:var(--t-s,14px)!important}
+/* glowna: .hx h1 (hero) było 13 px uppercase → 14, bez wersalików */
+.hx h1{font-size:var(--t-s,14px)!important;letter-spacing:0!important;text-transform:none!important}
+/* glowna: .hx .tag było clamp(18-22px) → 22 */
+.hx .tag{font-size:var(--t-l,22px)!important}
+/* glowna: .hx .pr było 24 px → 22 */
+.hx .pr{font-size:var(--t-l,22px)!important}
+/* glowna: .hx .hbtns .btn było 16 px → 17 */
+.hx .hbtns .btn{font-size:var(--t-base,17px)!important}
+/* glowna: .bar .yr było 13 px mono → 14 */
+.bar .yr{font-size:var(--t-s,14px)!important;letter-spacing:0!important}
+/* glowna: .bar .nm/.bar .pr było 18/17 px → 17 */
+.bar .nm,.bar .pr{font-size:var(--t-base,17px)!important}
+/* glowna: .pick .info .yr było 13 px → 14 */
+.pick .info .yr{font-size:var(--t-s,14px)!important;letter-spacing:0!important}
+/* glowna: .it .lbl .yr i .it .lbl .sh było 11 px → 14 */
+.it .lbl .yr,.it .lbl .sh{font-size:var(--t-s,14px)!important;letter-spacing:0!important}
+/* glowna: .it .lbl .nm/.pr było 15 px → 15 (bez zmian), .it.big .lbl .nm/.pr było 20 px → 22 */
+.it.big .lbl .nm,.it.big .lbl .pr{font-size:var(--t-l,22px)!important}
+/* glowna: .tbl .it .lbl .nm (telefon) było 16 px → 17 */
+.tbl .it .lbl .nm{font-size:var(--t-base,17px)!important}
+/* glowna: .print .cap .t było 16 px (telefon 15) → 17 */
+.print .cap .t{font-size:var(--t-base,17px)!important}
+/* glowna: .dim b było 11.5 px → 14 */
+.dim b{font-size:var(--t-s,14px)!important;letter-spacing:0!important}
+/* glowna: .strip li small było 11.5 px → 14 */
+.strip li small{font-size:var(--t-s,14px)!important}
+/* glowna: .strip a było 13 px uppercase → 14, bez wersalików */
+.strip a{font-size:var(--t-s,14px)!important;letter-spacing:0!important;text-transform:none!important}
+/* glowna: .sh-card h3 było 18 px → 17 */
+.sh-card h3{font-size:var(--t-base,17px)!important}
+/* glowna: .post .t było 18 px → 17 */
+.post .t{font-size:var(--t-base,17px)!important}
+/* glowna: .dlead było clamp(19-24px) → 22 */
+.dlead{font-size:var(--t-l,22px)!important}
+/* glowna: .s-grp h2 było 12 px mono uppercase → 14 */
+.s-grp h2{font-size:var(--t-s,14px)!important;letter-spacing:0!important;text-transform:none!important}
+/* glowna: .s-grp .d było 12 px → 14 */
+.s-grp .d{font-size:var(--t-s,14px)!important;letter-spacing:0!important}
+/* glowna: .tcta było 14 px uppercase (telefon 12) → 14, bez wersalików */
+.tcta{font-size:var(--t-s,14px)!important;letter-spacing:0!important;text-transform:none!important}
+/* glowna: .t-lead 17 px — w skali (bez zmian) */
+
+/* --- poprawki-2 --- */
+/* poprawki-2.css: Kolekcja (kolekcja.html, en/kolekcja.html) + strona produktu (produkt.css). Rok [ 197X ] (.yrs, .rel .yr) i SKU zostają w Plex Mono. */
+
+/* ===== KOLEKCJA ===== */
+/* kolekcja: .seg .lb b było 16 px → 17 */
+.seg .lb b{font-size:17px !important}
+/* kolekcja: .seg .lb .n było 12 px mono → 14, bez rozstrzelenia */
+.seg .lb .n{font-family:inherit !important;font-size:14px !important;font-weight:600 !important;letter-spacing:0 !important}
+/* kolekcja: .fgroup legend, .fgroup .gl było 12 px mono uppercase → 14, bez wersalików */
+.fgroup legend,.fgroup .gl{font-family:inherit !important;font-size:14px !important;font-weight:600 !important;letter-spacing:0 !important;text-transform:none !important}
+/* kolekcja: .sortw label było 12 px mono uppercase → 14 */
+.sortw label{font-family:inherit !important;font-size:14px !important;font-weight:600 !important;letter-spacing:0 !important;text-transform:none !important}
+/* kolekcja: .res .act było 12 px mono uppercase → 14 */
+.res .act{font-family:inherit !important;font-size:14px !important;font-weight:600 !important;letter-spacing:0 !important;text-transform:none !important}
+/* kolekcja: .lbl .nm było 18 px → 17 */
+.lbl .nm{font-size:17px !important}
+/* kolekcja: .lbl .pr było 16 px → 17 */
+.lbl .pr{font-size:17px !important}
+/* kolekcja: .lbl .shp było 11.5 px mono → 14 (nie rok ani SKU) */
+.lbl .shp{font-family:inherit !important;font-size:14px !important;letter-spacing:0 !important}
+/* kolekcja: .empty p było clamp(22px,2.4vw,32px) → 22 */
+.empty p{font-size:22px !important}
+/* kolekcja: .order h2 było clamp(26px,3vw,40px) → --t-xl */
+.order h2{font-size:clamp(28px,3.2vw,40px) !important}
+/* kolekcja: .fmap span było 11 px → 14 */
+.fmap span{font-size:14px !important}
+/* kolekcja: .obb (plakietka „Obicie do wyboru”) było 12 px (11 px na telefonie) → 14 */
+.card .obb,.obb{font-size:14px !important}
+/* kolekcja: .fpanel.open .sheet-h b było 18 px → 17 (telefon) */
+.fpanel.open .sheet-h b{font-size:17px !important}
+/* kolekcja: .lbl .nm na telefonie było 17 px → 17 (bez zmian), .seg .lb b na telefonie było 14 px → 14 (bez zmian) */
+
+/* ===== STRONA PRODUKTU (produkt.css) ===== */
+/* produkt: .infobar .bk było 11 px mono uppercase → 14 */
+.infobar .bk{font-family:inherit !important;font-size:14px !important;letter-spacing:0 !important;text-transform:none !important}
+/* produkt: .infobar .bv było clamp(16px,4.6vw,18px) → 17 */
+.infobar .bv{font-size:17px !important}
+/* produkt: .slider było 12 px mono uppercase → 14 */
+.slider,.slider span{font-family:inherit !important;font-size:14px !important;letter-spacing:0 !important;text-transform:none !important}
+/* produkt: .price b było 34 px (cena) → 22 */
+/* cena: bez zmian (decyzja sesji 9.12) */
+/* produkt: .ship .note było 13 px → 14 */
+.ship .note{font-size:14px !important}
+/* produkt: .small było 13 px → 14 */
+.small{font-size:14px !important}
+/* produkt: .usp li>span:last-child było 13 px → 14 */
+.usp li>span:last-child{font-size:14px !important}
+/* produkt: .tab dt było 11 px mono uppercase → 14 */
+.tab dt,.tab .head dt,.tab .head dd{font-family:inherit !important;font-size:14px !important;letter-spacing:0 !important;text-transform:none !important}
+/* produkt: .sec h2 było clamp(22px,2.4vw,28px) → --t-xl */
+.sec h2{font-size:clamp(28px,3.2vw,40px) !important}
+/* produkt: .acc summary było 16 px → 17 */
+.acc summary{font-size:17px !important}
+/* produkt: .todo było 13 px → 14 */
+.todo{font-size:14px !important}
+/* produkt: .rel .obb było 12 px → 14 */
+.rel .obb{font-size:14px !important}
+/* produkt: .sbar .pr było 18 px → 17 */
+.sbar .pr{font-size:17px !important}
+/* produkt: .ask h2 było 24 px → 22 (śródtytuł) */
+.ask h2{font-size:22px !important}
+/* produkt: .fld i było 13 px → 14 */
+.fld i{font-size:14px !important}
+/* produkt: .rodo było 13 px → 14 */
+.ask .rodo,.fld~.rodo{font-size:14px !important}
+/* produkt: .fmap span było 11 px → 14 */
+.ask .fmap span{font-size:14px !important}
+/* produkt: .proto było 13 px → 14 */
+.proto{font-size:14px !important}
+/* produkt: .ask-it .mono było wersaliki → bez wersalików (SKU zostaje w mono) */
+.ask-it .mono{text-transform:none !important;letter-spacing:0 !important}
+
+/* --- poprawki-3 --- */
+/* poprawki-3.css: lista Dziennika + wpisy Dziennika (dziennik.html, dziennik-wpis*.html). Dopisać po typo-9-12.css. */
+
+/* === LISTA DZIENNIKA (dziennik.html) === */
+/* dziennik lista: .meta, .meta span byly 12 px -> 14 */
+.meta,.meta span,.meta .ser{font-size:var(--t-s)!important}
+/* dziennik lista: .s-h h2 small bylo 11 px -> 14 */
+.s-h h2 small{font-size:var(--t-s)!important}
+/* dziennik lista: .intro p bylo 19 px -> 22 (lead) */
+.intro p{font-size:var(--t-l)!important}
+/* dziennik lista: .intro .links a bylo 13 px -> 14 */
+.intro .links a{font-size:var(--t-s)!important}
+/* dziennik lista: .poster p bylo 18 px -> 17 */
+.poster p{font-size:var(--t-base)!important}
+/* dziennik lista: .tb, .tb span (tabliczka plakatu) bylo 11 px -> 14 */
+.tb,.tb span{font-size:var(--t-s)!important}
+/* dziennik lista: .fg .lb (etykieta filtra) bylo 11 px -> 14 */
+.fg .lb{font-size:var(--t-s)!important}
+/* dziennik lista: p.count bylo 12 px -> 14 */
+.count,p.count{font-size:var(--t-s)!important}
+/* dziennik lista: .s-h .all bylo 13 px -> 14 */
+.s-h .all{font-size:var(--t-s)!important}
+/* dziennik lista: .card .pic .fot (podpis zdjecia) bylo 9 px -> 14 */
+.card .pic .fot{font-size:var(--t-s)!important}
+/* dziennik lista: .card h3 bylo 18 px -> 17 */
+.card h3{font-size:var(--t-base)!important}
+/* dziennik lista: .demo bylo 10 px -> 14 */
+.demo{font-size:var(--t-s)!important}
+/* dziennik lista: .film .dur bylo 12 px -> 14 */
+.film .dur{font-size:var(--t-s)!important}
+/* dziennik lista: .film h3 bylo 18 px -> 17 */
+.film h3{font-size:var(--t-base)!important}
+/* dziennik lista: .lex p bylo 16 px -> 15 (opis pomocniczy) */
+.lex p{font-size:var(--t-m)!important}
+/* dziennik lista: .lex small bylo 11 px -> 14 */
+.lex small{font-size:var(--t-s)!important}
+/* dziennik lista: .fmap span bylo 11 px -> 14 (lista i wpis) */
+.fmap span{font-size:var(--t-s)!important}
+/* dziennik lista: komunikat "Brak wpisow" (inline) bylo 18 px -> 17 */
+#view>p{font-size:var(--t-base)!important}
+
+/* === WPISY DZIENNIKA (dziennik-wpis*.html) === */
+/* wpis: .crumbs ol bylo 12 px -> 14 */
+.crumbs ol,.crumbs li,.crumbs a{font-size:var(--t-s)!important}
+/* wpis: .head .lead bylo 20 px -> 22 */
+.head .lead{font-size:var(--t-l)!important}
+/* wpis: .by span, time bylo 12 px -> 14 */
+.by span,.by time,.head time{font-size:var(--t-s)!important}
+/* wpis: .txt h2 bylo 24 px -> --t-xl (h2 sekcji) */
+.txt h2{font-size:var(--t-xl)!important}
+/* wpis: .txt p bylo 18 px -> 17; tekst ciagly po 2.12 byl 19 -> 17 */
+.txt p,.body>.txt p,.body>.txt ul,.body>.txt ol,.body>.txt li{font-size:var(--t-base)!important}
+/* wpis: figcaption bylo 11-12 px -> 14 */
+figcaption,.txt figcaption,.head figcaption{font-size:var(--t-s)!important}
+/* wpis: .tldr h2 bylo 12 px -> 14 */
+.tldr h2{font-size:var(--t-s)!important}
+/* wpis: .tldr p bylo 18 px -> 17 */
+.tldr p{font-size:var(--t-base)!important}
+/* wpis: .toc ol bylo 16 px -> 17 */
+.toc ol,.toc a{font-size:var(--t-base)!important}
+/* wpis: .video .t small bylo 12 px -> 14 */
+.video .t small{font-size:var(--t-s)!important}
+/* wpis: .video .msg bylo 13 px -> 14 */
+.video .msg{font-size:var(--t-s)!important}
+/* wpis: details.tr p (transkrypt) bylo 16 px -> 17 */
+details.tr p{font-size:var(--t-base)!important}
+/* wpis: .card .f-head (karta faktow) bylo 11 px -> 14 */
+.card .f-head,.card .f-head span{font-size:var(--t-s)!important}
+/* wpis: .facts dt bylo 11 px -> 14 */
+.facts dt{font-size:var(--t-s)!important}
+/* wpis: .facts dd (wartosci faktow) -> 15 pomocniczy, jesli maja inny rozmiar */
+.facts dd{font-size:var(--t-m)!important}
+/* wpis: .buy h3 bylo 16 px -> 17 */
+.buy h3{font-size:var(--t-base)!important}
+/* wpis: .buy .sub, .buy .dl bylo 12 px -> 14 */
+.buy .sub,.buy .dl{font-size:var(--t-s)!important}
+/* wpis: .faq summary::after (plus/minus) bylo 20 px -> 22 */
+.faq summary::after{font-size:var(--t-l)!important}
+/* wpis: .tags span bylo 12 px -> 14 */
+.tags span{font-size:var(--t-s)!important}
+/* wpis: .mc h3 (karta "czytaj dalej") bylo 18 px -> 17 */
+.mc h3{font-size:var(--t-base)!important}
+/* wpis: .mc .rd, .mc p (zajawka) -> 15 pomocniczy */
+.mc p{font-size:var(--t-m)!important}
+/* wpis: .src bylo 14 px (ok, tylko utrwalenie przy mono) */
+.src{font-size:var(--t-s)!important}
+/* wpis: telefon <=700 px: tekst ciagly byl 18 px -> 17 */
+@media(max-width:700px){.body>.txt p,.body>.txt ul,.body>.txt ol{font-size:var(--t-base)!important}}
+
+/* --- poprawki-4 --- */
+/* poprawki-4: dla-firm, nasza-opowiesc, pytania, dostawa-i-zwroty, regulamin, polityka-prywatnosci (+ en/). Ładować po typo-9-12.css. */
+
+/* ---- wspólne dla stron tekstowych ---- */
+/* dla-firm/nasza-opowiesc/pytania/dostawa: .f-head było 11 px → 14 */
+.f-head,.f-head span{font-size:var(--t-s)!important}
+/* dla-firm/pytania/dostawa: .err było 12 px → 14 */
+.err{font-size:var(--t-s)!important}
+/* dla-firm/pytania/dostawa: pola formularza .c input/textarea było 16 px → 17 */
+.c input,.c textarea,.c select{font-size:var(--t-base)!important}
+/* dla-firm/pytania/dostawa/nasza-opowiesc: .c-info dt było 11 px → 14 */
+.c-info dt{font-size:var(--t-s)!important}
+
+/* ---- dla-firm ---- */
+/* dla-firm: .tile .no było 12 px → 14 */
+.tile .no{font-size:var(--t-s)!important}
+/* dla-firm: .tile h3 było 20 px → 22 */
+.tile h3{font-size:var(--t-l)!important}
+/* dla-firm: .tile small było 13 px → 14 */
+.tile small{font-size:var(--t-s)!important}
+/* dla-firm: .grp-h h2 było clamp(26px,3vw,40px) → --t-xl */
+.grp-h h2{font-size:var(--t-xl)!important}
+/* dla-firm: .a-grid .sec-h h2 było clamp(28px,3.4vw,46px) → --t-xl */
+.a-grid .sec-h h2{font-size:var(--t-xl)!important}
+/* dla-firm: .opts .sub było 11 px → 14 */
+.opts .sub{font-size:var(--t-s)!important}
+/* dla-firm: .amt .zl było 16 px → 17 */
+.amt .zl{font-size:var(--t-base)!important}
+
+/* ---- nasza-opowiesc ---- */
+/* nasza-opowiesc: .w (S·L·Ø·Y podpisy) było 13 px → 14 (desktop) i 11 px → 14 (telefon) */
+.letters .w,.side .w,.w{font-size:var(--t-s)!important}
+/* nasza-opowiesc: .lead .claim było clamp(24px,2.6vw,34px) → --t-xl */
+.lead .claim{font-size:var(--t-xl)!important}
+/* nasza-opowiesc: .lead p było 18 px → 17 */
+.lead p{font-size:var(--t-base)!important}
+/* nasza-opowiesc: .side .no było 12 px → 14 */
+.side .no{font-size:var(--t-s)!important}
+/* nasza-opowiesc: .ch h2 było clamp(28px,3.4vw,46px) → --t-xl */
+.ch h2{font-size:var(--t-xl)!important}
+/* nasza-opowiesc: .ch h3 było 20 px → 22 */
+.ch h3{font-size:var(--t-l)!important}
+/* nasza-opowiesc: figcaption było 12 px → 14 */
+.ch figcaption,figure figcaption{font-size:var(--t-s)!important}
+/* nasza-opowiesc: .sign span było 12 px → 14 */
+.sign span{font-size:var(--t-s)!important}
+/* nasza-opowiesc: .dec li było 13 px → 14 */
+.dec li{font-size:var(--t-s)!important}
+/* nasza-opowiesc: .faq details p było 16 px → 17 */
+.faq details p{font-size:var(--t-base)!important}
+/* nasza-opowiesc: .kat > p było 16 px → 17 */
+.kat > p{font-size:var(--t-base)!important}
+/* nasza-opowiesc: .kat .dl było 13 px → 14 */
+.kat .dl{font-size:var(--t-s)!important}
+/* nasza-opowiesc: .contact h2 było clamp(28px,3.4vw,46px) → --t-xl */
+.contact h2{font-size:var(--t-xl)!important}
+
+/* ---- pytania ---- */
+/* pytania: .tab .n było 12 px → 14 */
+.tab .n{font-size:var(--t-s)!important}
+/* pytania: .panel h2 było 12 px → 14 */
+.panel h2{font-size:var(--t-s)!important}
+/* pytania: .panel details p było 16 px → 17 */
+.panel details p{font-size:var(--t-base)!important}
+/* pytania: .a-grid h2 było clamp(28px,3.4vw,46px) → --t-xl */
+.a-grid h2{font-size:var(--t-xl)!important}
+
+/* ---- dostawa-i-zwroty ---- */
+/* dostawa: .sec-h h2 było clamp(26px,3vw,40px) → --t-xl */
+.sec-h h2{font-size:var(--t-xl)!important}
+/* dostawa: .opts legend było 11 px → 14 */
+.opts legend{font-size:var(--t-s)!important}
+/* dostawa: .res .no i .steps .no było 12 px → 14 */
+.res .no,.steps .no{font-size:var(--t-s)!important}
+/* dostawa: .res h3 i .steps h3 było 20 px → 22 */
+.res h3,.steps h3{font-size:var(--t-l)!important}
+/* dostawa: .res .pr small było 12 px → 14 */
+.res .pr small{font-size:var(--t-s)!important}
+/* dostawa: .a-grid h3 było clamp(24px,2.6vw,34px) → --t-xl */
+.a-grid h3{font-size:var(--t-xl)!important}
+/* dostawa + regulamin + polityka: .tbl caption/th było 11 px → 14 */
+.tbl caption,.tbl thead th{font-size:var(--t-s)!important}
+/* dostawa: .tbl td[data-l]::before (etykiety kolumn na telefonie) było 11 px → 14 */
+.tbl td[data-l]::before{font-size:var(--t-s)!important}
+
+/* ---- regulamin + polityka-prywatnosci ---- */
+/* regulamin/polityka: .toc h2 było 11 px → 14 */
+.toc h2{font-size:var(--t-s)!important}
+/* regulamin/polityka: .doc było 16 px → 17 */
+.doc{font-size:var(--t-base)!important}
+/* regulamin/polityka: .doc h2 było clamp(24px,2.6vw,32px) → --t-xl */
+.doc h2{font-size:var(--t-xl)!important}
+/* regulamin/polityka: .doc h3 było 19 px → 22 */
+.doc h3{font-size:var(--t-l)!important}
