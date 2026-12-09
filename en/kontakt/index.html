@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLOY · Contact: vintage design warehouse in Kraków</title>
+<meta name="description" content="Contact SLOY: email, phone, warehouse and collection in Kraków (ul. Przewóz 34, by appointment), a map of how to find us, and a short form.">
+
+<link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/shared.css?v=bd9d6bc3">
+<style>
+/* CONTACT — separate page (9.12.2026): details + map + one form (same fields and #cform as “Get in touch” on the home page).
+   Text sizes 15/17/22 px only, no capitals, no Plex Mono, all square.
+   MAP: static plan by default (mapa-przewoz.svg, no third-party requests or cookies);
+   the Google map (iframe, as on the old site) loads only after a click, because Google sets its own cookies. */
+.wrap{max-width:1920px;margin:0 auto;padding:0 var(--gut)}
+[hidden]{display:none!important}
+.k{background:linear-gradient(transparent 58%,var(--c,var(--kno)) 58%,var(--c,var(--kno)) 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h1 .k{font-weight:600;background-image:linear-gradient(transparent 70%,var(--c) 70%,var(--c) 96%,transparent 96%)}
+.ohead{padding:40px 0 26px}
+.ohead h1{font-weight:300;font-size:clamp(34px,4.6vw,60px);letter-spacing:-.02em;line-height:1.08}
+.ohead p{margin-top:14px;max-width:38em;font-size:17px}
+
+.k-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.c-info{margin:0;display:grid;border-bottom:1px solid var(--navy)}
+.c-info > div{border-top:1px solid var(--navy);padding:12px 0 14px}
+.c-info dt{font-size:15px;font-weight:600;margin-bottom:6px}
+.c-info dd{margin:0;font-size:17px}.c-info dd a{font-weight:600;text-underline-offset:4px}
+.c-info .pin{display:block;margin-top:10px;font-size:15px;line-height:1.5;max-width:30em}
+.c-info .pin a{font-weight:600}
+
+.sheet{padding:24px;background:var(--sand);border:1.5px solid var(--navy);border-radius:0}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--navy);border:1.5px solid var(--navy)}
+.c{margin:0;display:flex;flex-direction:column;background:#fff;padding:9px 12px 4px;min-width:0}
+.c.w{grid-column:1/-1}
+.c > label{font-size:15px;font-weight:600}
+.c label i{font-style:normal;font-weight:400;opacity:.75;margin-left:6px}
+.c input,.c textarea{font:inherit;font-size:17px;color:var(--navy);background:transparent;border:0;border-radius:0;padding:6px 0 10px;min-height:44px;width:100%;resize:vertical}
+.c input:focus-visible,.c textarea:focus-visible{outline:none}
+.c:focus-within{box-shadow:inset 0 0 0 3px var(--navy);background:var(--soft)}
+.c input::placeholder,.c textarea::placeholder{color:#6B7385}
+.c.bad{background:#FDECEA}
+.err{color:#B3261E;font-size:15px;font-weight:600;padding-bottom:8px}
+.c-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:12px!important;flex-direction:row!important}
+.rodo{font-size:15px;margin:0;flex:1 1 220px}
+.send{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 20px;background:var(--k60);color:var(--navy);border:1.5px solid var(--navy);border-radius:0;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.send .ar{display:inline-block;width:28px;height:1px;background:var(--navy);position:relative}
+.send .ar::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border:solid var(--navy);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.send:hover .tx{text-decoration:underline;text-underline-offset:5px}
+.ok{margin:0;padding:18px 16px;font-size:17px;font-weight:600;background:#fff;border:1.5px solid var(--navy)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.map-sec{margin-top:56px;padding-bottom:80px}
+.map-sec h2{font-weight:300;font-size:22px;letter-spacing:-.01em;line-height:1.2;margin-bottom:14px}
+.map-box{position:relative;border:1.5px solid var(--navy);border-radius:0;background:#fff;aspect-ratio:16/8}
+.map-box img,.map-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:contain}
+.map-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:12px;font-size:15px}
+.map-bar p{margin:0;flex:1 1 320px;max-width:44em;line-height:1.5}
+.map-bar a{font-weight:600;text-underline-offset:4px}
+.mapbtn{min-height:48px;padding:0 20px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:0;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.mapbtn:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:900px){.k-grid{grid-template-columns:1fr;gap:28px}.sheet{padding:12px}.cells{grid-template-columns:1fr}.send{width:100%;justify-content:center}.map-box{aspect-ratio:4/3}}
+
+footer{border-top:1.5px solid var(--navy);padding:40px 0 60px;background:var(--soft)}
+.fgrid{display:grid;grid-template-columns:1fr .8fr .9fr 1.4fr;gap:24px;align-items:start}
+footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+.fsoc{display:flex}.fsoc a{justify-content:flex-start;min-width:44px}.fsoc svg{margin-left:-3px}
+.fmap{display:block;text-decoration:none;max-width:360px}.fmap img{display:block;width:100%;height:auto}
+.fmap span{display:block;font-size:15px;margin-top:6px;line-height:1.5}
+.fmap:hover span,.fmap:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr}}
+</style>
+<link rel="canonical" href="https://sloy.pl/en/kontakt/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="pl" href="https://sloy.pl/kontakt/">
+<link rel="alternate" hreflang="en" href="https://sloy.pl/en/kontakt/">
+<link rel="alternate" hreflang="x-default" href="https://sloy.pl/kontakt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SLOY">
+<meta property="og:title" content="SLOY · Contact: vintage design warehouse in Kraków">
+<meta property="og:url" content="https://sloy.pl/en/kontakt/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:description" content="Contact SLOY: email, phone, warehouse and collection in Kraków (ul. Przewóz 34, by appointment), a map of how to find us, and a short form.">
+<meta property="og:image" content="https://sloy.pl/assets/strona-glowna/photo/sofa-veranda-vico-magistretti-cassina-wlochy-1983.webp">
+<link rel="stylesheet" href="/assets/zgody/zgody.css?v=eb8c5ccb">
+<script defer src="/assets/zgody/zgody.js?v=2f6a849f" data-polityka="/en/polityka-prywatnosci/#cookies"></script>
+<style>
+/* 9.12 (zatwierdzone przez właściciela): formularze kontaktu bez „arkusza technicznego” (kratka, miarka, „Ark.”, numery pól); wzór: Na zamówienie. Dotyczy: główna #cform, Pytania #qform, Dla firm #bform */
+#cform .rule,#qform .rule,#bform .rule,#cform .f-head,#qform .f-head,#bform .f-head{display:none!important}
+#cform,#qform,#bform{background:none!important;box-shadow:none!important;padding:0!important}
+#cform .cells,#qform .cells,#bform .cells{background:none!important;border:0!important;gap:8px 32px!important}
+#cform .cells .c,#qform .cells .c,#bform .cells .c{background:none!important;padding:16px 0 0!important}
+#cform .cells label,#qform .cells label,#bform .cells label,#bform .cells legend{font-family:inherit!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important;margin-bottom:6px}
+#cform .cells label i,#qform .cells label i,#bform .cells label i,#bform .cells legend i{font-weight:400;opacity:.7;letter-spacing:0}
+#cform .cells input,#cform .cells textarea,#qform .cells input,#qform .cells textarea,#bform .cells input,#bform .cells textarea{font-family:inherit!important;font-size:17px!important;border-bottom:1.5px solid var(--line)!important;padding:8px 0 10px!important}
+#cform .cells .c:focus-within,#qform .cells .c:focus-within,#bform .cells .c:focus-within{box-shadow:none!important;background:none!important}
+#cform .cells .c-foot,#qform .cells .c-foot,#bform .cells .c-foot{padding:16px 0 0!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc">Skip to content</a>
+<header class="top"><div class="in">
+  <a class="logo" href="/en/"><img src="/assets/strona-glowna/logo-pelne.webp" alt="SLOY · Seems Like Only Yesterday, home"></a>
+  <nav aria-label="Main"><a href="/en/kolekcja/">Collection</a><a href="/en/na-zamowienie/">Sourcing</a><a href="/en/dla-firm/">Business</a><a href="/en/nasza-opowiesc/">Our story</a><a href="/en/dziennik/">Journal</a><a href="/en/kontakt/" aria-current="page">Contact</a></nav>
+  <div class="ic"><button aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button><button class="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+
+<main id="tresc"><div class="wrap">
+<div class="ohead">
+  <h1><span class="k" style="--c:var(--k60)">Contact</span></h1>
+  <p>A question about an object, delivery or a quote? Drop us a line or give us a call. Our Kraków warehouse is open to visitors by appointment.</p>
+</div>
+
+<div class="k-grid">
+  <dl class="c-info">
+    <div><dt>We reply</dt><dd>on average within 24&nbsp;hours</dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:hello@sloy.pl">hello@sloy.pl</a></dd></div>
+    <div><dt>Phone</dt><dd><a href="tel:+48690640002">+48&nbsp;690&nbsp;640&nbsp;002</a></dd></div>
+    <div><dt>Warehouse and collection</dt><dd>ul.&nbsp;Przewóz 34 (entrance from ul.&nbsp;Myśliwska), 30-716 Kraków, Poland. Visits by appointment.
+      <span class="pin">House numbers on Przewóz repeat, so sat navs often send people to the wrong building. The surest way is the <a href="https://maps.google.com/?cid=6932175115155097903" target="_blank" rel="noopener">pin on Google Maps ↗</a></span></dd></div>
+  </dl>
+  <form class="sheet" id="cform" method="post" action="/wyslij.php" novalidate aria-label="Get in touch">
+    <div class="cells">
+      <p class="c"><label for="f-name">First name</label><input id="f-name" name="name" autocomplete="given-name"></p>
+      <p class="c"><label for="f-mail">Email<i>required</i></label><input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail"><span class="err" id="e-mail" hidden>Enter an email address so we can reply.</span></p>
+      <p class="c"><label for="f-tel">Phone<i>optional</i></label><input id="f-tel" name="phone" type="tel" autocomplete="tel"></p>
+      <p class="c w"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" placeholder="A question about an object, delivery or a quote"></textarea></p>
+      <div class="c w c-foot"><p class="rodo">We use these details only to reply to your message. <a href="/en/polityka-prywatnosci/">Privacy policy</a></p><button class="send" type="submit"><span class="tx">Send</span><span class="ar" aria-hidden="true"></span></button></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="ok" id="c-ok" role="status" tabindex="-1" hidden>Thanks, we’ve got your message. We’ll reply to the email address you gave, on average within 24 hours.</p>
+  </form>
+</div>
+
+<section class="map-sec" aria-labelledby="map-h">
+  <h2 id="map-h">How to find us</h2>
+  <div class="map-box" id="map-box"><img src="/assets/mapa-przewoz.svg" width="720" height="400" alt="How to find us: SLOY warehouse, ul. Przewóz 34, Kraków"></div>
+  <div class="map-bar">
+    <p>This plan makes no requests to third-party services. The interactive Google map loads only after you click, and Google may then set its own cookies.</p>
+    <button class="mapbtn" type="button" id="map-load" hidden>Show Google map</button>
+    <a href="https://maps.google.com/?cid=6932175115155097903" target="_blank" rel="noopener">Open the pin on Google Maps ↗</a>
+  </div>
+</section>
+</div></main>
+
+<footer><div class="wrap fgrid">
+  <div><img src="/assets/strona-glowna/logo-pelne.webp" alt="SLOY · Seems Like Only Yesterday" style="height:96px;width:auto"></div>
+  <div><a href="/en/kolekcja/">Collection</a><a href="/en/na-zamowienie/">Sourcing</a><a href="/en/dla-firm/">Business</a><a href="/en/dziennik/">Journal</a><a href="/en/dostawa-i-zwroty/">Delivery and returns</a><a href="/en/pytania/">Questions</a><a href="/en/kontakt/" aria-current="page">Contact</a></div>
+  <div><a href="mailto:hello@sloy.pl">hello@sloy.pl</a><a href="tel:+48690640002">+48&nbsp;690&nbsp;640&nbsp;002</a><div class="fsoc">
+    <a href="https://www.instagram.com/sloy_pl/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.facebook.com/profile.php?id=61583947125266" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a>
+    <a href="https://www.tiktok.com/@sloypl" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16.6 3h-3.1v12.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.5a5.8 5.8 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-4.3-4.4z"/></svg></a>
+    <a href="https://www.linkedin.com/company/135677460" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h2.9v1.7c.4-.8 1.4-1.9 3.3-1.9 3.1 0 3.8 2 3.8 4.7V21h-3v-6.6c0-1.6 0-3.5-2.1-3.5-2.2 0-2.5 1.7-2.5 3.4V21H9z"/></svg></a>
+    <a href="https://www.youtube.com/@sloy_pl" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8l5.4 3.2z"/></svg></a>
+  </div></div>
+  <div><a class="fmap" href="https://maps.google.com/?cid=6932175115155097903" target="_blank" rel="noopener">
+    <img src="/assets/mapa-przewoz-biala.svg" width="720" height="400" loading="lazy" alt="How to find us: SLOY warehouse, ul. Przewóz 34, Kraków">
+    <span>ul.&nbsp;Przewóz 34 (entrance from ul.&nbsp;Myśliwska), Kraków · visits by appointment · navigate to the pin, not the address: Google Maps ↗</span></a></div>
+</div><nav class="wrap flegal" aria-label="Legal"><a href="/en/regulamin/">Terms and conditions</a><a href="/en/polityka-prywatnosci/">Privacy and cookies</a><a href="/en/zwroty/">Returns and complaints</a><button type="button" class="zgody-otworz" data-cookie-settings>Cookie settings</button></nav></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+// form: only email is required; sending via formularze.js -> /wyslij.php (as on the home page)
+const cf=$('cform');
+cf.addEventListener('submit',e=>{e.preventDefault();const m=$('f-mail'),ok=m.value.trim()&&m.checkValidity();
+  $('e-mail').hidden=!!ok;m.closest('.c').classList.toggle('bad',!ok);m.setAttribute('aria-invalid',ok?'false':'true');
+  if(!ok){m.focus();return}
+  if(!window.sloySend){location.href='mailto:hello@sloy.pl';return}
+  sloySend(cf,'kontakt',cf.querySelector('.send'),()=>{cf.querySelector('.cells').hidden=true;$('c-ok').hidden=false;$('c-ok').focus()})});
+// Google map only after a click (without JS the plan and the pin link stay)
+const mb=$('map-load');mb.hidden=false;
+mb.addEventListener('click',()=>{const f=document.createElement('iframe');
+  f.src='https://maps.google.com/maps?cid=6932175115155097903&z=16&output=embed&hl=en';
+  f.title='Google map: SLOY, ul. Przewóz 34, Kraków';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.allowFullscreen=true;
+  $('map-box').replaceChildren(f);mb.hidden=true});
+</script>
+<script src="/assets/formularze.js?v=87920fd0"></script>
+<script src="/assets/en/menu.js?v=814bf187"></script>
+</body>
+</html>

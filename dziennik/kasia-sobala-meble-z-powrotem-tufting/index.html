@@ -354,6 +354,6 @@ addEventListener('DOMContentLoaded',()=>{
   document.getElementById('more').innerHTML=DZ.POSTS.filter(p=>!p.slug.startsWith('kasia-sobala')&&p.slug!=='sloy-kasia-sobala'&&p.real).slice(0,3).map((p,i)=>`<a class="mc" href="${p.href}" style="--r:${rot[i]}"><span class="meta"><span class="ser">${DZ.disc(p.series,18)}${p.s.name}</span></span><span class="pic">${p.mini?`<img class="print" src="${p.mini}" alt="${(p.title||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`:''}</span><h3>${p.title}</h3><span class="rd">Czytaj →</span></a>`).join('');
 })();
 </script>
-<script src="/assets/menu.js?v=21176019"></script>
+<script src="/assets/menu.js?v=6654cc59"></script>
 </body>
 </html>

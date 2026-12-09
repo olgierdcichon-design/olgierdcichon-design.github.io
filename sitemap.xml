@@ -2640,4 +2640,14 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-driade/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-driade/"/>
 </url>
+<url><loc>https://sloy.pl/kontakt/</loc><lastmod>2026-12-09</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/kontakt/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/kontakt/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/kontakt/"/>
+</url>
+<url><loc>https://sloy.pl/en/kontakt/</loc><lastmod>2026-12-09</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/kontakt/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/kontakt/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/kontakt/"/>
+</url>
 </urlset>

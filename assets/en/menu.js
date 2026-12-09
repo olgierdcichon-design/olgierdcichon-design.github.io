@@ -76,9 +76,9 @@
     window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
     top.addEventListener('focusin', () => top.classList.remove('is-hid'));
   })();  // 9.12: „Contact” in the menu on every page (form and details are in section 07 on the home page)
-  if (nav && !nav.querySelector('[data-kontakt]')) {
+  if (nav && !nav.querySelector('[data-kontakt],a[href$="/kontakt/"]')) {
     const k = document.createElement('a');
-    k.setAttribute('data-kontakt', ''); k.href = '/en/#kontakt'; k.textContent = 'Contact';
+    k.setAttribute('data-kontakt', ''); k.href = '/en/kontakt/'; k.textContent = 'Contact';
     nav.append(k);
   }
   // 9.12: interaktywne menu jak na starej stronie: napis przewija się po najechaniu (.roll); PL/EN i PLN/EUR bez pigułek (.swap)
