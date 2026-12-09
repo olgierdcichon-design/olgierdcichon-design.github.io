@@ -494,3 +494,5 @@ a:hover>.roll>span+span,button:hover>.roll>span+span,a:focus-visible>.roll>span+
 .top.is-hid~main .filters{top:0!important}
 .top.is-hid~main :is(.kside,.side,.card-col,.buycol,.toc){top:24px!important}
 @media(prefers-reduced-motion:reduce){.filters,.kside,.side,.card-col,.buycol,.toc{transition:none}}
+/* 9.12 wlasciciel: przelacznik W magazynie / Sprzedane, plakietki i pasek informacji tez prostokatne (bez pigulki wokol prostokata) */
+.views,.pchip,.infobar{border-radius:0!important}
