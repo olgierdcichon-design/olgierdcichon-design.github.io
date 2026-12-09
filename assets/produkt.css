@@ -191,3 +191,30 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 .fmap span{display:block;font-size:11px;margin-top:6px;line-height:1.5}
 @media(max-width:900px){.fgrid{grid-template-columns:1fr}}
 .proto{font-size:13px;padding:16px 0 0;opacity:.75}
+
+/* 9.12 właściciel: „niezgodne z ustaleniami”. Karty .rel jak karty Kolekcji 8.12: kwadrat na całą szerokość karty, padding 12/14, rok 17 px */
+.rel a{padding:12px 14px 14px}.rel .ph{padding:36px 0 14px}.rel .pola{width:100%}.rel .yr{left:0;top:0;font-size:17px;letter-spacing:.08em}.rel .yr::before{content:"[ "}.rel .yr::after{content:" ]"}
+
+/* 9.12 właściciel: „odchudź” USP – w kaflu tylko ikona + hasło; opis zostaje dla czytników ekranu i wyszukiwarek */
+.usp li>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.usp li{padding:14px 12px}
+/* 9.12 propozycja: USP wyróżnione – pełne granatowe koło z białą ikoną, kafel w odcieniu piasku, bez pomarańczowej kropki (pomarańcz = tylko przycisk) */
+.usp li{background:#F4EFE6;border-radius:10px}
+.uic{width:52px;height:52px;border:0;background:var(--navy)}
+.uic svg{width:28px;height:28px;stroke:#fff}
+.uic::after{display:none}
+.usp b{font-size:15px;margin-top:12px}
+/* 9.12 propozycja: płynne rozwijanie list (bez ruchu przy najechaniu); wyłączone przy „ogranicz ruch” */
+.acc{interpolate-size:allow-keywords}
+.acc details::details-content{height:0;overflow:clip;transition:height .25s ease,content-visibility .25s allow-discrete}
+.acc details[open]::details-content{height:auto}
+@media(prefers-reduced-motion:reduce){.acc details::details-content{transition:none}}
+/* 9.12 właściciel wybrał wariant B: USP w kolorze dekady przedmiotu, każde hasło w jednym wierszu (zastępuje granat powyżej) */
+.buycol{--dc:var(--kno)}
+.buycol:has(.meta .dot[style*="--k60"]){--dc:var(--k60)}.buycol:has(.meta .dot[style*="--k70"]){--dc:var(--k70)}.buycol:has(.meta .dot[style*="--k80"]){--dc:var(--k80)}.buycol:has(.meta .dot[style*="--k90"]){--dc:var(--k90)}.buycol:has(.meta .dot[style*="--k00"]){--dc:var(--k00)}
+.usp{grid-template-columns:1fr;gap:6px}
+.usp li{display:flex;align-items:center;gap:14px;padding:8px 14px;border-radius:10px;background:color-mix(in srgb,var(--dc) 15%,#fff)}
+.uic{width:40px;height:40px;flex:none;background:var(--dc)}
+.uic svg{width:22px;height:22px;stroke:var(--navy)}
+.usp b{margin:0;font-size:15px}
+@media(max-width:520px){.usp li{display:flex}.usp b{margin:0}}
