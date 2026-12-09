@@ -108,6 +108,10 @@
       title: 'Heico i Messow: niemieckie lampki w kształcie zwierząt',
       lead: 'Leksykon: co wiadomo o markach Heico i Messow, a czego nie.',
       item: 'lampka-nocna-mis-heico-pomaranczowa', tags: ['Leksykon', 'Heico', 'Messow'] },
+    { slug: 'leksykon-driade', series: 'design', real: true, date: '2026-12-09', min: 2, href: '/dziennik/leksykon-driade/',
+      title: 'Driade: włoska marka mebli założona przez rodzinę Astorich',
+      lead: 'Leksykon: rodzinna firma z 1968 roku, Starck i stolik Waterfall duetu Fredrikson Stallard.',
+      item: 'stolik-kawowy-waterfall', tags: ['Leksykon', 'Driade', 'Philippe Starck'] },
   ];
   const KV = { 1960: '#3CC4A6', 1970: '#FF850C', 1980: '#B49CF0', 1990: '#E8508C', 2000: '#8EC1E6', none: '#FCD857' };
   const DEC = { 1960: 'lata 60.', 1970: 'lata 70.', 1980: 'lata 80.', 1990: 'lata 90.', 2000: 'po 2000', none: 'bez daty' };

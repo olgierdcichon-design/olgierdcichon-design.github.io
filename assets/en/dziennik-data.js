@@ -109,6 +109,10 @@
       title: 'Heico and Messow: German animal-shaped lamps',
       lead: 'Lexicon: what is known about the Heico and Messow brands, and what is not.',
       item: 'lampka-nocna-mis-heico-pomaranczowa', tags: ['Lexicon', 'Heico', 'Messow'] },
+    { slug: 'lexicon-driade', series: 'design', real: true, date: '2026-12-09', min: 2, href: '/en/journal/lexicon-driade/',
+      title: 'Driade: the Italian furniture brand of the Astori family',
+      lead: 'Lexicon: a family firm from 1968, Starck, and the Waterfall table by Fredrikson Stallard.',
+      item: 'stolik-kawowy-waterfall', tags: ['Lexicon', 'Driade', 'Philippe Starck'] },
   ];
   const KV = { 1960: '#3CC4A6', 1970: '#FF850C', 1980: '#B49CF0', 1990: '#E8508C', 2000: '#8EC1E6', none: '#FCD857' };
   const DEC = { 1960: '1960s', 1970: '1970s', 1980: '1980s', 1990: '1990s', 2000: 'after 2000', none: 'undated' };
