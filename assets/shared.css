@@ -523,3 +523,14 @@ a:hover>.roll>span+span,button:hover>.roll>span+span,a:focus-visible>.roll>span+
 @media(prefers-reduced-motion:reduce){.fbar{transition:none}}
 /* 9.12 wlasciciel: przelacznik W magazynie / Sprzedane, plakietki i pasek informacji tez prostokatne (bez pigulki wokol prostokata) */
 .views,.pchip,.infobar{border-radius:0!important}
+
+/* 10.12 właściciel: ujednolicenie fontów na całej stronie + WCAG AA (reflow, cel dotyku) */
+.buycol .hist>p,.ohead>p,.ch .kat>p{font-size:var(--t-base)!important;line-height:1.6!important}
+article .txt h3{font-size:var(--t-l)!important}
+article .txt th{font-size:var(--t-s)!important}
+article .txt td{font-size:var(--t-m)!important}
+main b,main strong,main th,article .tldr h2{font-weight:600!important}
+.anim>button{font-family:inherit!important}
+.pback{display:inline-block;min-height:24px}
+@media(max-width:430px){.claim>span{white-space:normal!important}}
+@media(max-width:340px){#pgo{font-size:var(--t-m)!important;padding-inline:8px!important}}
