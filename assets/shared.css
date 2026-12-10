@@ -575,3 +575,5 @@ header .ic button[aria-label="Basket"]{display:none!important}
 @media(max-width:600px){.txt .gal{grid-template-columns:1fr}}
 /* 10.12 wlasciciel: tekst pod naglowkiem szerzej */
 .ohead>p{max-width:60em!important}
+/* 10.12 wlasciciel: aple w pasku zaufania pomaranczowe */
+.strip .k{--c:var(--k70)!important}

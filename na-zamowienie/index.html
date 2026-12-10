@@ -6,7 +6,7 @@
 <meta name="description" content="Podaj markę, model, projektanta, kolor i budżet, a poszukamy. To może potrwać od kilku tygodni do kilku miesięcy. Umowa i zadatek.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=b0b94e70">
+<link rel="stylesheet" href="/assets/shared.css?v=58cbb20a">
 <style>
 /* NA ZAMÓWIENIE — wariant A „arkusz + karta zlecenia” (wybór właściciela 23.11.2026)
    Treść i pola z sloy.pl/na-zamowienie. Formularz = arkusz rysunkowy (jak formularz kontaktowy na głównej),
@@ -345,7 +345,7 @@ $('o-per').addEventListener('change',e=>{const b=[...F.period];if(e.target.value
 // budżet: suwak i pole z kwotą chodzą razem
 const br=$('f-bud-r'),bn=$('f-bud'),fmt=n=>(+n||0).toLocaleString('pl-PL');
 br.addEventListener('input',()=>{br.classList.remove('unset');bn.value=br.value;sync()}); /* 3.12 właściciel: bez domyślnego budżetu (3000 zł wprowadzało w błąd) */
-bn.addEventListener('input',()=>{br.classList.toggle('unset',!bn.value);const v=Math.max(500,Math.min(30000,+bn.value||0));br.value=v;sync()});
+bn.addEventListener('input',()=>{br.classList.toggle('unset',!bn.value);br.value=+bn.value||0;sync()});
 $('t-date').textContent=new Date().toLocaleDateString('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric'});
 
 /* „Znajdź podobne” ze sprzedanych w kolekcji: ?podobne=slug wypełnia kategorię, okres i model */
@@ -362,7 +362,7 @@ const hasWz=()=>!!src||val('links').split('\n').some(s=>s.trim())||$('f-files').
 function row(k,v,empty){return `<dt>${k}</dt><dd${empty?' class="empty"':''}>${v}</dd>`}
 function sync(){
   if(hasWz()&&!$('e-wz').hidden){$('e-wz').hidden=true;['f-links','f-files'].forEach(i=>{$(i).closest('.c').classList.remove('bad');$(i).setAttribute('aria-invalid','false')})} // błąd znika, gdy wzór się pojawi
-  br.setAttribute('aria-valuetext',bn.value?fmt(br.value)+' zł':'nie podano');
+  br.setAttribute('aria-valuetext',bn.value?fmt(br.value)+' '+(bn.dataset.s||'zł'):'nie podano');
   const cat=chk('cat')[0]?.value||'',who=[val('designer'),val('model')].filter(Boolean).join(', ');
   const per=chk('period').map(c=>{const p=PER.find(x=>x[0]===c.value);return (p[2]?`<i class="dot" style="background:${p[2]}"></i>`:'')+p[1]}).join('<br>');
   const g=GR.find(x=>x[0]===chk('grade')[0]?.value);
@@ -374,12 +374,12 @@ function sync(){
     row('Materiał',val('material')||'nie podano',!val('material'))+
     row('Wymiary',val('dims')||'nie podano',!val('dims'))+
     row('Stan',g?`${g[0]} · ${g[1]}`:'nie wybrano',!g)+
-    row('Budżet',`${bn.value?`<span class="big">${fmt(bn.value)}<small>zł</small></span>`:'nie podano'}${$('f-plus').checked?'<span class="plus">+ do 20% za wyjątkowy egzemplarz</span>':''}`)+
+    row('Budżet',`${bn.value?`<span class="big">${fmt(bn.value)}<small>${bn.dataset.s||'zł'}</small></span>`:'nie podano'}${$('f-plus').checked?'<span class="plus">+ do 20% za wyjątkowy egzemplarz</span>':''}`)+
     row('Termin',chk('when')[0]?.value||'nie wybrano',!chk('when')[0])+
     row('Dostawa',val('zip')?'kod '+val('zip'):'nie podano',!val('zip'))+
     row('Wzory',(src?'sprzedany przedmiot<br>':'')+(links||files||!src?`${links} ${pl(links,'link','linki','linków')}, ${files} ${pl(files,'plik','pliki','plików')}`:'')+(!hasWz()?'<br><span style="font-weight:600;color:#B3261E">wymagany co najmniej jeden</span>':''),!hasWz())+
     row('Usługi',serv.length?serv.join('<br>'):'nie wybrano',!serv.length);
-  $('m-s').textContent=`${cat?cat+' · ':''}${bn.value?fmt(bn.value)+' zł':'budżet do ustalenia'}${g?' · stan '+g[0]:''}`}
+  $('m-s').textContent=`${cat?cat+' · ':''}${bn.value?fmt(bn.value)+' '+(bn.dataset.s||'zł'):'budżet do ustalenia'}${g?' · stan '+g[0]:''}`}
 F.addEventListener('input',sync);F.addEventListener('change',sync);sync();
 
 // pasek na telefonie znika, gdy karta jest widoczna (i po wysłaniu)
@@ -399,5 +399,16 @@ F.addEventListener('submit',e=>{e.preventDefault();
 </script>
 <script src="/assets/formularze.js?v=87920fd0"></script>
 <script src="/assets/menu.js?v=a130dd2f"></script>
+<script>
+// 10.12: budżet w walucie z nagłówka; do wysyłki zawsze złote (kurs jak w menu.js)
+(()=>{const R=4.25,r=$('f-bud-r'),n=$('f-bud'),l=$('l-bud'),z=n.parentNode.querySelector('.zl'),en=document.documentElement.lang==='en',base=l.textContent.replace(/\s*\((PLN|EUR|zł)\)/,''),h=document.createElement('input');
+h.type='hidden';h.name='budget';n.removeAttribute('name');n.after(h);let c='PLN';
+const pln=()=>{h.value=n.value?(c==='EUR'?Math.round(n.value*R):n.value):''};
+const set=()=>{const nc=document.querySelector('[data-cur][aria-pressed=true]')?.dataset.cur||'PLN',e=nc==='EUR';
+ if(nc!==c){const v=n.value;c=nc;r.min=e?100:500;r.max=e?7000:30000;r.step=e?50:250;n.min=r.min;n.step=e?10:50;if(v)n.value=e?Math.round(v/R/10)*10:Math.round(v*R/50)*50;r.value=n.value||r.min}
+ n.dataset.s=z.textContent=e?'€':(en?'PLN':'zł');if(en)l.textContent=base+' ('+(e?'EUR':'PLN')+')';pln();sync()};
+n.addEventListener('input',pln);r.addEventListener('input',pln);
+document.addEventListener('click',e=>{if(e.target.closest('[data-cur]'))setTimeout(set)});set()})();
+</script>
 </body>
 </html>
