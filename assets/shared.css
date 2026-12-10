@@ -690,3 +690,5 @@ article:has(section.tldr)>header.head{border-bottom:0!important}
 /* 10.12 wlasciciel: pomarancz tylko Kupuje */
 .btn:not(.main):not(.buy):hover,.btn:not(.main):not(.buy):focus-visible{background:var(--navy)!important;color:#fff!important}
 .btn.main.pytaj,a.btn.main[href$="/kolekcja/"]{background:var(--navy)!important;color:#fff!important}
+/* 11.12: takze Zapytaj o podobny i Wyslij pytanie granatowe */
+.btn.main[data-ask],.btn.main.send,.btn.main.pytaj{background:var(--navy)!important;color:#fff!important}
