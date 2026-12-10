@@ -466,6 +466,9 @@ main .trust .lead2{font-size:var(--t-base)!important;line-height:1.6!important}
 #cform .cells input,#cform .cells textarea,#qform .cells input,#qform .cells textarea,#bform .cells input,#bform .cells textarea,#rform .cells input,#rform .cells textarea{font-family:inherit!important;font-size:17px!important;border:0!important;padding:4px 0 2px!important;background:none!important}
 #cform .cells .c:focus-within,#qform .cells .c:focus-within,#bform .cells .c:focus-within,#rform .cells .c:focus-within{background:#fff!important;box-shadow:inset 0 -4px 0 var(--orange)!important}
 #cform .cells .c-foot,#qform .cells .c-foot,#bform .cells .c-foot,#rform .cells .c-foot{background:#fff!important;padding:10px 12px 11px!important}
+/* 10.12 właściciel: lista kontaktu obok formularza bez kreski nad „E-mail”, początek równo z górą formularza */
+.c-grid .c-info{margin-top:0!important}
+.c-grid .c-info>div:first-child{border-top:0!important;padding-top:0!important}
 /* Karta jakości (Nasza opowieść): ta sama ramka co metryczka, bez arkusza technicznego */
 .sheet:has(.facts){background:none!important;box-shadow:none!important;padding:0!important}
 .sheet:has(.facts) .rule,.sheet:has(.facts) .f-head{display:none!important}
