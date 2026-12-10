@@ -7,7 +7,7 @@
 
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=0cb010ab">
+<link rel="stylesheet" href="/assets/shared.css?v=2e9d5f3b">
 <style>
 /* STRONA GŁÓWNA — WERSJA ZŁOŻONA z najmocniejszych części 4 kierunków:
    01 Wielki gest (góra) · 02 Linijka czasu (kolekcja po latach) · 03 Stół (wybrane) · 04 Plakat (jedna historia) · 05 treści z sloy.pl */
@@ -235,16 +235,14 @@ a.obj{display:block}
 .three p{font-size:15px;margin-top:4px}
 /* 05 (9.12, zatwierdzone): USP po prawej w trzech rzędach, ikona + tekst, bez ramek i kresek */
 .trust{border-top:0}
-.trust .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto auto 1fr;gap:0 72px;align-items:start}
-.trust .sec-h,.trust .lead2{grid-column:1}
-main .trust .lead2{max-width:none}/* 9.12 właściciel: akapit szerzej (fizycznie), bez zmiany treści */
-.trust .three{grid-column:2;grid-row:1/span 3;display:grid;grid-template-columns:1fr;gap:36px;margin-top:8px;padding-top:8px;border-top:0}
-.trust .three>div{display:grid;grid-template-columns:32px 1fr;column-gap:20px;align-items:start;padding:0;border:0}
-.trust .three .uico{grid-row:1/span 2;color:var(--navy)}
-.trust .three .uico svg{display:block;width:32px;height:32px}
-.trust .three h3{font-size:17px;font-weight:600;margin:0 0 4px}
-.trust .three p{font-size:17px;line-height:1.5;margin:0}
-@media(max-width:900px){.trust .wrap{display:block}.trust .three{margin-top:34px;gap:28px}}
+.trust .wrap{display:block}
+main .trust .lead2{max-width:none}/* 10.12 właściciel: akapit na pełną szerokość sekcji, pod nim trzy pozycje bez ikon */
+.trust .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;padding-top:0;border-top:0}
+.trust .three>div{display:block;padding:0 32px;border:0;border-right:1px solid var(--line)}
+.trust .three>div:first-child{padding-left:0}.trust .three>div:last-child{padding-right:0;border-right:0}
+.trust .three h3{font-size:var(--t-base);font-weight:600;margin:0 0 4px}
+.trust .three p{font-size:var(--t-base);line-height:1.5;margin:0}
+@media(max-width:900px){.trust .three{grid-template-columns:1fr;margin-top:34px}.trust .three>div{padding:20px 0;border-right:0;border-top:1px solid var(--line)}.trust .three>div:first-child{padding-top:0;border-top:0}.trust .three>div:last-child{padding-bottom:0}}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .duo > div{padding:44px 28px 48px 0;border-right:1px solid var(--line)}
 .duo > div + div{padding-left:28px;border-right:0}
@@ -488,6 +486,13 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 @media(min-width:1200px){.sheets{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* 9.12 właściciel: plakietka Twoje obicie przy cenie na linijce była za duża (22 px), teraz 15 px */
 #ppr .obb{font-size:15px!important;line-height:1.3!important;padding:1px 8px!important;margin-left:10px}@media(max-width:600px){#ppr .obb{display:table;margin:6px 0 0 0}}/* 10.12: telefon — plakietka w nowej linii, równo do lewej */
+/* 10.12 właściciel: Dziennik na głównej — 4 wpisy na laptopie, wszystkie zdjęcia kwadratowe i równe, podpis autora pod zdjęciem bez nachodzenia na tytuł */
+.sh-card .pic:has(img.mfr){display:block;aspect-ratio:auto;margin:10px 0 44px;min-height:0}
+.sh-card .pic .ph{display:block;position:relative;width:100%;height:auto;max-width:none;aspect-ratio:1}
+.sh-card .pic .ph img.mfr{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.sh-card .pic .fot{position:absolute;left:0;right:0;top:calc(100% + 8px);font-family:var(--mono);font-size:var(--t-s);line-height:1.35}
+@media(min-width:900px){.sh-card .pic:has(img.mfr){margin-bottom:64px}}
+@media(max-width:1199px){.sheets .sh-card:nth-child(n+4){display:none}}
 </style>
 <link rel="canonical" href="https://sloy.pl/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -585,9 +590,9 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   <div class="sec-h"><span class="mono">05</span><h2>Co nas <span class="k" style="--c:var(--kno)">wyróżnia</span>?</h2></div>
   <p class="lead2">Każdy mebel jest wyczyszczony i&nbsp;sprawdzony technicznie, a&nbsp;każda lampa przechodzi przegląd elektryczny. Czyszczenie i&nbsp;przegląd są w&nbsp;cenie. Wyjątki: meble do obicia sprzedajemy w&nbsp;stanie do renowacji, a&nbsp;lampy w&nbsp;fabrycznym opakowaniu sprawdzamy na życzenie.</p>
   <div class="three">
-    <div><span class="uico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2M19 18v2"/></svg></span><h3>Asortyment</h3><p>Ikony designu i&nbsp;unikatowe wzornictwo, nie tylko wielkie marki</p></div>
-    <div><span class="uico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><h3>Dbałość</h3><p>Szczegółowe zdjęcia i&nbsp;dokładne opisy: wiesz, co otrzymasz</p></div>
-    <div><span class="uico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.03 6.6l8-4.2a2 2 0 0 1 1.95 0l8 4.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12M6 14h12"/></svg></span><h3>Dostępność</h3><p>Wszystko mamy w&nbsp;krakowskim magazynie, gotowe ruszyć w&nbsp;świat</p></div>
+    <div><h3>Asortyment</h3><p>Ikony designu i&nbsp;unikatowe wzornictwo, nie tylko wielkie marki</p></div>
+    <div><h3>Dbałość</h3><p>Szczegółowe zdjęcia i&nbsp;dokładne opisy: wiesz, co otrzymasz</p></div>
+    <div><h3>Dostępność</h3><p>Wszystko mamy w&nbsp;krakowskim magazynie, gotowe ruszyć w&nbsp;świat</p></div>
   </div>
 </div></section>
 
@@ -796,7 +801,7 @@ const SK=+(new URLSearchParams(location.search).get('szkic')??1);
 const sketch=it=>!SK?'':`<div class="sk sk${SK}" aria-hidden="true">${silhouette(it,SK>1?'#18243E':'#B0ADA8',SK>1?1.3:1.5)}</div>
   <svg class="guides g${SK}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="${SK>1?'#18243E':'#B0ADA8'}" vector-effect="non-scaling-stroke">
   <line x1="50" y1="1" x2="50" y2="99" stroke-dasharray="6 3 1 3" vector-effect="non-scaling-stroke"/><line x1="4" y1="95" x2="96" y2="95" vector-effect="non-scaling-stroke"/></g></svg>`; // bez narożników obrysu: papier i tak czyta się jako techniczny
-$('sheets').innerHTML=POSTS.slice(0,3).map(p=>`<a class="sh-card" href="${p.href}"><span class="mono ser">${DZ.disc(p.series,20)}${p.s.name}</span><div class="pic"><span class="ph"><img class="mfr" src="${p.mini||p.photo}" alt="${(p.title||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">${p.mfot?`<span class="fot">${p.mfot}</span>`:''}</span></div><h3>${p.title}</h3><span class="mono rd">Czytaj →</span></a>`).join('');
+$('sheets').innerHTML=POSTS.slice(0,4).map(p=>`<a class="sh-card" href="${p.href}"><span class="mono ser">${DZ.disc(p.series,20)}${p.s.name}</span><div class="pic"><span class="ph"><img class="mfr" src="${p.mini||p.photo}" alt="${(p.title||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">${p.mfot?`<span class="fot">${p.mfot}</span>`:''}</span></div><h3>${p.title}</h3><span class="mono rd">Czytaj →</span></a>`).join('');
 /* ---- 07 KONTAKT ---- */
 const cf=$('cform');
 // „Zapytaj o wycenę transportu” w dostawie: przewija do formularza i zaczyna wiadomość

@@ -454,16 +454,22 @@ main .trust .lead2{font-size:var(--t-base)!important;line-height:1.6!important}
 .hx .ctl button{box-shadow:none!important}
 .sh-card .disc{margin-right:8px}
 
-/* 9.12 (zatwierdzone przez właściciela): formularze kontaktu bez „arkusza technicznego” (kratka, miarka, „Ark.”, numery pól); wzór: Na zamówienie. Dotyczy: główna #cform, Pytania #qform, Dla firm #bform */
-#cform .rule,#qform .rule,#bform .rule,#cform .f-head,#qform .f-head,#bform .f-head{display:none!important}
-#cform,#qform,#bform{background:none!important;box-shadow:none!important;padding:0!important}
-#cform .cells,#qform .cells,#bform .cells{background:none!important;border:0!important;gap:8px 32px!important}
-#cform .cells .c,#qform .cells .c,#bform .cells .c{background:none!important;padding:16px 0 0!important}
-#cform .cells label,#qform .cells label,#bform .cells label,#bform .cells legend{font-family:inherit!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important;margin-bottom:6px}
-#cform .cells label i,#qform .cells label i,#bform .cells label i,#bform .cells legend i{font-weight:400;opacity:.7;letter-spacing:0}
-#cform .cells input,#cform .cells textarea,#qform .cells input,#qform .cells textarea,#bform .cells input,#bform .cells textarea{font-family:inherit!important;font-size:17px!important;border-bottom:1.5px solid var(--line)!important;padding:8px 0 10px!important}
-#cform .cells .c:focus-within,#qform .cells .c:focus-within,#bform .cells .c:focus-within{box-shadow:none!important;background:none!important}
-#cform .cells .c-foot,#qform .cells .c-foot,#bform .cells .c-foot{padding:16px 0 0!important}
+/* 9.12 formularze bez „arkusza technicznego”; 10.12 właściciel: formularze kontaktu wyglądają jak metryczka (ramka 2px, granatowy pasek, komórki rozdzielone liniami). Dotyczy: główna/Kontakt #cform, Pytania #qform, Dla firm #bform, Zwroty #rform. Na zamówienie bez zmian */
+#cform .rule,#qform .rule,#bform .rule,#rform .rule{display:none!important}
+#cform,#qform,#bform,#rform{border:2px solid var(--navy)!important;padding:0!important;background:#fff!important;box-shadow:none!important}
+#cform .f-head,#qform .f-head,#bform .f-head,#rform .f-head{display:flex!important;height:auto!important;margin:0!important;padding:10px 12px 11px!important;background:var(--navy)!important;color:#fff!important;font-family:inherit!important;font-size:14px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;line-height:1.3!important}
+#cform .f-head span+span,#qform .f-head span+span,#bform .f-head span+span,#rform .f-head span+span{display:none!important}
+#cform .cells,#qform .cells,#bform .cells,#rform .cells{background:var(--navy)!important;border:0!important;gap:1px!important}
+#cform .cells .c,#qform .cells .c,#bform .cells .c,#rform .cells .c{background:#fff!important;padding:10px 12px 11px!important;margin:0!important}
+#cform .cells label,#qform .cells label,#bform .cells label,#rform .cells label,#bform .cells legend,#rform .cells legend{font-family:inherit!important;font-size:14px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important;margin-bottom:4px}
+#cform .cells label i,#qform .cells label i,#bform .cells label i,#rform .cells label i,#bform .cells legend i,#rform .cells legend i{font-weight:400;letter-spacing:0}
+#cform .cells input,#cform .cells textarea,#qform .cells input,#qform .cells textarea,#bform .cells input,#bform .cells textarea,#rform .cells input,#rform .cells textarea{font-family:inherit!important;font-size:17px!important;border:0!important;padding:4px 0 2px!important;background:none!important}
+#cform .cells .c:focus-within,#qform .cells .c:focus-within,#bform .cells .c:focus-within,#rform .cells .c:focus-within{background:#fff!important;box-shadow:inset 0 -4px 0 var(--orange)!important}
+#cform .cells .c-foot,#qform .cells .c-foot,#bform .cells .c-foot,#rform .cells .c-foot{background:#fff!important;padding:10px 12px 11px!important}
+/* Karta jakości (Nasza opowieść): ta sama ramka co metryczka, bez arkusza technicznego */
+.sheet:has(.facts){background:none!important;box-shadow:none!important;padding:0!important}
+.sheet:has(.facts) .rule,.sheet:has(.facts) .f-head{display:none!important}
+.sheet .facts{border-width:2px!important}
 /* 9.12 (prośba właściciela): interaktywne menu jak na starej stronie.
    .roll = napis przewija się w górę, pod spodem ten sam napis (0,5 s); PL/EN i PLN/EUR bez pigułek: widać jedną wartość, po najechaniu przewija się do drugiej, klik przełącza.
    Przyciski: po najechaniu odwracają kolory, klik lekko zmniejsza. prefers-reduced-motion: bez ruchu, tylko podkreślenie. */
