@@ -248,6 +248,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 /* 9.12 właściciel: pigułka „Obicie do wyboru” pod tytułem – spokojniej, z oddechem */
 .buycol .obb{display:inline-block;margin:6px 0 16px!important;padding:3px 12px!important;border:1px solid var(--navy)!important;font-size:var(--t-s)!important;font-weight:600;line-height:1.3}
 .buycol .usp b,.buycol .usp li{color:var(--navy)!important}
+
 /* 9.12 wlasciciel: kafelki USP w 3 kolumnach byly za ciasne (ucinaly np. „Nieuzywane”); ikona nad tekstem, tekst sie zawija */
 .usp li{flex-direction:column!important;text-align:center;gap:8px!important;padding:12px 8px!important;justify-content:flex-start}
 .usp b{font-size:15px!important;line-height:1.25;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}

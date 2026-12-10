@@ -7,7 +7,7 @@
 
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=f3a6520f">
+<link rel="stylesheet" href="/assets/shared.css?v=0cb010ab">
 <style>
 /* STRONA GŁÓWNA — WERSJA ZŁOŻONA z najmocniejszych części 4 kierunków:
    01 Wielki gest (góra) · 02 Linijka czasu (kolekcja po latach) · 03 Stół (wybrane) · 04 Plakat (jedna historia) · 05 treści z sloy.pl */
@@ -105,7 +105,7 @@ input.rng{position:absolute;inset:0 0 92px 0;z-index:3;opacity:0;width:100%;heig
 #hplay{margin-left:auto}#hplay+.thumbs3{margin-left:0}
 .th{width:56px;height:56px;padding:5px;border:1.5px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;display:block;box-sizing:border-box;overflow:hidden}
 /* cały przedmiot w miniaturze (nie tylko fragment) */
-.th img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1);opacity:.6;transition:filter .25s,opacity .25s}
+.th img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1);transition:filter .25s}
 .th:hover img,.th[aria-pressed="true"] img{filter:none;opacity:1}
 .th[aria-pressed="true"]{border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--orange)}
 .circle{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;display:grid;place-items:center;cursor:pointer;color:inherit}
@@ -150,12 +150,12 @@ input.rng{position:absolute;inset:0 0 92px 0;z-index:3;opacity:0;width:100%;heig
 .dim b{position:relative;top:-8px;padding:0 10px;background:var(--sand);font-size:11.5px;font-weight:600;letter-spacing:.08em;line-height:16px}
 .mini{position:absolute;bottom:58px;width:101px;height:125px;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer}
 /* na miarce: szare zdjęcia (rozpoznawalne), wybrany/wskazany przechodzi w kolor — bez żadnego ruchu */
-.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:grayscale(1);opacity:1;transition:filter .3s}/* 10.12 właściciel: nic półprzezroczystego — szare zdjęcie w pełni kryje */
 .mini .sil{display:none}
 .mini:hover img,.mini.on img,.mini:focus-visible img{filter:none;opacity:1}
 .mini.hasg .gr{filter:none;opacity:1}.mini.hasg .cl{filter:none;opacity:0}.mini.hasg:hover .gr,.mini.hasg.on .gr,.mini.hasg:focus-visible .gr{opacity:0}.mini.hasg:hover .cl,.mini.hasg.on .cl,.mini.hasg:focus-visible .cl{opacity:1}/* 6.12 właściciel: miganie przy najechaniu → kolor wchodzi na szary, szary znika dopiero po nim */.mini.hasg .cl{z-index:1}.mini.hasg .gr{transition:opacity 0s}.mini.hasg:hover .gr,.mini.hasg.on .gr,.mini.hasg:focus-visible .gr{transition:opacity 0s .3s}
 .mini:focus-visible{z-index:3}
-.mini.sold img{opacity:.3}.mini.sold:hover img,.mini.sold.on img{filter:grayscale(1);opacity:.6}
+.mini.sold img{opacity:1}.mini.sold:hover img,.mini.sold.on img{filter:grayscale(1);opacity:1}
 .mini::after{content:"";position:absolute;left:50%;bottom:-22px;height:16px;width:1.5px;background:var(--navy);opacity:.35}
 .mini.on::after{background:var(--orange);opacity:1;width:2px;height:20px;bottom:-24px}
 .hint{position:absolute;right:var(--gut);top:-28px;display:none}
@@ -233,7 +233,19 @@ a.obj{display:block}
 .three div:last-child{border-right:0;padding-right:0}
 .three h3{font-weight:600;font-size:17px;margin-top:6px}
 .three p{font-size:15px;margin-top:4px}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--navy)}
+/* 05 (9.12, zatwierdzone): USP po prawej w trzech rzędach, ikona + tekst, bez ramek i kresek */
+.trust{border-top:0}
+.trust .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto auto 1fr;gap:0 72px;align-items:start}
+.trust .sec-h,.trust .lead2{grid-column:1}
+main .trust .lead2{max-width:none}/* 9.12 właściciel: akapit szerzej (fizycznie), bez zmiany treści */
+.trust .three{grid-column:2;grid-row:1/span 3;display:grid;grid-template-columns:1fr;gap:36px;margin-top:8px;padding-top:8px;border-top:0}
+.trust .three>div{display:grid;grid-template-columns:32px 1fr;column-gap:20px;align-items:start;padding:0;border:0}
+.trust .three .uico{grid-row:1/span 2;color:var(--navy)}
+.trust .three .uico svg{display:block;width:32px;height:32px}
+.trust .three h3{font-size:17px;font-weight:600;margin:0 0 4px}
+.trust .three p{font-size:17px;line-height:1.5;margin:0}
+@media(max-width:900px){.trust .wrap{display:block}.trust .three{margin-top:34px;gap:28px}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .duo > div{padding:44px 28px 48px 0;border-right:1px solid var(--line)}
 .duo > div + div{padding-left:28px;border-right:0}
 .duo h3{font-weight:300;font-size:clamp(24px,3vw,40px);line-height:1.1;margin:8px 0 12px}
@@ -244,7 +256,7 @@ a.obj{display:block}
 .duo.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* (style sekcji dostawy przeniesione na przyszłą podstronę „Dostawa i zwroty”: wielkie „Gratis” + cennik jak tabelka rysunkowa) */
 /* kontakt: ogólne zapytanie jak na sloy.pl — arkusz rysunkowy, pola jak komórki tabelki */
-.contact{border-top:1.5px solid var(--navy);padding:56px 0 80px}
+.contact{padding:56px 0 80px}
 .t-lead{margin-top:14px;margin-bottom:26px;font-size:17px;line-height:1.55}
 .c-lead{max-width:40em;margin:-6px 0 28px}
 .c-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
@@ -390,7 +402,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 .s-none{margin-top:20px;font-size:17px}.s-none a{font-weight:600;text-underline-offset:4px}
 .s-grp mark{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 @media(max-width:600px){.s-grp .p{min-width:0}.s-grp .d{display:none}}
-/* 6.12 właściciel: „Obicie do wyboru” obok ceny (wygląd jak etykieta w Kolekcji) */
+/* 6.12 właściciel: „Twoje obicie” obok ceny (wygląd jak etykieta w Kolekcji) */
 .obb{display:inline-block;vertical-align:middle;margin-left:12px;padding:2px 10px;border:1.5px solid var(--navy);border-radius:999px;background:var(--sand);font-family:inherit;font-size:12px;font-weight:600;letter-spacing:0;line-height:1.5;color:var(--navy);white-space:nowrap}.s-grp .obb{margin:0}@media(max-width:600px){.obb{font-size:11px;padding:1px 8px}.s-grp a:has(.obb){display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:14px;row-gap:4px}.s-grp a:has(.obb) img{grid-row:span 2}.s-grp a:has(.obb) .obb{grid-row:2;grid-column:2;justify-self:start}.s-grp a:has(.obb) .p{grid-row:1;grid-column:3}}
 .fsoc{display:flex}.fsoc a{justify-content:flex-start;min-width:44px}.fsoc svg{margin-left:-3px}
 @media(max-width:900px){
@@ -472,6 +484,10 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <style>/* 8.12 właściciel: Dziennik na głównej jak w Dzienniku — proste zdjęcia, bez obrotu, kratki i cieni */
 .sh-card{transform:none!important;background:none!important;background-image:none!important;box-shadow:none!important;padding:0!important}
 .sh-card .pic img.mfr{transform:none!important;border:0!important;box-shadow:none!important;background:none!important}
+/* 9.12 właściciel: zdjęcia kart Dziennika mniejsze: 4 kolumny na szerokim ekranie (kwadrat ~1/4 szerokości zamiast 1/3) */
+@media(min-width:1200px){.sheets{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 9.12 właściciel: plakietka Twoje obicie przy cenie na linijce była za duża (22 px), teraz 15 px */
+#ppr .obb{font-size:15px!important;line-height:1.3!important;padding:1px 8px!important;margin-left:10px}@media(max-width:600px){#ppr .obb{display:table;margin:6px 0 0 0}}/* 10.12: telefon — plakietka w nowej linii, równo do lewej */
 </style>
 <link rel="canonical" href="https://sloy.pl/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -569,9 +585,9 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   <div class="sec-h"><span class="mono">05</span><h2>Co nas <span class="k" style="--c:var(--kno)">wyróżnia</span>?</h2></div>
   <p class="lead2">Każdy mebel jest wyczyszczony i&nbsp;sprawdzony technicznie, a&nbsp;każda lampa przechodzi przegląd elektryczny. Czyszczenie i&nbsp;przegląd są w&nbsp;cenie. Wyjątki: meble do obicia sprzedajemy w&nbsp;stanie do renowacji, a&nbsp;lampy w&nbsp;fabrycznym opakowaniu sprawdzamy na życzenie.</p>
   <div class="three">
-    <div><h3>Asortyment</h3><p>Ikony designu i&nbsp;unikatowe wzornictwo, nie tylko wielkie marki</p></div>
-    <div><h3>Dbałość</h3><p>Szczegółowe zdjęcia i&nbsp;dokładne opisy: wiesz, co otrzymasz</p></div>
-    <div><h3>Dostępność</h3><p>Wszystko mamy w&nbsp;krakowskim magazynie, gotowe ruszyć w&nbsp;świat</p></div>
+    <div><span class="uico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2M19 18v2"/></svg></span><h3>Asortyment</h3><p>Ikony designu i&nbsp;unikatowe wzornictwo, nie tylko wielkie marki</p></div>
+    <div><span class="uico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><h3>Dbałość</h3><p>Szczegółowe zdjęcia i&nbsp;dokładne opisy: wiesz, co otrzymasz</p></div>
+    <div><span class="uico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.03 6.6l8-4.2a2 2 0 0 1 1.95 0l8 4.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12M6 14h12"/></svg></span><h3>Dostępność</h3><p>Wszystko mamy w&nbsp;krakowskim magazynie, gotowe ruszyć w&nbsp;świat</p></div>
   </div>
 </div></section>
 
@@ -605,10 +621,10 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
       <span class="rule t" aria-hidden="true"></span><span class="rule l" aria-hidden="true"></span>
       <div class="f-head mono" aria-hidden="true"><span>Zapytanie</span><span>Ark. 07</span></div>
       <div class="cells">
-        <p class="c"><label for="f-name"><b>01</b>Imię</label><input id="f-name" name="name" autocomplete="given-name"></p>
-        <p class="c"><label for="f-mail"><b>02</b>E-mail<i>wymagane</i></label><input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail"><span class="err" id="e-mail" hidden>Wpisz adres e-mail, na który odpowiemy.</span></p>
-        <p class="c"><label for="f-tel"><b>03</b>Telefon<i>opcjonalnie</i></label><input id="f-tel" name="phone" type="tel" autocomplete="tel"></p>
-        <p class="c w"><label for="f-msg"><b>04</b>Wiadomość</label><textarea id="f-msg" name="message" rows="5" placeholder="Pytanie o przedmiot, transport albo wycenę"></textarea></p>
+        <p class="c"><label for="f-name">Imię</label><input id="f-name" name="name" autocomplete="given-name"></p>
+        <p class="c"><label for="f-mail">E-mail<i>wymagane</i></label><input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail"><span class="err" id="e-mail" hidden>Wpisz adres e-mail, na który odpowiemy.</span></p>
+        <p class="c"><label for="f-tel">Telefon<i>opcjonalnie</i></label><input id="f-tel" name="phone" type="tel" autocomplete="tel"></p>
+        <p class="c w"><label for="f-msg">Wiadomość</label><textarea id="f-msg" name="message" rows="5" placeholder="Pytanie o przedmiot, transport albo wycenę"></textarea></p>
         <div class="c w c-foot"><p class="rodo">Dane wykorzystamy tylko do odpowiedzi na Twoją wiadomość. <a href="/polityka-prywatnosci/">Polityka prywatności</a></p><button class="send" type="submit"><span class="tx">Wyślij</span><span class="ar" aria-hidden="true"></span></button></div>
       </div>
       <!-- pułapka na boty zamiast CAPTCHA -->
@@ -634,10 +650,10 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
     <span class="mono">ul.&nbsp;Przewóz 34 (wjazd od ul.&nbsp;Myśliwskiej), Kraków · wizyty po umówieniu · prowadź z pinezki, nie z adresu: Mapy Google ↗</span></a></div>
 </div><nav class="wrap flegal" aria-label="Dokumenty"><a href="/regulamin/">Regulamin</a><a href="/polityka-prywatnosci/">Polityka prywatności i&nbsp;cookies</a><a href="/zwroty/">Odstąpienie i&nbsp;reklamacje</a><button type="button" class="zgody-otworz" data-cookie-settings>Ustawienia cookies</button></nav></footer>
 
-<script src="/assets/data-glowna.js?v=ad3aec77"></script>
-<script src="/assets/lots.js?v=0d20887f"></script>
+<script src="/assets/data-glowna.js?v=4f2a50c7"></script>
+<script src="/assets/lots.js?v=548a1d14"></script>
 <script src="/assets/shared.js?v=bc7a8d63"></script>
-<script src="/assets/dziennik-data.js?v=64303c55"></script>
+<script src="/assets/dziennik-data.js?v=b9c62cf4"></script>
 <script>
 const {items,silhouette,KV,DECN,reduce}=SLOY;
 const $=id=>document.getElementById(id);
@@ -726,7 +742,7 @@ let pc=-1;const minis=RI.map((it,i)=>{const b=document.createElement('button');b
     const kol=()=>{const c=b.querySelector('.cl');if(!c.src)c.src=it.cut};b.addEventListener('pointerenter',kol);b.addEventListener('focus',kol);b.kol=kol}
   else b.innerHTML=`<img src="${it.cut}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`;b.onclick=()=>pick(i,true);track.appendChild(b);return b});
 function pick(i,center,instant){pc=i;const it=RI[i];minis.forEach((m,k)=>m.classList.toggle('on',k===i));minis[i].kol&&minis[i].kol();
-  $('pyr').textContent='[ '+it.yearLabel+' ]';$('pnm').textContent=it.short;$('ppr').innerHTML=plnTag(it.priceNum,it.price)+(it.obicie?'<span class="obb">Obicie do wyboru</span>':'');$('pdec').innerHTML=`<i style="background:${it.kv}"></i><span class="mono">${it.decName}</span>`;document.querySelector('.pick').style.setProperty('--pb',`color-mix(in srgb,${it.kv} 15%,#fff)`);
+  $('pyr').textContent='[ '+it.yearLabel+' ]';$('pnm').textContent=it.short;$('ppr').innerHTML=plnTag(it.priceNum,it.price)+(it.obicie?'<span class="obb">Twoje obicie</span>':'');$('pdec').innerHTML=`<i style="background:${it.kv}"></i><span class="mono">${it.decName}</span>`;document.querySelector('.pick').style.setProperty('--pb',`color-mix(in srgb,${it.kv} 15%,#fff)`);
   // poniżej hero przedmioty są od razu w kolorze (gest rysunek → kolor tylko raz, w hero)
   const o=$('pobj');o.href=it.href;o.innerHTML=`<img src="${it.cut}" alt="${it.short}: poznaj historię">`;$('pnm').href=it.href;$('pgo').href=it.href;$('pgo').style.visibility=it.sold?'hidden':'visible'; // miejsce zostaje — układ nie skacze
   markDec(it.dec);
@@ -826,7 +842,7 @@ function run(){const raw=q.value.trim(),w=norm(raw).split(' ').filter(Boolean).m
   if(!hit.length){res.innerHTML=`<p class="s-none">Brak wyników dla „${esc(raw)}”. <a href="/na-zamowienie/">Wypełnij brief</a> i&nbsp;zamów wymarzony produkt!</p>`;st.textContent='Brak wyników';return}
   st.textContent=hit.length===1?'1 wynik':hit.length+' wyników';
   res.innerHTML=ORDER.map(g=>{const L=hit.filter(r=>r.g===g);if(!L.length)return'';
-    return `<section class="s-grp"><h2>${g} · ${L.length}</h2><ul>${L.slice(0,MAX).map(r=>`<li><a href="${r.h}">${r.img?`<img src="${r.img}" alt="${(r.t||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`:''}<span class="t">${esc(r.t)}</span>${r.ob?'<span class="obb">Obicie do wyboru</span>':''}${r.d?`<span class="d" style="--c:${r.c}">${esc(r.d)}</span>`:''}${r.p?`<span class="p">${plnTag(r.n,esc(r.p))}</span>`:''}</a></li>`).join('')}</ul>${L.length>MAX&&g!=='Pytania'?`<p class="s-none"><a href="${g==='Dziennik'?'/dziennik/':'/kolekcja/'}">Pokaż wszystkie (${L.length}) →</a></p>`:''}</section>`}).join('')}
+    return `<section class="s-grp"><h2>${g} · ${L.length}</h2><ul>${L.slice(0,MAX).map(r=>`<li><a href="${r.h}">${r.img?`<img src="${r.img}" alt="${(r.t||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`:''}<span class="t">${esc(r.t)}</span>${r.ob?'<span class="obb">Twoje obicie</span>':''}${r.d?`<span class="d" style="--c:${r.c}">${esc(r.d)}</span>`:''}${r.p?`<span class="p">${plnTag(r.n,esc(r.p))}</span>`:''}</a></li>`).join('')}</ul>${L.length>MAX&&g!=='Pytania'?`<p class="s-none"><a href="${g==='Dziennik'?'/dziennik/':'/kolekcja/'}">Pokaż wszystkie (${L.length}) →</a></p>`:''}</section>`}).join('')}
 function open(){S.hidden=false;btn.setAttribute('aria-expanded','true');q.focus();loadFaq()}
 function close(){S.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}
 btn.addEventListener('click',()=>S.hidden?open():close());

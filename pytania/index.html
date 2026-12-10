@@ -6,7 +6,7 @@
 <meta name="description" content="Odpowiedzi SLOY o jakości i stanie przedmiotów, przeglądach lamp, zamówieniach, płatnościach, fakturach, transporcie i zwrotach.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=f3a6520f">
+<link rel="stylesheet" href="/assets/shared.css?v=0cb010ab">
 <style>
 /* PYTANIA — osobna strona (decyzja 23.11.2026, zbudowana 25.11.2026)
    Układ jak na sloy.pl/o-nas#pytania: cztery zakładki tematów, pod nimi rozwijane pytania.
@@ -129,7 +129,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   <details><summary>Czy lampy są bezpieczne?</summary><p>Tak, lampy przechodzą kompleksowe przeglądy elektryczne. Wyjątkiem jest nieużywane i&nbsp;fabrycznie zapakowane oświetlenie vintage. W&nbsp;takich przypadkach rozpakowujemy i&nbsp;sprawdzamy lampy na wyraźną prośbę klienta.</p></details>
   <!-- poprawione względem sloy.pl: było „wszystko wliczone”, co sugerowało też dostawę -->
   <details><summary>Ile kosztuje czyszczenie mebli i&nbsp;sprawdzanie lamp?</summary><p>Nic dodatkowo. Czyszczenie mebli i&nbsp;przegląd elektryczny lamp są wliczone w&nbsp;cenę przedmiotu. Koszt dostawy liczymy osobno.</p></details>
-  <details><summary>Czy zdjęcia przedstawiają konkretne produkty?</summary><p>Tak, na zdjęciach widać dokładnie ten mebel, dekorację lub lampę, które trafią do Ciebie. Wyjątek to meble z&nbsp;oznaczeniem „Obicie do wyboru”: pierwszy obraz to wizualizacja w&nbsp;neutralnej tkaninie, a&nbsp;część z&nbsp;nich pokazujemy tylko na wizualizacji. Ich obecny stan dokładnie opisujemy przy każdym meblu.</p></details>
+  <details><summary>Czy zdjęcia przedstawiają konkretne produkty?</summary><p>Tak, na zdjęciach widać dokładnie ten mebel, dekorację lub lampę, które trafią do Ciebie. Wyjątek to meble z&nbsp;oznaczeniem „Twoje obicie”: pierwszy obraz to wizualizacja w&nbsp;neutralnej tkaninie, a&nbsp;część z&nbsp;nich pokazujemy tylko na wizualizacji. Ich obecny stan dokładnie opisujemy przy każdym meblu.</p></details>
   <details><summary>Jaki jest stan techniczny produktów?</summary><p>Zdecydowana większość produktów jest w&nbsp;stanie bardzo dobrym, zdarzają się jednak egzemplarze ze znacznymi śladami użytkowania lub upływu czasu. Każdy produkt SLOY jest dokładnie sprawdzany i&nbsp;opisywany. Wiesz dokładnie, za co płacisz i&nbsp;co do Ciebie trafi.</p></details>
   <details><summary>Czy rzeczy są oryginalne?</summary><p>Tak. Staramy się jak najpełniej poznać historię każdego produktu, a&nbsp;wszystkie informacje, jak producent, model, projektant, zawieramy w&nbsp;opisach. Jeśli do sprzedaży trafia replika, informujemy o&nbsp;tym.</p></details>
   <details><summary>Czy kolory na zdjęciach są zgodne z&nbsp;rzeczywistością?</summary><p>Staramy się, żeby były jak najbliższe prawdzie, ale aparat, światło dnia i&nbsp;ekran telefonu potrafią przesunąć odcień. Kolory przedmiotu mogą się więc nieco różnić od tych na zdjęciach.</p></details>
@@ -183,10 +183,10 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
     <span class="rule t" aria-hidden="true"></span><span class="rule l" aria-hidden="true"></span>
     <div class="f-head mono" aria-hidden="true"><span>Pytanie</span><span>Ark. P</span></div>
     <div class="cells" id="q-cells">
-      <p class="c"><label for="q-name"><b>01</b>Imię</label><input id="q-name" name="name" autocomplete="given-name"></p>
-      <p class="c"><label for="q-mail"><b>02</b>E-mail<i>wymagane</i></label><input id="q-mail" name="email" type="email" autocomplete="email" required aria-describedby="q-e-mail"><span class="err" id="q-e-mail" hidden>Wpisz adres e-mail, na który odpowiemy.</span></p>
-      <p class="c"><label for="q-tel"><b>03</b>Telefon<i>opcjonalnie</i></label><input id="q-tel" name="phone" type="tel" autocomplete="tel"></p>
-      <p class="c w"><label for="q-msg"><b>04</b>Pytanie<i>wymagane</i></label><textarea id="q-msg" name="message" rows="5" required aria-describedby="q-e-msg" placeholder="O co chcesz zapytać?"></textarea><span class="err" id="q-e-msg" hidden>Wpisz pytanie.</span></p>
+      <p class="c"><label for="q-name">Imię</label><input id="q-name" name="name" autocomplete="given-name"></p>
+      <p class="c"><label for="q-mail">E-mail<i>wymagane</i></label><input id="q-mail" name="email" type="email" autocomplete="email" required aria-describedby="q-e-mail"><span class="err" id="q-e-mail" hidden>Wpisz adres e-mail, na który odpowiemy.</span></p>
+      <p class="c"><label for="q-tel">Telefon<i>opcjonalnie</i></label><input id="q-tel" name="phone" type="tel" autocomplete="tel"></p>
+      <p class="c w"><label for="q-msg">Pytanie<i>wymagane</i></label><textarea id="q-msg" name="message" rows="5" required aria-describedby="q-e-msg" placeholder="O co chcesz zapytać?"></textarea><span class="err" id="q-e-msg" hidden>Wpisz pytanie.</span></p>
       <div class="c w c-foot"><p class="rodo">Dane wykorzystamy tylko do odpowiedzi na Twoje pytanie. <a href="/polityka-prywatnosci/">Polityka prywatności</a></p><button class="send" type="submit"><span class="tx">Wyślij pytanie</span><span class="ar" aria-hidden="true"></span></button></div>
     </div>
     <div class="hp" aria-hidden="true"><label>Nie wypełniaj<input name="website" tabindex="-1" autocomplete="off"></label></div>

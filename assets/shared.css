@@ -439,6 +439,8 @@ main .strip li>span,main .strip li .k{font-size:var(--t-base)!important}
 main .strip li>span{font-weight:600}
 main .strip li .k{font-weight:800}
 main .strip li small{font-size:var(--t-s)!important;font-weight:400}
+/* 10.12 właściciel: na dużych ekranach pasek USP o krok większy (22 px); poniżej 1600 px zostaje 17 px, bo się łamie */
+@media(min-width:1600px){main .strip li>span,main .strip li .k{font-size:var(--t-l)!important}}
 @media(max-width:430px){.claim{font-size:var(--t-l)!important}}
 
 /* 9.12 właściciel: plakietka „Obicie do wyboru” najeżdża na zdjęcie w Kolekcji */
@@ -451,12 +453,29 @@ main .trust .lead2{font-size:var(--t-base)!important;line-height:1.6!important}
 /* 9.12 właściciel: „dziwne podkreślenie pomarańczowe” na okrągłych miniaturach w hero */
 .hx .ctl button{box-shadow:none!important}
 .sh-card .disc{margin-right:8px}
-/* 9.12 (prosba wlasciciela): interaktywne menu jak na starej stronie; napis przewija sie w gore po najechaniu */
+
+/* 9.12 (zatwierdzone przez właściciela): formularze kontaktu bez „arkusza technicznego” (kratka, miarka, „Ark.”, numery pól); wzór: Na zamówienie. Dotyczy: główna #cform, Pytania #qform, Dla firm #bform */
+#cform .rule,#qform .rule,#bform .rule,#cform .f-head,#qform .f-head,#bform .f-head{display:none!important}
+#cform,#qform,#bform{background:none!important;box-shadow:none!important;padding:0!important}
+#cform .cells,#qform .cells,#bform .cells{background:none!important;border:0!important;gap:8px 32px!important}
+#cform .cells .c,#qform .cells .c,#bform .cells .c{background:none!important;padding:16px 0 0!important}
+#cform .cells label,#qform .cells label,#bform .cells label,#bform .cells legend{font-family:inherit!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important;margin-bottom:6px}
+#cform .cells label i,#qform .cells label i,#bform .cells label i,#bform .cells legend i{font-weight:400;opacity:.7;letter-spacing:0}
+#cform .cells input,#cform .cells textarea,#qform .cells input,#qform .cells textarea,#bform .cells input,#bform .cells textarea{font-family:inherit!important;font-size:17px!important;border-bottom:1.5px solid var(--line)!important;padding:8px 0 10px!important}
+#cform .cells .c:focus-within,#qform .cells .c:focus-within,#bform .cells .c:focus-within{box-shadow:none!important;background:none!important}
+#cform .cells .c-foot,#qform .cells .c-foot,#bform .cells .c-foot{padding:16px 0 0!important}
+/* 9.12 (prośba właściciela): interaktywne menu jak na starej stronie.
+   .roll = napis przewija się w górę, pod spodem ten sam napis (0,5 s); PL/EN i PLN/EUR bez pigułek: widać jedną wartość, po najechaniu przewija się do drugiej, klik przełącza.
+   Przyciski: po najechaniu odwracają kolory, klik lekko zmniejsza. prefers-reduced-motion: bez ruchu, tylko podkreślenie. */
 .roll{display:inline-grid;overflow:clip;vertical-align:bottom;padding-block:.08em;margin-block:-.08em}
 .roll>span{grid-area:1/1;white-space:nowrap;transition:translate .5s cubic-bezier(.2,.7,.2,1)}
 .roll>span+span{translate:0 110%}
 a:hover>.roll>span,button:hover>.roll>span,a:focus-visible>.roll>span,button:focus-visible>.roll>span{translate:0 -110%}
 a:hover>.roll>span+span,button:hover>.roll>span+span,a:focus-visible>.roll>span+span,button:focus-visible>.roll>span+span{translate:0}
+.btn{transition:background-color .3s,color .3s,scale .25s}
+.btn:active{scale:.97}
+.btn.main:hover,.btn.main:focus-visible{background:var(--navy);color:#fff}
+.btn:not(.main):hover,.btn:not(.main):focus-visible{background:var(--orange);color:var(--navy)}
 /* przełączniki bez pigułek */
 .top .cur.swap{border:0;border-radius:0;background:none;display:inline-grid;overflow:clip;min-width:0}
 .top .cur.swap button{grid-area:1/1;min-width:0;min-height:44px;padding:0 6px;background:none!important;color:var(--navy)!important;font:600 var(--t-s,14px)/1 inherit;font-family:inherit;letter-spacing:0;text-decoration:none;transition:translate .5s cubic-bezier(.2,.7,.2,1)}
@@ -483,13 +502,6 @@ a:hover>.roll>span+span,button:hover>.roll>span+span,a:focus-visible>.roll>span+
 /* 9.12 (prośba właściciela): menu zwarte, tuż przy logo; wszystkie przyciski, chipy, zakładki i pola prostokątne (kropki-wskaźniki i okrągłe sterowanie zostają do osobnej decyzji) */
 @media(min-width:960px){.top nav:not(.mmenu){margin-left:20px!important;gap:0!important}.top nav:not(.mmenu) a{padding:0 9px!important}.top .ic{margin-left:auto!important}}
 .btn,.send,.chip,.opt,.opt.box,.opt.box::before,.tab,.views button,.kat-tabs button,.sortw select,.s-hint button,.obb,.tag,.mob,.fpanel.open,.side,.s-x,.th,.bctl .th,.how,.done,input[type=file]::file-selector-button,.hx .hbtns .btn,.hx .hbtns a,.cur,.cur button{border-radius:0!important}
-/* 9.12 wlasciciel: plakietka Obicie do wyboru przy cenie na linijce mniejsza */
-#ppr .obb{font-size:15px!important;line-height:1.3!important;padding:1px 8px!important;margin-left:10px}
-/* 9.12 wlasciciel: przyciski interaktywne jak na starej stronie */
-.btn{transition:background-color .3s,color .3s,scale .25s}
-.btn:active{scale:.97}
-.btn.main:hover,.btn.main:focus-visible{background:var(--navy);color:#fff}
-.btn:not(.main):hover,.btn:not(.main):focus-visible{background:var(--orange);color:var(--navy)}
 /* 9.12 wlasciciel: gdy menu sie chowa przy przewijaniu, lepkie paski (filtry Dziennika, filtry Kolekcji, boczne kolumny, spisy tresci) przesuwaja sie do gory, bez szczeliny */
 .filters,.kside,.side,.card-col,.buycol,.toc{transition:top .35s cubic-bezier(.2,.7,.2,1)}
 .top.is-hid~main .filters{top:0!important}
@@ -502,6 +514,3 @@ a:hover>.roll>span+span,button:hover>.roll>span+span,a:focus-visible>.roll>span+
 @media(prefers-reduced-motion:reduce){.fbar{transition:none}}
 /* 9.12 wlasciciel: przelacznik W magazynie / Sprzedane, plakietki i pasek informacji tez prostokatne (bez pigulki wokol prostokata) */
 .views,.pchip,.infobar{border-radius:0!important}
-
-/* 10.12 właściciel: na dużych ekranach pasek USP o krok większy (22 px); poniżej 1600 px zostaje 17 px, bo się łamie */
-@media(min-width:1600px){main .strip li>span,main .strip li .k{font-size:var(--t-l)!important}}

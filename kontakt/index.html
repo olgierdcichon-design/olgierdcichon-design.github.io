@@ -6,13 +6,13 @@
 <meta name="description" content="Kontakt z SLOY: e-mail, telefon, magazyn i odbiór osobisty w Krakowie (ul. Przewóz 34, po umówieniu), mapa dojazdu i formularz.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=f3a6520f">
+<link rel="stylesheet" href="/assets/shared.css?v=0cb010ab">
 <style>
 /* KONTAKT — osobna strona (9.12.2026): dane + mapa + jeden formularz (te same pola i #cform co „Napisz do nas” na głównej).
    Rozmiary tekstu tylko 15/17/22 px, bez wersalików, bez Plex Mono, wszystko kwadratowe.
    MAPA: domyślnie statyczny plan dojazdu (mapa-przewoz.svg, bez zewnętrznych zapytań i cookies);
    mapa Google (iframe jak na starej stronie) ładuje się dopiero po kliknięciu, bo Google ustawia własne cookies. */
-.wrap{max-width:1920px;margin:0 auto;padding:0 var(--gut)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--gut)}
 [hidden]{display:none!important}
 .k{background:linear-gradient(transparent 58%,var(--c,var(--kno)) 58%,var(--c,var(--kno)) 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 h1 .k{font-weight:600;background-image:linear-gradient(transparent 70%,var(--c) 70%,var(--c) 96%,transparent 96%)}
@@ -86,18 +86,6 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <meta property="og:image" content="https://sloy.pl/assets/strona-glowna/photo/sofa-veranda-vico-magistretti-cassina-wlochy-1983.webp">
 <link rel="stylesheet" href="/assets/zgody/zgody.css?v=eb8c5ccb">
 <script defer src="/assets/zgody/zgody.js?v=2f6a849f" data-polityka="/polityka-prywatnosci/#cookies"></script>
-<style>
-/* 9.12 (zatwierdzone przez właściciela): formularze kontaktu bez „arkusza technicznego” (kratka, miarka, „Ark.”, numery pól); wzór: Na zamówienie. Dotyczy: główna #cform, Pytania #qform, Dla firm #bform */
-#cform .rule,#qform .rule,#bform .rule,#cform .f-head,#qform .f-head,#bform .f-head{display:none!important}
-#cform,#qform,#bform{background:none!important;box-shadow:none!important;padding:0!important}
-#cform .cells,#qform .cells,#bform .cells{background:none!important;border:0!important;gap:8px 32px!important}
-#cform .cells .c,#qform .cells .c,#bform .cells .c{background:none!important;padding:16px 0 0!important}
-#cform .cells label,#qform .cells label,#bform .cells label,#bform .cells legend{font-family:inherit!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important;margin-bottom:6px}
-#cform .cells label i,#qform .cells label i,#bform .cells label i,#bform .cells legend i{font-weight:400;opacity:.7;letter-spacing:0}
-#cform .cells input,#cform .cells textarea,#qform .cells input,#qform .cells textarea,#bform .cells input,#bform .cells textarea{font-family:inherit!important;font-size:17px!important;border-bottom:1.5px solid var(--line)!important;padding:8px 0 10px!important}
-#cform .cells .c:focus-within,#qform .cells .c:focus-within,#bform .cells .c:focus-within{box-shadow:none!important;background:none!important}
-#cform .cells .c-foot,#qform .cells .c-foot,#bform .cells .c-foot{padding:16px 0 0!important}
-</style>
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -178,6 +166,6 @@ mb.addEventListener('click',()=>{const f=document.createElement('iframe');
   $('map-box').replaceChildren(f);mb.hidden=true});
 </script>
 <script src="/assets/formularze.js?v=87920fd0"></script>
-<script src="/assets/menu.js?v=f2ba4e0a"></script>
+<script src="/assets/menu.js?v=6654cc59"></script>
 </body>
 </html>

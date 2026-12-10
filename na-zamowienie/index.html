@@ -6,7 +6,7 @@
 <meta name="description" content="Podaj markę, model, projektanta, kolor i budżet, a poszukamy. To może potrwać od kilku tygodni do kilku miesięcy. Umowa i zadatek.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=f3a6520f">
+<link rel="stylesheet" href="/assets/shared.css?v=0cb010ab">
 <style>
 /* NA ZAMÓWIENIE — wariant A „arkusz + karta zlecenia” (wybór właściciela 23.11.2026)
    Treść i pola z sloy.pl/na-zamowienie. Formularz = arkusz rysunkowy (jak formularz kontaktowy na głównej),
@@ -153,6 +153,42 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   .mbar a{flex:0 0 auto;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
   body{padding-bottom:60px}
 }
+/* 9.12.2026 (krytyka: ścisk, za dużo tekstu, kolory bez zamysłu): oddech, 4 rozmiary pisma (15/17/22/h1), bez wersalików i linijki, jeden akcent. oddech + 4 rozmiary pisma (15 / 17 / 22 / h1), bez wersalików, jeden akcent */
+.ohead{padding:64px 0 40px}.ohead p{font-size:18px;line-height:1.6}
+.steps{border:0;gap:32px;margin:8px 0 0}
+.steps li,.steps li:first-child{border:0;padding:0;font-size:17px;font-weight:600;line-height:1.4}
+.steps b{font-family:inherit;font-size:15px;letter-spacing:0;font-weight:400;opacity:.7;margin-bottom:4px}
+.steps small{font-size:15px;font-weight:400;line-height:1.5;margin-top:6px;opacity:1}
+.ogrid{gap:72px;padding:72px 0 120px}
+.rule,.f-head{display:none}
+.sheet{background:none;box-shadow:none;padding:0}
+.blk{border:0;background:none;margin:0 0 64px}
+.blk > legend{background:none;color:var(--navy);font-family:inherit;font-size:22px;font-weight:600;letter-spacing:0;text-transform:none;padding:0 0 12px;margin:0 0 8px;border-bottom:1.5px solid var(--navy)}
+.cells{gap:8px 32px}
+.c{background:none;padding:16px 0 0}
+.c > label,.c > .lb,.c > legend{font-family:inherit;font-size:15px;letter-spacing:0;text-transform:none;font-weight:600;margin-bottom:6px}
+.c label i,.c .lb i,.c legend i{font-weight:400;letter-spacing:0;opacity:.7}
+.c input[type=text],.c input[type=email],.c input[type=tel],.c textarea{font-family:inherit;font-size:17px;border-bottom:1.5px solid var(--line);padding:8px 0 10px}
+.c:focus-within{box-shadow:none;background:none}.c:focus-within input,.c:focus-within textarea{border-bottom-color:var(--navy)}
+.c.fill{display:none}
+.note{background:none;padding:12px 0 0;font-size:15px;line-height:1.6}
+.opts{gap:10px;padding:4px 0 8px}.opt{font-size:15px}.opt .dot{display:none}
+.grade{gap:12px;margin-top:16px}.gopt{border:1px solid var(--navy);padding:16px}
+.gopt .L{font-family:inherit;font-size:22px}.gopt b{font-size:17px}.gopt small{font-size:15px;line-height:1.5}
+.err{font-family:inherit;font-size:15px}
+.ticket{box-shadow:none}
+.ticket .th{font-family:inherit;font-size:15px;letter-spacing:0;text-transform:none;padding:12px 16px}
+.ticket h2{font-size:22px;padding:16px}
+.ticket dt,.ticket dd{padding:12px 16px}
+.ticket dt{font-family:inherit;font-size:15px;letter-spacing:0;text-transform:none;font-weight:400}
+.ticket dd{font-size:15px}.ticket dd .dot{display:none}
+.ticket .big{font-family:inherit;font-size:22px}
+.send-row{padding:16px}
+.send{background:var(--navy);color:#fff;font-family:inherit;font-size:17px;letter-spacing:0;text-transform:none}
+.send .ar,.send .ar::after{background:#fff;border-color:#fff}
+.send-row p,.terms{font-size:15px;line-height:1.6}
+@media(max-width:900px){.steps{gap:20px}.ogrid{gap:48px;padding:48px 0 96px}.blk{margin-bottom:48px}.cells{gap:0}}
+.mbar .s{font-family:inherit;font-size:15px}input[type=file]{font-family:inherit;font-size:15px}
 </style>
 <link rel="canonical" href="https://sloy.pl/na-zamowienie/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -196,58 +232,56 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 
 <div class="ogrid">
 <form class="sheet" id="brief" method="post" action="/wyslij.php" enctype="multipart/form-data" novalidate aria-label="Brief: czego szukasz">
-  <span class="rule t" aria-hidden="true"></span><span class="rule l" aria-hidden="true"></span>
-  <div class="f-head mono" aria-hidden="true"><span>Zamówienie indywidualne</span><span>Ark. 01</span></div>
   <div class="like" id="like" hidden></div>
 
-  <fieldset class="blk" id="brief-start" tabindex="-1"><legend>A · Przedmiot</legend>
+  <fieldset class="blk" id="brief-start" tabindex="-1"><legend>Przedmiot</legend>
     <div class="cells">
-      <fieldset class="c w"><legend>01 Kategoria</legend><div class="opts" id="o-cat"></div></fieldset>
-      <fieldset class="c w"><legend>02 Okres<i>można kilka</i></legend><div class="opts" id="o-per"></div></fieldset>
-      <p class="c"><label for="f-des">03 Projektant lub producent</label><input type="text" id="f-des" name="designer" placeholder="np. Vico Magistretti, Cassina"></p>
-      <p class="c"><label for="f-mod">04 Model</label><input type="text" id="f-mod" name="model" placeholder="np. Veranda"></p>
-      <p class="c"><label for="f-mat">05 Kolor, materiał</label><input type="text" id="f-mat" name="material" placeholder="np. zielony welur, chrom"></p>
-      <p class="c"><label for="f-dim">06 Wymiary maksymalne</label><input type="text" id="f-dim" name="dims" placeholder="np. szer. 200 cm · gł. 90 cm"></p>
+      <fieldset class="c w"><legend>Kategoria</legend><div class="opts" id="o-cat"></div></fieldset>
+      <fieldset class="c w"><legend>Okres<i>można kilka</i></legend><div class="opts" id="o-per"></div></fieldset>
+      <p class="c"><label for="f-des">Projektant lub producent</label><input type="text" id="f-des" name="designer" placeholder="np. Vico Magistretti, Cassina"></p>
+      <p class="c"><label for="f-mod">Model</label><input type="text" id="f-mod" name="model" placeholder="np. Veranda"></p>
+      <p class="c"><label for="f-mat">Kolor, materiał</label><input type="text" id="f-mat" name="material" placeholder="np. zielony welur, chrom"></p>
+      <p class="c"><label for="f-dim">Wymiary maksymalne</label><input type="text" id="f-dim" name="dims" placeholder="np. szer. 200 cm · gł. 90 cm"></p>
     </div>
   </fieldset>
 
-  <fieldset class="blk"><legend>B · Stan, jaki akceptujesz</legend>
+  <fieldset class="blk"><legend>Stan, jaki akceptujesz</legend>
     <div class="grade" id="o-grade"></div>
   </fieldset>
 
-  <fieldset class="blk"><legend>C · Budżet i termin</legend>
+  <fieldset class="blk"><legend>Budżet i termin</legend>
     <div class="cells">
-      <div class="c w"><label for="f-bud" id="l-bud">07 Budżet za przedmiot, bez transportu</label>
+      <div class="c w"><label for="f-bud" id="l-bud">Budżet za przedmiot, bez transportu</label>
         <div class="budget"><input type="range" id="f-bud-r" min="500" max="30000" step="250" value="500" class="unset" aria-labelledby="l-bud" aria-valuetext="nie podano">
           <span class="amt"><input type="number" id="f-bud" name="budget" aria-describedby="bud-n" min="500" step="50" value="" placeholder="?" inputmode="numeric"><span class="zl">zł</span></span></div>
         <div class="opts"><label class="opt box"><input type="checkbox" id="f-plus" name="plus20">Mogę dołożyć do 20%, jeśli egzemplarz będzie wyjątkowy</label></div><p class="note" id="bud-n" style="padding:10px 0 0">Budżet ma pokryć przedmiot i&nbsp;pracę przy szukaniu. Jeśli kwota jest za niska, od&nbsp;razu to powiemy.</p></div>
-      <fieldset class="c w"><legend>08 Na kiedy</legend><div class="opts" id="o-when"></div></fieldset>
-      <p class="c w"><label for="f-zip">09 Kod pocztowy dostawy<i>opcjonalnie</i></label><input type="text" id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="np. 30-716" aria-describedby="e-zip"><span class="err" id="e-zip" hidden>Wpisz kod w formacie 00-000.</span></p>    </div>
+      <fieldset class="c w"><legend>Na kiedy</legend><div class="opts" id="o-when"></div></fieldset>
+      <p class="c w"><label for="f-zip">Kod pocztowy dostawy<i>opcjonalnie</i></label><input type="text" id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="np. 30-716" aria-describedby="e-zip"><span class="err" id="e-zip" hidden>Wpisz kod w formacie 00-000.</span></p>    </div>
   </fieldset>
 
   <!-- wzory obowiązkowe (decyzja właściciela 23.11.2026): bez wzoru nie wiemy, czego szukać — wystarczy jeden link ALBO jeden plik -->
-  <fieldset class="blk" id="blk-wz" aria-describedby="wz-req e-wz"><legend>D · Wzory · wymagane</legend>
+  <fieldset class="blk" id="blk-wz" aria-describedby="wz-req e-wz"><legend>Wzory (wymagane)</legend>
     <p class="note" id="wz-req">Dodaj co najmniej jeden wzór: link <b>albo</b> zdjęcie. Może to być zdjęcie z&nbsp;katalogu, aukcji, Pinteresta albo Twojego wnętrza.</p>
     <p class="note err" id="e-wz" role="alert" hidden>Dodaj co najmniej jeden link albo plik ze wzorem.</p>
     <div class="cells">
-      <p class="c w"><label for="f-links">10 Linki do wzorów<i>każdy w nowej linii</i></label><textarea id="f-links" name="links" rows="3" placeholder="https://…" aria-describedby="wz-req"></textarea></p>
-      <p class="c w"><label for="f-files">11 Zdjęcia wnętrza lub wzorów<i>JPG, PNG, PDF, do 10 plików, 8 MB każdy, 15 MB łącznie</i></label><input type="file" id="f-files" name="files" multiple accept=".jpg,.jpeg,.png,.pdf" aria-describedby="wz-req e-files"><span class="err" id="e-files" hidden>Możesz dodać najwyżej 10 plików.</span></p>
-      <p class="c w"><label for="f-no">12 Czego na pewno nie chcesz</label><input type="text" id="f-no" name="avoid" placeholder="np. bez skóry, nie ciemne drewno"></p>
+      <p class="c w"><label for="f-links">Linki do wzorów<i>każdy w nowej linii</i></label><textarea id="f-links" name="links" rows="3" placeholder="https://…" aria-describedby="wz-req"></textarea></p>
+      <p class="c w"><label for="f-files">Zdjęcia wnętrza lub wzorów<i>JPG, PNG, PDF, do 10 plików, 8 MB każdy, 15 MB łącznie</i></label><input type="file" id="f-files" name="files" multiple accept=".jpg,.jpeg,.png,.pdf" aria-describedby="wz-req e-files"><span class="err" id="e-files" hidden>Możesz dodać najwyżej 10 plików.</span></p>
+      <p class="c w"><label for="f-no">Czego na pewno nie chcesz</label><input type="text" id="f-no" name="avoid" placeholder="np. bez skóry, nie ciemne drewno"></p>
     </div>
   </fieldset>
 
-  <fieldset class="blk"><legend>E · Czego potrzebujesz</legend>
+  <fieldset class="blk"><legend>Czego potrzebujesz</legend>
     <div class="cells"><div class="c w"><div class="opts" id="o-serv"></div></div></div>
     <p class="note">Tapicerkę i&nbsp;dowóz robimy tylko w&nbsp;ramach tego zamówienia, dla przedmiotu kupionego w&nbsp;SLOY. Nie odnawiamy ani nie obijamy mebli klientów. Przegląd elektryczny lamp jest zawsze w&nbsp;cenie.</p>
   </fieldset>
 
-  <fieldset class="blk"><legend>F · Kontakt</legend>
+  <fieldset class="blk"><legend>Kontakt</legend>
     <div class="cells">
-      <p class="c"><label for="f-name">13 Imię</label><input type="text" id="f-name" name="name" autocomplete="given-name"></p>
-      <p class="c"><label for="f-mail">14 E-mail<i>wymagane</i></label><input type="email" id="f-mail" name="email" autocomplete="email" required aria-describedby="e-mail"><span class="err" id="e-mail" hidden>Wpisz adres e-mail, na który odpowiemy.</span></p>
-      <p class="c"><label for="f-tel">15 Telefon<i>opcjonalnie</i></label><input type="tel" id="f-tel" name="phone" autocomplete="tel"></p>
+      <p class="c"><label for="f-name">Imię</label><input type="text" id="f-name" name="name" autocomplete="given-name"></p>
+      <p class="c"><label for="f-mail">E-mail<i>wymagane</i></label><input type="email" id="f-mail" name="email" autocomplete="email" required aria-describedby="e-mail"><span class="err" id="e-mail" hidden>Wpisz adres e-mail, na który odpowiemy.</span></p>
+      <p class="c"><label for="f-tel">Telefon<i>opcjonalnie</i></label><input type="tel" id="f-tel" name="phone" autocomplete="tel"></p>
       <!-- firma: brief z „Dla firm” (?firma=1) trafia tu; faktura VAT marża -->
-      <p class="c"><label for="f-co">16 Firma i&nbsp;NIP<i>opcjonalnie, do faktury</i></label><input type="text" id="f-co" name="company" autocomplete="organization"></p>
+      <p class="c"><label for="f-co">Firma i&nbsp;NIP<i>opcjonalnie, do faktury</i></label><input type="text" id="f-co" name="company" autocomplete="organization"></p>
       <div class="c w" id="c-acc"><div class="opts"><label class="opt box"><input type="checkbox" id="f-acc" name="accept" required aria-describedby="e-acc">Akceptuję warunki zamówień indywidualnych: umowa i&nbsp;zadatek; koszty dodatkowe (podatki, transport) ponosi klient</label></div>
         <span class="err" id="e-acc" hidden>Zaznacz akceptację warunków, żeby wysłać brief.</span></div>
     </div>
@@ -289,8 +323,8 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
     <span class="mono">ul.&nbsp;Przewóz 34 (wjazd od ul.&nbsp;Myśliwskiej), Kraków · wizyty po umówieniu · prowadź z pinezki, nie z adresu: Mapy Google ↗</span></a></div>
 </div><nav class="wrap flegal" aria-label="Dokumenty"><a href="/regulamin/">Regulamin</a><a href="/polityka-prywatnosci/">Polityka prywatności i&nbsp;cookies</a><a href="/zwroty/">Odstąpienie i&nbsp;reklamacje</a><button type="button" class="zgody-otworz" data-cookie-settings>Ustawienia cookies</button></nav></footer>
 
-<script src="/assets/data-glowna.js?v=ad3aec77"></script>
-<script src="/assets/lots.js?v=0d20887f"></script>
+<script src="/assets/data-glowna.js?v=4f2a50c7"></script>
+<script src="/assets/lots.js?v=548a1d14"></script>
 <script src="/assets/shared.js?v=bc7a8d63"></script>
 <script>
 const {KV}=SLOY,$=id=>document.getElementById(id),F=$('brief');

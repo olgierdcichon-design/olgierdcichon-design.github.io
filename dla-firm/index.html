@@ -6,7 +6,7 @@
 <meta name="description" content="Meble, oświetlenie i dodatki do projektów, biur i lokali. Współpraca z architektami, firmami i HoReCa, wypożyczenia na wystawy, filmy i sesje.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=f3a6520f">
+<link rel="stylesheet" href="/assets/shared.css?v=0cb010ab">
 <style>
 /* DLA FIRM — wariant A „dwie grupy + arkusz” (wybór właściciela 23.11.2026)
    Teksty z sloy.pl/dla-firm. Siedem kafli dzielimy na dwie grupy: Wyposażamy (kupujący) i Współpracujemy (partnerzy).
@@ -176,19 +176,19 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
     <span class="rule t" aria-hidden="true"></span><span class="rule l" aria-hidden="true"></span>
     <div class="f-head mono" aria-hidden="true"><span>Zapytanie dla firm</span><span>Ark. 01</span></div>
     <div class="cells" id="cells">
-      <fieldset class="c w" id="c-type"><legend>01 Rodzaj<i>wymagane</i></legend><div class="opts" id="o-type" aria-describedby="e-type"></div>
+      <fieldset class="c w" id="c-type"><legend>Rodzaj<i>wymagane</i></legend><div class="opts" id="o-type" aria-describedby="e-type"></div>
         <span class="err" id="e-type" hidden>Wybierz rodzaj współpracy.</span></fieldset>
       <p class="barter c w" id="barter" hidden>Współpracę reklamową prowadzimy na zasadzie barteru, bez wynagrodzenia finansowego. Współpracujemy tylko z&nbsp;twórcami, którzy wyznają takie same wartości, tworzą treści związane z&nbsp;charakterem naszego sklepu i&nbsp;działają etycznie.</p>
-      <p class="c"><label for="f-co">02 Firma</label><input type="text" id="f-co" name="company" autocomplete="organization"></p>
-      <p class="c"><label for="f-name">03 Imię i nazwisko</label><input type="text" id="f-name" name="name" autocomplete="name"></p>
-      <p class="c"><label for="f-mail">04 E-mail<i>wymagane</i></label><input type="email" id="f-mail" name="email" autocomplete="email" required aria-describedby="e-mail"><span class="err" id="e-mail" hidden>Wpisz adres e-mail, na który odpowiemy.</span></p>
-      <p class="c"><label for="f-tel">05 Telefon<i>opcjonalnie</i></label><input type="tel" id="f-tel" name="phone" autocomplete="tel"></p>
+      <p class="c"><label for="f-co">Firma</label><input type="text" id="f-co" name="company" autocomplete="organization"></p>
+      <p class="c"><label for="f-name">Imię i nazwisko</label><input type="text" id="f-name" name="name" autocomplete="name"></p>
+      <p class="c"><label for="f-mail">E-mail<i>wymagane</i></label><input type="email" id="f-mail" name="email" autocomplete="email" required aria-describedby="e-mail"><span class="err" id="e-mail" hidden>Wpisz adres e-mail, na który odpowiemy.</span></p>
+      <p class="c"><label for="f-tel">Telefon<i>opcjonalnie</i></label><input type="tel" id="f-tel" name="phone" autocomplete="tel"></p>
       <!-- budżet tylko tam, gdzie ma sens (wyposażenie, wypożyczenie); media, sztuka i reklama go nie dostają -->
-      <div class="c" id="c-bud"><label for="f-bud">06 Budżet netto<i>opcjonalnie</i></label>
+      <div class="c" id="c-bud"><label for="f-bud">Budżet netto<i>opcjonalnie</i></label>
         <span class="amt"><input type="number" id="f-bud" name="budget" min="0" step="100" inputmode="numeric" placeholder="np. 20000"><span class="zl">zł</span></span>
         <div class="opts"><label class="opt box"><input type="checkbox" id="f-nobud" name="nobudget">Jeszcze nie wiem</label></div></div>
-      <p class="c" id="c-when"><label for="f-when">07 Na kiedy<i>opcjonalnie</i></label><input type="text" id="f-when" name="when" placeholder="np. marzec 2027"></p>
-      <p class="c w"><label for="f-scope">08 Zakres</label><textarea id="f-scope" name="scope" rows="5"></textarea></p>
+      <p class="c" id="c-when"><label for="f-when">Na kiedy<i>opcjonalnie</i></label><input type="text" id="f-when" name="when" placeholder="np. marzec 2027"></p>
+      <p class="c w"><label for="f-scope">Zakres</label><textarea id="f-scope" name="scope" rows="5"></textarea></p>
       <div class="c w c-foot"><p class="rodo">Dane wykorzystamy tylko do odpowiedzi na to zapytanie. <a href="/polityka-prywatnosci/">Polityka prywatności</a></p><button class="send" type="submit"><span class="tx">Wyślij zapytanie</span><span class="ar" aria-hidden="true"></span></button></div>
     </div>
     <div class="hp" aria-hidden="true"><label>Nie wypełniaj<input name="website" tabindex="-1" autocomplete="off"></label></div>
