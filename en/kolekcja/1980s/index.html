@@ -6,7 +6,7 @@
 <meta name="description" content="The 1980s in the original: Cassina Veranda sofas, Italian Lumina lamps, postmodernism and Herlitz plastic. Shipped from Kraków.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=64763505">
+<link rel="stylesheet" href="/assets/shared.css?v=d87ab9fa">
 <style>
 /* STRONA KOLEKCJI — wariant A „linijka jako filtr” (wybór właściciela 23.11.2026)
    Linijka dekad z głównej (sekcja 01) w niskiej wersji = filtr dekad; pod nią kategorie, dostawa, sortowanie;
@@ -182,7 +182,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SLOY", "item": "https://sloy.pl/en/"}, {"@type": "ListItem", "position": 2, "name": "Collection", "item": "https://sloy.pl/en/kolekcja/"}, {"@type": "ListItem", "position": 3, "name": "1980s design", "item": "https://sloy.pl/en/kolekcja/1980s/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does 1980s count as vintage?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For us vintage means more than 20 years old, and the 1980s passed that mark a long time ago."}}, {"@type": "Question", "name": "Are the pieces originals?", "acceptedAnswer": {"@type": "Answer", "text": "We try to establish this for every piece. Where authorship is uncertain, we write “attributed to”, and a replica is described as a replica."}}, {"@type": "Question", "name": "Are the colours in the photos true to life?", "acceptedAnswer": {"@type": "Answer", "text": "We aim to get as close as we can, but cameras, daylight and phone screens can shift a shade. The bold colours of the 1980s may look a little different in person."}}, {"@type": "Question", "name": "Do you ship abroad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, to European Union countries, with transport quoted separately. Outside the EU we ship only through the Pamono platform."}}]}</script>
 <link rel="stylesheet" href="/assets/zgody/zgody.css?v=bd3f0815">
-<script defer src="/assets/zgody/zgody.js?v=2f6a849f" data-polityka="/en/polityka-prywatnosci/#cookies"></script>
+<script defer src="/assets/zgody/zgody.js?v=2f528080" data-polityka="/en/polityka-prywatnosci/#cookies"></script>
 </head>
 <body>
 <a class="skip" href="#lista">Skip to the objects</a>
@@ -284,9 +284,10 @@ DECS.forEach(d=>{const b=document.createElement('button');b.type='button';b.clas
   b.onclick=()=>{if(b.dataset.go){location.href=b.dataset.go;return}if(b.getAttribute('aria-disabled')==='true')return;S.dec=S.dec===d?null:d;S.shown=PAGE;render()};segs.appendChild(b)});
 // kategorie i dostawa
 const chip=(txt,on)=>`<button type="button" class="chip" aria-pressed="${on}">${txt}<span class="x" aria-hidden="true">×</span></button>`; /* 3.12 właściciel: wybrany filtr z „×”, jak styl */
+function szare(){if(!/(design-|wloski-design|scandinavian-design|italian-design|polish-design|german-design)/.test(location.pathname))return;[...$('gcat').querySelectorAll('.chip')].forEach((b,i)=>{const ob=b.id==='gob';if(b.getAttribute('aria-pressed')==='true'||ALL.some(x=>x.sold===(S.v==='sold')&&(ob?!!x.obicie:x.cat===CATS[i])))return;b.disabled=true;b.setAttribute('aria-disabled','true');b.title=document.documentElement.lang.startsWith('en')?'None in this style':'Brak w tym stylu';b.querySelector('.x').remove()})}
 function groups(){
   $('gcat').innerHTML='<legend>Category</legend>'+CATS.map(c=>chip(cn(c),S.cat===slug(c))).join('');
-  [...$('gcat').querySelectorAll('.chip')].forEach((b,i)=>b.onclick=()=>{const v=slug(CATS[i]);S.cat=S.cat===v?null:v;S.shown=PAGE;render();refocus('gcat',i)});if(ALL.some(i=>i.obicie&&!i.sold)){$('gcat').insertAdjacentHTML('beforeend',chip('Your upholstery',S.ob).replace('class="chip"','class="chip" id="gob"'));$('gob').onclick=()=>{S.ob=!S.ob;S.shown=PAGE;render();$('gob').focus()}}}
+  [...$('gcat').querySelectorAll('.chip')].forEach((b,i)=>b.onclick=()=>{const v=slug(CATS[i]);S.cat=S.cat===v?null:v;S.shown=PAGE;render();refocus('gcat',i)});if(/(design-|wloski-design|scandinavian-design|italian-design|polish-design|german-design)/.test(location.pathname)||ALL.some(i=>i.obicie&&!i.sold)){$('gcat').insertAdjacentHTML('beforeend',chip('Your upholstery',S.ob).replace('class="chip"','class="chip" id="gob"'));$('gob').onclick=()=>{S.ob=!S.ob;S.shown=PAGE;render();$('gob').focus()}}szare()}
 /* Dostawa (23.11.2026): bez filtra i bez „Transport: …” na kartach — na liście wybiera się oczami (przedmiot, dekada, cena);
    pełna informacja o dostawie jest na stronie produktu, przy cenie i „Kupuję”. Jeśli wróci, to jako jeden przełącznik „Wyślemy paczką”. */
 // przyciski grup są rysowane od nowa — fokus wraca na ten sam przycisk (klawiatura nie gubi miejsca)
@@ -353,6 +354,6 @@ addEventListener('keydown',e=>{if(!panel.classList.contains('open'))return;if(e.
 matchMedia('(min-width:901px)').addEventListener('change',e=>{if(!e.matches||!panel.classList.contains('open'))return;closeP();$('gcat').querySelector('.chip').focus()});
 render();
 </script>
-<script src="/assets/en/menu.js?v=21dcdcd7"></script>
+<script src="/assets/en/menu.js?v=a88b0bed"></script>
 </body>
 </html>

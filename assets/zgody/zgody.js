@@ -20,13 +20,14 @@
   // Urządzenia właściciela: raz otworzyć sloy.pl/?ja=1 (cofnięcie: ?ja=0). Na takim urządzeniu
   // GA4 i Clarity w ogóle się nie ładują, więc wizyty nie trafiają do danych, niezależnie od sieci i IP.
   var JA = 'sloy-ja';
+  var wlasne = false;
   try {
     var ja = new URLSearchParams(location.search).get('ja');
     // komunikat tylko przy pierwszym oznaczeniu; ?ja= znika z adresu, żeby nie wracał z historii przeglądarki
     if (ja === '1' && localStorage.getItem(JA) !== '1') { localStorage.setItem(JA, '1'); alert('SLOY: to urządzenie jest oznaczone jako własne. Analityka się na nim nie włącza.'); }
     if (ja === '0' && localStorage.getItem(JA) === '1') { localStorage.removeItem(JA); alert('SLOY: znacznik usunięty. Analityka działa normalnie.'); }
     if (ja !== null && history.replaceState) { var u = new URL(location.href); u.searchParams.delete('ja'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
-    if (localStorage.getItem(JA) === '1') return;
+    if (localStorage.getItem(JA) === '1') { cfg.hosty = []; wlasne = true; } // 10.12: link w stopce ma działać też tu
   } catch (e) {}
 
   var en = /^en/i.test(document.documentElement.lang || '');
@@ -211,6 +212,7 @@
   });
 
   function start() {
+    if (wlasne) return;
     var r = odczyt();
     if (!r) { usunCookies(); pokaz(false); }
     else if (r.zgoda) zaladuj();

@@ -592,3 +592,11 @@ header .ic button[aria-label="Basket"]{display:none!important}
   body .tbl .it .lbl .nm{white-space:normal;flex:0 0 auto}
   body .tbl .it .lbl .r2{margin-top:auto}
 }
+/* 10.12: Kolekcja - chipy „Styl” pokazują się razem z kategoriami, bez przeskoku przy wczytaniu */
+#gcat:not(:has(.chip :not(input):not(:empty)))~.kstyl{visibility:hidden}
+/* 10.12 wlasciciel: strzalki stron jak przy linijce na glownej */
+.pg-b{border-width:1.5px!important;font-size:24px!important;line-height:1;position:relative}
+.pg-b::after{content:"";position:absolute;right:-2px;top:1px;width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.pg-b:disabled::after{display:none}
+/* 10.12 wlasciciel „Tak, szare”: kategoria bez przedmiotow na stronie stylu */
+#gcat .chip:disabled,#gcat .chip:disabled:hover{color:#9aa0ab!important;border-color:#c9ccd2!important;background:#fff!important;text-decoration:none!important;cursor:not-allowed!important;opacity:1!important}
