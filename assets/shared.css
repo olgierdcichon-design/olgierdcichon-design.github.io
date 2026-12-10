@@ -577,3 +577,5 @@ header .ic button[aria-label="Basket"]{display:none!important}
 .ohead>p{max-width:60em!important}
 /* 10.12 wlasciciel: pasek zaufania bez apli i bez wytluszczen */
 .strip .k{background:none!important;font-weight:inherit!important}.strip .k::before,.strip .k::after{display:none!important}
+/* 10.12 wlasciciel: pusty pasek postepu pod metryczka niewidoczny */
+.infobar .track{background:transparent!important}
