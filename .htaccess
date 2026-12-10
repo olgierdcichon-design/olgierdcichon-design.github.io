@@ -349,6 +349,13 @@ RewriteRule ^en/lot/l\-shaped\-beige\-plastic\-vinyl\-record\-organiser\-with\-t
 RewriteRule ^en/lot/red\-plattofix\-lp\-holder\-with\-wooden\-rails\-and\-red\-plastic\-coated\-wire\-akc\-194/?$ %{ENV:BASE}/en/lot/red-plattofix-lp-rack-with-wooden-rails-and-red-plastic-coated-wire-akc-194/ [R=301,L,NE,NC]
 RewriteRule ^en/lot/rectangular\-vintage\-tray\-with\-kittens\-ser\-284/?$ %{ENV:BASE}/en/lot/four-kittens-in-hay-on-a-rectangular-tray-with-a-photographic-print-ser-284/ [R=301,L,NE,NC]
 RewriteRule ^lot/szesc\-miedzianych\-podstawek\-z\-obliczem\-pokoju\-picassa\-spoldzielnia\-ser\-202/?$ %{ENV:BASE}/lot/szesc-miedzianych-podkladek-pod-szklanki-z-obliczem-pokoju-picassa-ser-202/ [R=301,L,NE,NC]
+# 10.12b nowe tytuły kart (żelkowe misie): stare adresy -> nowe
+RewriteRule ^en/lot/green\-plastic\-teddy\-bear\-money\-box\-with\-key\-akc\-198/?$ %{ENV:BASE}/en/lot/green-plastic-gummy-bear-money-box-with-key-akc-198/ [R=301,L,NE,NC]
+RewriteRule ^en/lot/orange\-plastic\-teddy\-bear\-money\-box\-with\-key\-akc\-200/?$ %{ENV:BASE}/en/lot/orange-plastic-gummy-bear-money-box-with-key-akc-200/ [R=301,L,NE,NC]
+RewriteRule ^lot/czerwony\-plastikowy\-mis\-skarbonka\-z\-kluczykiem\-akc\-199/?$ %{ENV:BASE}/lot/czerwona-plastikowa-skarbonka-w-ksztalcie-zelkowego-misia-z-kluczykiem-akc-199/ [R=301,L,NE,NC]
+RewriteRule ^lot/zielona\-plastikowa\-skarbonka\-w\-ksztalcie\-misia\-z\-kluczykiem\-akc\-198/?$ %{ENV:BASE}/lot/zielona-plastikowa-skarbonka-w-ksztalcie-zelkowego-misia-z-kluczykiem-akc-198/ [R=301,L,NE,NC]
+RewriteRule ^en/lot/red\-plastic\-teddy\-bear\-coin\-bank\-with\-key\-akc\-199/?$ %{ENV:BASE}/en/lot/red-plastic-gummy-bear-coin-bank-with-key-akc-199/ [R=301,L,NE,NC]
+RewriteRule ^lot/pomaranczowa\-plastikowa\-skarbonka\-w\-ksztalcie\-misia\-z\-kluczykiem\-akc\-200/?$ %{ENV:BASE}/lot/pomaranczowa-plastikowa-skarbonka-w-ksztalcie-zelkowego-misia-z-akc-200/ [R=301,L,NE,NC]
 
 # jeden adres: https://sloy.pl (po starych adresach, żeby nie było dwóch skoków; staging na innej domenie bez zmian)
 RewriteCond %{HTTP_HOST} ^(www\.)?sloy\.pl$ [NC]
