@@ -344,9 +344,9 @@ $('morebtn').onclick=()=>{const first=S.shown;S.shown+=PAGE;render();const li=$(
 
 // telefon: panel filtrów od dołu (Esc zamyka, fokus wraca na „Filtry”)
 const panel=$('fpanel'),fo=$('fopen');let scrim=null;
-function openP(){panel.classList.add('open');fo.setAttribute('aria-expanded','true');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
+function openP(){panel.classList.add('open');panel.parentElement.classList.add('is-open');fo.setAttribute('aria-expanded','true');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
   scrim=document.createElement('div');scrim.className='scrim';scrim.onclick=closeP;document.body.appendChild(scrim);$('fclose').focus()}
-function closeP(){panel.classList.remove('open');fo.setAttribute('aria-expanded','false');panel.setAttribute('role','group');panel.removeAttribute('aria-modal');scrim&&scrim.remove();scrim=null;fo.focus()}
+function closeP(){panel.classList.remove('open');panel.parentElement.classList.remove('is-open');fo.setAttribute('aria-expanded','false');panel.setAttribute('role','group');panel.removeAttribute('aria-modal');scrim&&scrim.remove();scrim=null;fo.focus()}
 fo.onclick=openP;$('fclose').onclick=closeP;$('fshow').onclick=()=>{closeP();$('lista').focus()};
 addEventListener('keydown',e=>{if(!panel.classList.contains('open'))return;if(e.key==='Escape')return closeP();if(e.key!=='Tab')return;const f=panel.querySelectorAll('button'),a=f[0],z=f[f.length-1],d=document.activeElement;if(!panel.contains(d)||(e.shiftKey?d===a:d===z)){e.preventDefault();(e.shiftKey?z:a).focus()}});
 matchMedia('(min-width:901px)').addEventListener('change',e=>{if(!e.matches||!panel.classList.contains('open'))return;closeP();$('gcat').querySelector('.chip').focus()});

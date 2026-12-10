@@ -495,6 +495,11 @@ a:hover>.roll>span+span,button:hover>.roll>span+span,a:focus-visible>.roll>span+
 .top.is-hid~main .filters{top:0!important}
 .top.is-hid~main :is(.kside,.side,.card-col,.buycol,.toc){top:24px!important}
 @media(prefers-reduced-motion:reduce){.filters,.kside,.side,.card-col,.buycol,.toc{transition:none}}
+/* 10.12 wlasciciel: pasek filtrow Kolekcji (.fbar) przykleja sie pod menu i jezdzi razem z nim, jak filtry Dziennika */
+.fbar{position:sticky;top:72px;z-index:20;background:#fff;border-bottom:1px solid var(--line);transition:top .35s cubic-bezier(.2,.7,.2,1)}
+.top.is-hid~main .fbar{top:0!important}
+.fbar.is-open{position:static}/* panel filtrow na telefonie (fixed) musi byc nad przyciemnieniem */
+@media(prefers-reduced-motion:reduce){.fbar{transition:none}}
 /* 9.12 wlasciciel: przelacznik W magazynie / Sprzedane, plakietki i pasek informacji tez prostokatne (bez pigulki wokol prostokata) */
 .views,.pchip,.infobar{border-radius:0!important}
 
