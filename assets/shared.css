@@ -600,3 +600,90 @@ header .ic button[aria-label="Basket"]{display:none!important}
 .pg-b:disabled::after{display:none}
 /* 10.12 wlasciciel „Tak, szare”: kategoria bez przedmiotow na stronie stylu */
 #gcat .chip:disabled,#gcat .chip:disabled:hover{color:#9aa0ab!important;border-color:#c9ccd2!important;background:#fff!important;text-decoration:none!important;cursor:not-allowed!important;opacity:1!important}
+/* paczka2 10.12: marginesy telefon i tablet, podwojne linie */
+/* Marginesy i układ na telefonie (audyt 10.12). Wkleić na KOŃCU CSS (po stylach stron). */
+@media (max-width:600px){
+  /* 1. rytm pionowy: 56 px jak w brand booku (było 72-80, luki do 170 px) */
+  body section.time{padding-top:56px}
+  body section.table-sec,body section.trust,body section.journal{padding-top:56px;padding-bottom:56px}
+  body section.contact{padding-bottom:56px}
+  body section.order{margin-top:56px}
+
+  /* 2. Dostawa: tytuł cennika w jednej linii z marginesem (był słowo pod słowem) */
+  body table.tbl caption{display:block;width:100%;padding:12px 14px 0}
+
+  /* 3. tabele mieszczą się w ekranie (były ucięte z prawej) */
+  body .doc .tscroll table,body .txt .tw table{min-width:0!important;width:100%}
+  body .doc .tscroll :is(th,td),body .txt .tw :is(th,td){padding:8px 6px!important;font-size:13px!important;overflow-wrap:break-word!important;hyphens:auto}
+  /* 3b. polityka: tabele 3-4 kolumnowe jako karty */
+  body .doc .tscroll table:has(th:nth-child(3)) thead{display:none}
+  body .doc .tscroll table:has(th:nth-child(3)),
+  body .doc .tscroll table:has(th:nth-child(3)) :is(tbody,tr,td){display:block;width:100%;border:0}
+  body .doc .tscroll table:has(th:nth-child(3)) tr{border:1px solid var(--navy);margin-bottom:8px;padding:4px 6px}
+  body .doc .tscroll table:has(th:nth-child(3)) td{font-size:14px}
+  body .doc .tscroll table:has(th:nth-child(3)) td:first-child{font-weight:600}
+  body .doc .tscroll table:has(th:nth-child(3)) td:nth-child(n+2)::before{display:block;font-size:12px;font-weight:600;opacity:1}
+  html[lang=pl] body .doc table:has(th:nth-child(3):last-child) td:nth-child(2)::before{content:"Podstawa prawna"}
+  html[lang=pl] body .doc table:has(th:nth-child(3):last-child) td:nth-child(3)::before{content:"Okres przechowywania"}
+  html[lang=en] body .doc table:has(th:nth-child(3):last-child) td:nth-child(2)::before{content:"Legal basis"}
+  html[lang=en] body .doc table:has(th:nth-child(3):last-child) td:nth-child(3)::before{content:"Storage period"}
+  html[lang=pl] body .doc table:has(th:nth-child(4)) td:nth-child(2)::before{content:"Cel"}
+  html[lang=pl] body .doc table:has(th:nth-child(4)) td:nth-child(3)::before{content:"Przykłady"}
+  html[lang=pl] body .doc table:has(th:nth-child(4)) td:nth-child(4)::before{content:"Zgoda wymagana?"}
+  html[lang=en] body .doc table:has(th:nth-child(4)) td:nth-child(2)::before{content:"Purpose"}
+  html[lang=en] body .doc table:has(th:nth-child(4)) td:nth-child(3)::before{content:"Examples"}
+  html[lang=en] body .doc table:has(th:nth-child(4)) td:nth-child(4)::before{content:"Consent required?"}
+
+  /* 4. karta: kafle USP bez łamania słów w środku */
+  html body ul.usp{gap:6px!important}
+  html body ul.usp li{padding:12px 3px!important}
+  html body ul.usp li b{font-size:clamp(11px,3.3vw,15px)!important;overflow-wrap:break-word;hyphens:manual;letter-spacing:-.01em}
+}
+@media (max-width:340px){
+  /* najmniejsze telefony (320 px) */
+  body .txt .tw :is(th,td),body .doc .tscroll :is(th,td){padding:6px 4px!important;font-size:12px!important}
+  html body ul.usp li b{font-size:10.5px!important}
+  body #hnm{font-size:27px}
+}
+/* Tablet 600-960: marginesy i puste pola (audyt 10.12). Dokleić na końcu assets/shared.css. */
+
+/* 1. Dziennik: tekst na całą szerokość zamiast wąskiej kolumny (100% - 366px) */
+@media (min-width:701px) and (max-width:960px){
+  html body .body>.txt{--tw:100%}
+  html body .body>.txt>blockquote,html body .body>.txt>.tw,html body .body>.txt>.faq,html body .body>.txt>details{display:flow-root}
+}
+
+/* 2. Dostawa: od 600 px zwykła tabela, karty tylko na telefonie */
+@media (min-width:600px) and (max-width:900px){
+  html body .tbl{display:table}
+  html body .tbl caption{display:table-caption;width:auto}
+  html body .tbl thead{display:table-header-group}
+  html body .tbl tbody{display:table-row-group;width:auto}
+  html body .tbl tr{display:table-row;width:auto;border:0}
+  html body .tbl th,html body .tbl td{display:table-cell;width:auto;border:1px solid var(--navy)}
+  html body .tbl td[data-l]::before{content:none}
+  html body .tbl td.n{white-space:normal}
+}
+
+/* 3. Nasza opowieść: katalog w rozkładówce, nic nie ucięte z prawej */
+@media (min-width:600px) and (max-width:899px){
+  html body .book{padding:18px;margin-right:0;border-right:1px solid var(--line)}
+  html body .pages{gap:0}
+  html body .pages li{flex:0 0 50%}
+  html body .pages li.blank{display:list-item}
+}
+
+/* 4. Stopka: dwie kolumny zamiast jednej wysokiej */
+@media (min-width:600px) and (max-width:960px){
+  html body footer .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}
+}
+
+/* 5. Dziennik 961-1180: karta faktów nie wychodzi poza prawy margines */
+@media (min-width:961px) and (max-width:1180px){
+  html body .side{grid-template-columns:minmax(0,1fr)}
+  html body .side>*{min-width:0}
+  html body .side .facts div{grid-template-columns:7em minmax(0,1fr)}
+}
+article:has(section.tldr)>header.head{border-bottom:0!important}
+.tscroll+h2{border-top:0!important;padding-top:0!important}
+.tbl tbody tr:last-child td{border-bottom:0!important}

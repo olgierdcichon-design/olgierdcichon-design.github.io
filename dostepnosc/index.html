@@ -6,7 +6,7 @@
 <meta name="description" content="Deklaracja dostępności sloy.pl: stan zgodności z WCAG 2.1 AA, znane ograniczenia, sposób oceny i kontakt w sprawie dostępności.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=d87ab9fa">
+<link rel="stylesheet" href="/assets/shared.css?v=5cef2ae2">
 <style>
 /* STRONY PRAWNE — treść 1:1 z sloy.pl (pobrane 26.11.2026), poprawione tylko literówki i formatowanie.
    Uwagi do treści: prawne-braki.md. Szablon: dostawa-i-zwroty.html. */
@@ -24,7 +24,7 @@
 .toc a:hover,.toc a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .doc{min-width:0;overflow-wrap:anywhere;max-width:46em;font-size:16px;line-height:1.6}
 .doc h2{font-weight:300;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;line-height:1.15;margin:44px 0 14px;padding-top:18px;border-top:1.5px solid var(--navy);scroll-margin-top:90px}
-.doc h2:first-child{margin-top:0}
+.doc h2:first-child{margin-top:0;border-top:0;padding-top:0}
 .doc h3{font-weight:600;font-size:19px;line-height:1.3;margin:26px 0 10px;scroll-margin-top:90px}
 .doc p,.doc ul,.doc .tscroll{margin:0 0 12px}
 .doc ul{padding-left:1.3em}.doc li{margin:4px 0}
@@ -89,14 +89,14 @@ footer a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 <h2 id="stan-zgodnosci">Stan zgodności</h2>
 <p>Strona sloy.pl jest <strong>częściowo zgodna</strong> ze standardem WCAG&nbsp;2.1 na poziomie AA. Niezgodności opisujemy niżej.</p>
 <h2 id="co-dziala">Co działa</h2>
-<ul><li>Całą stronę można obsłużyć samą klawiaturą; zaznaczony element jest wyraźnie obrysowany.</li><li>Zdjęcia przedmiotów mają opisy alternatywne po polsku i&nbsp;angielsku.</li><li>Kontrast tekstu z&nbsp;tłem przekracza 4,5:1.</li><li>Strona działa po powiększeniu do 400% bez przewijania w&nbsp;poziomie, także na telefonie.</li><li>Pola formularzy mają etykiety, a&nbsp;błędy są opisane tekstem.</li><li>Przy ustawieniu „Ogranicz ruch” animacje się wyłączają, a&nbsp;karuzelę na stronie głównej można zatrzymać.</li><li>Suwak „rysunek → zdjęcie” na kartach przedmiotów działa strzałkami i&nbsp;ma opis tekstowy.</li></ul>
+<ul><li>Całą stronę można obsłużyć samą klawiaturą; zaznaczony element jest wyraźnie obrysowany.</li><li>Zdjęcia przedmiotów mają opisy alternatywne po polsku i&nbsp;angielsku.</li><li>Kontrast tekstu z&nbsp;tłem przekracza 4,5:1 (wyjątek: różowa etykieta roku lat 90., 4,4:1).</li><li>Strona działa po powiększeniu do 400% bez przewijania w&nbsp;poziomie, także na telefonie.</li><li>Pola formularzy mają etykiety, a&nbsp;błędy są opisane tekstem.</li><li>Przy ustawieniu „Ogranicz ruch” animacje się wyłączają, a&nbsp;karuzelę na stronie głównej można zatrzymać.</li><li>Suwak „rysunek → zdjęcie” na kartach przedmiotów działa strzałkami i&nbsp;ma opis tekstowy.</li></ul>
 <h2 id="znane-ograniczenia">Znane ograniczenia</h2>
 <ul><li>Katalog 2025 w&nbsp;„Naszej opowieści” i&nbsp;jego PDF to skany stron, bez wersji tekstowej.</li><li>Na kartach z&nbsp;rysunkiem kropka podpowiadająca ruch suwaka porusza się sama przez około 10 sekund, bez osobnego przycisku pauzy (zatrzymuje się po użyciu suwaka i&nbsp;przy ustawieniu „Ogranicz ruch”).</li><li>Duży rok w&nbsp;tle strony głównej ma niski kontrast; to ozdoba, ale niesie informację o&nbsp;dekadzie.</li></ul><p>Pracujemy nad usunięciem tych ograniczeń.</p>
 <h2 id="jak-ocenilismy-strone">Jak oceniliśmy stronę</h2>
 <p>Samoocena z&nbsp;10.12.2026: automatyczny test axe-core na reprezentatywnych stronach po polsku i&nbsp;angielsku, test samą klawiaturą, sprawdzenie formularzy, kontrastu, powiększenia i&nbsp;ustawienia „Ogranicz ruch”. Bez audytu zewnętrznego i&nbsp;bez testów z&nbsp;czytnikami ekranu.</p>
 <h2 id="kontakt">Kontakt</h2>
 <p>Jeśli coś na stronie jest trudne w&nbsp;obsłudze albo potrzebna jest informacja w&nbsp;innej formie (np. tekst katalogu, opis zdjęcia), napisz na <a href="mailto:hello@sloy.pl">hello@sloy.pl</a>. Odpowiadamy średnio w&nbsp;ciągu 24&nbsp;godzin.</p><p>Data sporządzenia: 10.12.2026. Ostatnia aktualizacja: 10.12.2026.</p>
-<p class="firm"><p>Optiwriting Sp. z o.o., ul. Zygmunta Augusta 5/2, 31-504 Kraków. KRS 0001055905, NIP 6751787340, REGON 526268913. Magazyn: ul. Przewóz 34 (wjazd od ul. Myśliwskiej), 30-716 Kraków.</p></p>
+<p class="firm">Optiwriting Sp. z o.o., ul. Zygmunta Augusta 5/2, 31-504 Kraków. KRS 0001055905, NIP 6751787340, REGON 526268913. Magazyn: ul. Przewóz 34 (wjazd od ul. Myśliwskiej), 30-716 Kraków.</p>
   </div>
 </div>
 </div></main>

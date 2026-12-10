@@ -6,7 +6,7 @@
 <meta name="description" content="Podaj markę, model, projektanta, kolor i budżet, a poszukamy. To może potrwać od kilku tygodni do kilku miesięcy. Umowa i zadatek.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=d87ab9fa">
+<link rel="stylesheet" href="/assets/shared.css?v=5cef2ae2">
 <style>
 /* NA ZAMÓWIENIE — wariant A „arkusz + karta zlecenia” (wybór właściciela 23.11.2026)
    Treść i pola z sloy.pl/na-zamowienie. Formularz = arkusz rysunkowy (jak formularz kontaktowy na głównej),
@@ -361,7 +361,7 @@ const pl=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c;
 const hasWz=()=>!!src||val('links').split('\n').some(s=>s.trim())||$('f-files').files.length>0;
 function row(k,v,empty){return `<dt>${k}</dt><dd${empty?' class="empty"':''}>${v}</dd>`}
 function sync(){
-  if(hasWz()&&!$('e-wz').hidden){$('e-wz').hidden=true;['f-links','f-files'].forEach(i=>{$(i).closest('.c').classList.remove('bad');$(i).setAttribute('aria-invalid','false')})} // błąd znika, gdy wzór się pojawi
+  if(hasWz()&&!$('e-wz').hidden){$('e-wz').hidden=true;$('blk-wz').removeAttribute('aria-invalid');['f-links','f-files'].forEach(i=>{$(i).closest('.c').classList.remove('bad');$(i).setAttribute('aria-invalid','false')})} // błąd znika, gdy wzór się pojawi
   br.setAttribute('aria-valuetext',bn.value?fmt(br.value)+' '+(bn.dataset.s||'zł'):'nie podano');
   const cat=chk('cat')[0]?.value||'',who=[val('designer'),val('model')].filter(Boolean).join(', ');
   const per=chk('period').map(c=>{const p=PER.find(x=>x[0]===c.value);return (p[2]?`<i class="dot" style="background:${p[2]}"></i>`:'')+p[1]}).join('<br>');
@@ -387,10 +387,12 @@ new IntersectionObserver(es=>es.forEach(e=>$('mbar').classList.toggle('off',e.is
 
 // wysyłka: e-mail i akceptacja warunków są wymagane; fokus na pierwszy błąd
 function bad(el,errId,isBad){$(errId).hidden=!isBad;el.closest('.c').classList.toggle('bad',isBad);el.setAttribute('aria-invalid',String(isBad));return isBad}
+function grp(g,n,zle){if(zle){g.setAttribute('aria-invalid','true');g.setAttribute('aria-describedby','e-'+n)}else{g.removeAttribute('aria-invalid');g.removeAttribute('aria-describedby')}}
+F.addEventListener('change',e=>{const n=e.target.name;if(n==='cat'||n==='grade')grp(e.target.closest('fieldset'),n,false)});
 F.addEventListener('submit',e=>{e.preventDefault();
   const m=$('f-mail'),a=$('f-acc'),z=$('f-zip'),fl=$('f-files');
-  const lk=$('f-links'),noWz=!hasWz();$('e-wz').hidden=!noWz;[lk,fl].forEach(x=>{x.closest('.c').classList.toggle('bad',noWz);x.setAttribute('aria-invalid',String(noWz))});
-  const brak=[['cat','o-cat','Wybierz kategorię.'],['grade','o-grade','Wybierz stan.'],['budget','f-bud','Wpisz budżet.']].map(([n,id,txt])=>{const el=$(id);let q=$('e-'+n);if(!q){q=document.createElement('p');q.className='err';q.id='e-'+n;q.setAttribute('role','alert');q.textContent=txt;(el.closest('.amt')||el).after(q)}q.hidden=!!F[n].value;return !F[n].value&&(el.querySelector('input')||el)}).filter(Boolean);
+  const lk=$('f-links'),noWz=!hasWz();$('e-wz').hidden=!noWz;noWz?$('blk-wz').setAttribute('aria-invalid','true'):$('blk-wz').removeAttribute('aria-invalid');[lk,fl].forEach(x=>{x.closest('.c').classList.toggle('bad',noWz);x.setAttribute('aria-invalid',String(noWz))});
+  const brak=[['cat','o-cat','Wybierz kategorię.'],['grade','o-grade','Wybierz stan.'],['budget','f-bud','Wpisz budżet.']].map(([n,id,txt])=>{const el=$(id);let q=$('e-'+n);if(!q){q=document.createElement('p');q.className='err';q.id='e-'+n;q.setAttribute('role','alert');q.textContent=txt;(el.closest('.amt')||el).after(q)}q.hidden=!!F[n].value;if(n!=='budget')grp(el.closest('fieldset'),n,!F[n].value);return !F[n].value&&(el.querySelector('input')||el)}).filter(Boolean);
   const errs=[...brak,noWz&&lk,bad(m,'e-mail',!(m.value.trim()&&m.checkValidity()))&&m,bad(z,'e-zip',!!z.value.trim()&&!/^\d{2}-\d{3}$/.test(z.value.trim()))&&z,
     bad(fl,'e-files',fl.files.length>10)&&fl,bad(a,'e-acc',!a.checked)&&a].filter(Boolean);
   if(errs.length){errs.sort((x,y)=>x.compareDocumentPosition(y)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1)[0].focus();return}
@@ -403,7 +405,7 @@ F.addEventListener('submit',e=>{e.preventDefault();
 // 10.12: budżet w walucie z nagłówka; do wysyłki zawsze złote (kurs jak w menu.js)
 (()=>{const R=4.25,r=$('f-bud-r'),n=$('f-bud'),l=$('l-bud'),z=n.parentNode.querySelector('.zl'),en=document.documentElement.lang==='en',base=l.textContent.replace(/\s*\((PLN|EUR|zł)\)/,''),h=document.createElement('input');
 h.type='hidden';h.name='budget';n.removeAttribute('name');n.after(h);let c='PLN';
-const pln=()=>{h.value=n.value?(c==='EUR'?Math.round(n.value*R):n.value):''};
+const pln=()=>{h.value=n.value?Math.round(c==='EUR'?n.value*R:n.value):''};
 const set=()=>{const nc=document.querySelector('[data-cur][aria-pressed=true]')?.dataset.cur||'PLN',e=nc==='EUR';
  if(nc!==c){const v=n.value;c=nc;r.min=e?100:500;r.max=e?7000:30000;r.step=e?50:250;n.min=r.min;n.step=e?10:50;if(v)n.value=e?Math.round(v/R/10)*10:Math.round(v*R/50)*50;r.value=n.value||r.min}
  n.dataset.s=z.textContent=e?'€':(en?'PLN':'zł');if(en)l.textContent=base+' ('+(e?'EUR':'PLN')+')';pln();sync()};
