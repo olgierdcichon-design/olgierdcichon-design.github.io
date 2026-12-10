@@ -7,7 +7,7 @@
 :root{
   /* 8.12 audyt kolorów (właściciel zatwierdził): biel zamiast piasku i kremu; kolor niesie dekada (--k*), nie tło. Było: soft #F6F3EE, line #E7E1D6, sand #EDE5D6, grid #DED4C2, polaroid #FAF9F6 */
   --navy:#18243E;--page:#FFFFFF;--soft:#FFFFFF;--line:#E3E5EA;--sand:#FFFFFF;--grid:#EEF0F3;--orange:#FF850C;
-  --k60:#3CC4A6;--k70:#FF850C;--k80:#B49CF0;--k90:#E8508C;--k00:#8EC1E6;--kno:#FCD857;
+  --k50:#3CC4A6;--k60:#3CC4A6;--k70:#FF850C;--k80:#B49CF0;--k90:#E8508C;--k00:#8EC1E6;--kno:#FCD857;
   --polaroid:#FFFFFF;  --ease:cubic-bezier(.32,.72,0,1);--gut:clamp(16px,4vw,48px);
   /* krój techniczny: na prototypie systemowy mono; na produkcję np. IBM Plex Mono (self-host) */
   /* font techniczny marki: IBM Plex Mono (decyzja 2026-11-24); w produkcji hostowany lokalnie jako WOFF2, przycięty do potrzebnych znaków */
