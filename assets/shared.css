@@ -692,3 +692,19 @@ article:has(section.tldr)>header.head{border-bottom:0!important}
 .btn.main.pytaj,a.btn.main[href$="/kolekcja/"]{background:var(--navy)!important;color:#fff!important}
 /* 11.12: takze Zapytaj o podobny i Wyslij pytanie granatowe */
 .btn.main[data-ask],.btn.main.send,.btn.main.pytaj{background:var(--navy)!important;color:#fff!important}
+/* 11.12 wlasciciel: marginesy na duzych ekranach */
+/* marginesy na dużych ekranach (10.12): wspólne krawędzie = kontener 1360 px + --gut */
+@media (min-width:901px){
+  /* 1. główna: pasek zalet w tych samych krawędziach co treść (linia pod nim zostaje na całą szerokość) */
+  main .strip ul{padding-inline:max(var(--gut), calc((100% - 1360px)/2 + var(--gut)));grid-template-columns:repeat(5,auto);justify-content:space-between}
+  main .strip li{padding-inline:clamp(10px,1.2vw,22px)}
+  main .strip li:first-child{padding-left:0}
+  main .strip li.go{padding-right:0}
+  main .strip li > span, main .strip li .k{font-size:var(--t-base) !important}
+  /* 2. główna: zdjęcie pod linijką od lewej krawędzi, nie wyśrodkowane w kolumnie */
+  #kolekcja .pick > .obj{justify-self:start;margin-left:0}
+}
+/* 3. karta produktu: galeria i kolumna zakupu od krawędzi do krawędzi (DO DECYZJI właściciela) */
+@media (min-width:960px){
+  .pp.pp2{--pw:clamp(420px,calc(100vh - 380px),560px);grid-template-columns:var(--pw) minmax(0,640px);justify-content:space-between}
+}
