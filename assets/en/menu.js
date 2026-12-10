@@ -108,3 +108,28 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !p.hidden) { set(false); btn.focus(); } });
   matchMedia('(min-width:960px)').addEventListener('change', e => { if (e.matches) set(false); });
 })();
+// 10.12 właściciel: nie zostawiamy sierot. Jednoliterowe słowa trzymają się następnego, ostatnie dwa słowa razem.
+(() => {
+  if (!document.getElementById('bez-sierot')) {
+    const s = document.createElement('style'); s.id = 'bez-sierot';
+    s.textContent = 'h1,h2,h3{text-wrap:balance}p,li,figcaption,dd{text-wrap:pretty}';
+    document.head.append(s);
+  }
+  const sel = 'main h1,main h2,main h3,main p,main li,main figcaption,main dd,footer p';
+  const fix = () => document.querySelectorAll(sel).forEach(e => {
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), nodes = [];
+    let n; while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach((t, i) => {
+      let v = t.data.replace(/(^|[\s(„])([aiouwzAIOUWZ]) +/g, '$1$2 ').replace(/(^|[\s(„ ])([aiouwzAIOUWZ]) +/g, '$1$2 ');
+      // ostatnie słowo bloku nie zostaje samo (tylko gdy ten węzeł kończy blok i razem mają do 18 znaków)
+      if (i === nodes.length - 1) v = v.replace(/(\S+) (\S+)(\s*)$/, (m, a, b, z) => (a + b).length <= 18 ? a + ' ' + b + z : m);
+      if (v !== t.data) t.data = v;
+    });
+  });
+  fix();
+  const m = document.querySelector('main');
+  if (m && !window.__bezSierot) {
+    window.__bezSierot = true;
+    let timer; new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(fix, 60); }).observe(m, { childList: true, subtree: true });
+  }
+})();
