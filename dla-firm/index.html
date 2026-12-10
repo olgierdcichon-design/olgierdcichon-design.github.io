@@ -6,7 +6,7 @@
 <meta name="description" content="Meble, oświetlenie i dodatki do projektów, biur i lokali. Współpraca z architektami, firmami i HoReCa, wypożyczenia na wystawy, filmy i sesje.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=6dcc2c4c">
+<link rel="stylesheet" href="/assets/shared.css?v=b0b94e70">
 <style>
 /* DLA FIRM — wariant A „dwie grupy + arkusz” (wybór właściciela 23.11.2026)
    Teksty z sloy.pl/dla-firm. Siedem kafli dzielimy na dwie grupy: Wyposażamy (kupujący) i Współpracujemy (partnerzy).
@@ -178,7 +178,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
     <div class="cells" id="cells">
       <fieldset class="c w" id="c-type"><legend>Rodzaj<i>wymagane</i></legend><div class="opts" id="o-type" aria-describedby="e-type"></div>
         <span class="err" id="e-type" hidden>Wybierz rodzaj współpracy.</span></fieldset>
-      <p class="barter c w" id="barter" hidden>Współpracę reklamową prowadzimy na zasadzie barteru, bez wynagrodzenia finansowego. Współpracujemy tylko z&nbsp;twórcami, którzy wyznają takie same wartości, tworzą treści związane z&nbsp;charakterem naszego sklepu i&nbsp;działają etycznie.</p>
+      <p class="barter c w" id="barter" hidden>Współpracujemy tylko z&nbsp;twórcami, którzy wyznają takie same wartości, tworzą treści związane z&nbsp;charakterem naszego sklepu i&nbsp;działają etycznie.</p>
       <p class="c"><label for="f-co">Firma</label><input type="text" id="f-co" name="company" autocomplete="organization"></p>
       <p class="c"><label for="f-name">Imię i nazwisko</label><input type="text" id="f-name" name="name" autocomplete="name"></p>
       <p class="c"><label for="f-mail">E-mail<i>wymagane</i></label><input type="email" id="f-mail" name="email" autocomplete="email" required aria-describedby="e-mail"><span class="err" id="e-mail" hidden>Wpisz adres e-mail, na który odpowiemy.</span></p>
@@ -223,7 +223,7 @@ const T=[
  {g:'b',id:'wypozyczenie',t:'Wypożyczanie produktów',c:'Wypożyczenie',d:'Chętnie zobaczymy rzeczy z naszego sklepu na wystawie, w filmie, reklamie, teledysku lub na okładce magazynu modowego.',note:'Warunki użyczenia ustalamy indywidualnie.',bud:1,ph:'Projekt (film, sesja, wystawa), daty, które przedmioty lub jaki klimat'},
  {g:'b',id:'media',t:'Media i wydarzenia branżowe',c:'Media i wydarzenia',d:'Opowiadamy o historii SLOY, udzielamy wypowiedzi eksperckich, dzielimy się wiedzą i chętnie pojawiamy się na scenie.',ph:'Redakcja lub wydarzenie, temat, termin, forma (wywiad, panel, wystąpienie)'},
  {g:'b',id:'sztuka',t:'Sztuka',d:'Otwieramy nasze drzwi dla twórców, oddając w ich ręce unikatowe formy i szanując ich autorską wizję.',ph:'Kim jesteś, jaki projekt, co chcesz zrobić z naszymi formami'},
- {g:'b',id:'reklama',t:'Współpraca reklamowa',d:'Nawiążemy współpracę marketingową z twórcami internetowymi w zakresie tworzenia treści i organizacji konkursów.',note:'Barter, bez wynagrodzenia finansowego.',ph:'Twój kanał (link), zasięgi, pomysł na treść lub konkurs'}];
+ {g:'b',id:'reklama',t:'Współpraca reklamowa',d:'Nawiążemy współpracę marketingową z twórcami internetowymi w zakresie tworzenia treści i organizacji konkursów.',ph:'Twój kanał (link), zasięgi, pomysł na treść lub konkurs'}];
 const tile=(x,i)=>`<li class="tile"><span class="no">${x.g.toUpperCase()}${i+1}</span><h3>${x.t}</h3><p>${x.d}</p>${x.note?`<small>${x.note}</small>`:''}
   <a class="ask" href="?rodzaj=${x.id}#zapytanie" data-id="${x.id}">Zapytaj<span class="vh">: ${x.t}</span> →</a></li>`;
 $('t-a').innerHTML=T.filter(x=>x.g==='a').map(tile).join('');
@@ -253,6 +253,6 @@ F.addEventListener('submit',e=>{e.preventDefault();const m=$('f-mail'),noType=!F
   sloySend(F,'firma',F.querySelector('.send'),()=>{$('cells').hidden=true;$('ok').hidden=false;$('ok').focus()})});
 </script>
 <script src="/assets/formularze.js?v=87920fd0"></script>
-<script src="/assets/menu.js?v=f2ba4e0a"></script>
+<script src="/assets/menu.js?v=a130dd2f"></script>
 </body>
 </html>

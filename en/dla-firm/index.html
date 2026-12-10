@@ -6,7 +6,7 @@
 <meta name="description" content="Mid-century furniture and vintage lighting for interior architects, offices, hotels and restaurants, plus prop hire for film, photo shoots and exhibitions. SLOY, Kraków.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=6dcc2c4c">
+<link rel="stylesheet" href="/assets/shared.css?v=b0b94e70">
 <style>
 /* DLA FIRM — wariant A „dwie grupy + arkusz” (wybór właściciela 23.11.2026)
    Teksty z sloy.pl/dla-firm. Siedem kafli dzielimy na dwie grupy: Wyposażamy (kupujący) i Współpracujemy (partnerzy).
@@ -176,7 +176,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
     <div class="cells" id="cells">
       <fieldset class="c w" id="c-type"><legend>Type<i>required</i></legend><div class="opts" id="o-type" aria-describedby="e-type"></div>
         <span class="err" id="e-type" hidden>Choose a type of collaboration.</span></fieldset>
-      <p class="barter c w" id="barter" hidden>Advertising collaborations are barter only, with no payment. We work only with creators who share our values, make content that fits the spirit of the shop and act ethically.</p>
+      <p class="barter c w" id="barter" hidden>We work only with creators who share our values, make content that fits the spirit of the shop and act ethically.</p>
       <p class="c"><label for="f-co">Company</label><input type="text" id="f-co" name="company" autocomplete="organization"></p>
       <p class="c"><label for="f-name">Full name</label><input type="text" id="f-name" name="name" autocomplete="name"></p>
       <p class="c"><label for="f-mail">Email<i>required</i></label><input type="email" id="f-mail" name="email" autocomplete="email" required aria-describedby="e-mail"><span class="err" id="e-mail" hidden>Enter an email address so we can reply.</span></p>
@@ -220,7 +220,7 @@ const T=[
  {g:'b',id:'wypozyczenie',t:'Prop hire',c:'Hire',d:'We’d love to see pieces from our shop in an exhibition, a film, an advert, a music video or on the cover of a fashion magazine.',note:'Hire terms are agreed case by case.',bud:1,ph:'The project (film, shoot, exhibition), dates, which pieces or what mood'},
  {g:'b',id:'media',t:'Media and industry events',c:'Media and events',d:'We tell the SLOY story, offer expert comment, share what we know and are happy to take the stage.',ph:'Publication or event, topic, date, format (interview, panel, talk)'},
  {g:'b',id:'sztuka',t:'Art',d:'Our doors are open to artists: we put one-off pieces in their hands and respect their vision.',ph:'Who you are, the project, what you’d like to do with our pieces'},
- {g:'b',id:'reklama',t:'Advertising collaborations',d:'We partner with online creators on content and giveaways.',note:'Barter only, no payment.',ph:'Your channel (link), reach, your idea for content or a giveaway'}];
+ {g:'b',id:'reklama',t:'Advertising collaborations',d:'We partner with online creators on content and giveaways.',ph:'Your channel (link), reach, your idea for content or a giveaway'}];
 const tile=(x,i)=>`<li class="tile"><span class="no">${x.g.toUpperCase()}${i+1}</span><h3>${x.t}</h3><p>${x.d}</p>${x.note?`<small>${x.note}</small>`:''}
   <a class="ask" href="?rodzaj=${x.id}#zapytanie" data-id="${x.id}">Enquire<span class="vh">: ${x.t}</span> →</a></li>`;
 $('t-a').innerHTML=T.filter(x=>x.g==='a').map(tile).join('');
@@ -250,6 +250,6 @@ F.addEventListener('submit',e=>{e.preventDefault();const m=$('f-mail'),noType=!F
   sloySend(F,'firma',F.querySelector('.send'),()=>{$('cells').hidden=true;$('ok').hidden=false;$('ok').focus()})});
 </script>
 <script src="/assets/formularze.js?v=87920fd0"></script>
-<script src="/assets/en/menu.js?v=814bf187"></script>
+<script src="/assets/en/menu.js?v=21dcdcd7"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=6dcc2c4c">
+<link rel="stylesheet" href="/assets/shared.css?v=b0b94e70">
 <style>
 /* STRONA GŁÓWNA — WERSJA ZŁOŻONA z najmocniejszych części 4 kierunków:
    01 Wielki gest (góra) · 02 Linijka czasu (kolekcja po latach) · 03 Stół (wybrane) · 04 Plakat (jedna historia) · 05 treści z sloy.pl */
@@ -536,7 +536,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <section class="hx" id="hero" aria-label="Featured objects">
   <div class="in">
     <div><div class="yr" id="hbig" aria-hidden="true"></div><h1>Stories that seem like only yesterday</h1><p class="nm" id="hnm"></p><p class="pr" id="hpr"></p>
-      <div class="hbtns"><a class="btn p" id="hgo" href="/en/kolekcja/">Discover the story →</a><a class="btn" id="hall" href="/en/kolekcja/">Shop the collection</a></div></div>
+      <div class="hbtns"><a class="btn p" id="hgo" href="/en/kolekcja/">Discover the story</a><a class="btn" id="hall" href="/en/kolekcja/">Shop the collection</a></div></div>
     <a class="ph" id="hph" href="/en/kolekcja/" tabindex="-1" aria-hidden="true"><img id="himg" alt=""></a>
   </div>
   <div class="ctl" role="group" aria-label="Choose an object"><button type="button" class="pl" id="hplay"></button><span class="nav" id="hthumbs" style="display:contents"></span></div>
@@ -556,7 +556,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <section class="time" id="kolekcja" aria-label="The collection on a timeline">
   <div class="wrap sec-h"><span class="mono">01</span><h2>Of their time, and still <span class="k" style="--c:var(--k00)">ahead</span> of it</h2></div>
   <p class="wrap t-lead">Mid-century modern classics and space age pieces: furniture, lighting and objects. We uncover where they came from. The next chapter is yours to write.</p>
-  <div class="wrap chips-row"><div class="chips" id="chips" role="group" aria-label="Jump to a decade"></div><a class="btn kv" style="--b:var(--k00)" href="/en/kolekcja/" id="allbtn">Full collection →</a></div>
+  <div class="wrap chips-row"><div class="chips" id="chips" role="group" aria-label="Jump to a decade"></div><a class="btn kv" style="--b:var(--k00)" href="/en/kolekcja/" id="allbtn">Full collection</a></div>
   <div class="ruler-wrap"><span class="hint mono">← slide the ruler →</span>
     <div class="ruler" id="ruler" tabindex="0" role="group" aria-label="Ruler from 1960 to 2000+: objects by decade"><div class="track" id="track"></div></div>
     <button type="button" class="circle rarr l" id="rl" aria-controls="ruler" aria-label="Move the ruler left" hidden>‹</button>
@@ -565,7 +565,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
     <a class="obj still" id="pobj" href="/en/kolekcja/"></a>
     <div class="info" aria-live="polite"><div class="yr" id="pyr"></div><a class="nm" id="pnm" href="/en/kolekcja/"></a><div class="dec" id="pdec"></div>
       <div class="row"><span class="pr" id="ppr"></span></div>
-      <a class="btn" id="pgo" href="/en/kolekcja/">Discover the story →</a></div>
+      <a class="btn" id="pgo" href="/en/kolekcja/">Discover the story</a></div>
   </div>
   <div class="wrap declink-row"><a id="declink" hidden></a></div>
 </section>
@@ -717,7 +717,7 @@ DECS.forEach(d=>{const list=RI.filter(it=>it.dec===d).sort((a,b)=>(a.sold-b.sold
   const off=x0+(w-list.length*SLOT)/2;list.forEach((it,k)=>it.x=off+SLOT*(k+.5));x0+=w});
 track.style.width=(x0+PAD)+'px';
 const order=DECS.flatMap(d=>SEG[d].list);
-$('allbtn').textContent=`Full collection (${ALLN}) →`;
+$('allbtn').textContent=`Full collection (${ALLN})`;
 // skróty do dekad (24.11.2026): przewijają miarkę do dekady i pokazują jej pierwszy przedmiot — zostajemy na stronie głównej;
 // do kolekcji tej dekady prowadzi link pod miarką (#declink), który zawsze pokazuje dekadę wybranego przedmiotu
 $('allbtn').href='/en/kolekcja/';
@@ -727,7 +727,7 @@ const chips=$('chips');DECS.forEach(d=>{const n=SEG[d].list.length;if(!n)return;
   c.onclick=()=>{const first=SEG[d].list.find(i=>!i.sold)||SEG[d].list[0];pick(RI.indexOf(first),true)};
   chips.appendChild(c)});
 function markDec(d){chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.dec===String(d))));
-  const l=$('declink'),n=SEG[d].list.length;l.href=decHref(d);l.textContent=(d==='none'?'Everything undated':d===2000?'Everything after 2000':'Everything from the '+DECN[d])+` (${n}) →`;l.hidden=false}
+  const l=$('declink'),n=SEG[d].list.length;l.href=decHref(d);l.textContent=(d==='none'?'Everything undated':d===2000?'Everything after 2000':'Everything from the '+DECN[d])+` (${n})`;l.hidden=false}
 // na miarce przedmioty są rysunkiem (kreska), kolor dostaje tylko wybrany / wskazany
 let pc=-1;const minis=RI.map((it,i)=>{const b=document.createElement('button');b.className='mini'+(it.sold?' sold':'');b.style.left=it.x+'px';b.setAttribute('aria-label',it.short+', '+it.yearLabel+', '+it.price);if(it.priceNum!=null)b.dataset.plnAria=it.priceNum;
   if(it.g){b.classList.add('hasg');b.innerHTML=`<img class="gr" src="${it.g}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy"><img class="cl" alt="${(it.short||'').replace(/"/g,'″')}">`;
@@ -846,6 +846,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!S.hidden)close()})
 })();
 </script>
 <script src="/assets/formularze.js?v=87920fd0"></script>
-<script src="/assets/en/menu.js?v=814bf187"></script>
+<script src="/assets/en/menu.js?v=21dcdcd7"></script>
 </body>
 </html>

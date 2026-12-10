@@ -7,7 +7,7 @@
 <meta name="description" content="Papeteria z&nbsp;PRL z&nbsp;wierszami Marii Konopnickiej: 6 kopert i&nbsp;6 kartek. Do listów i&nbsp;na prezent. Wysyłka w&nbsp;Polsce, za granicę po kontakcie.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=6dcc2c4c">
+<link rel="stylesheet" href="/assets/shared.css?v=b0b94e70">
 <link rel="stylesheet" href="/assets/produkt.css?v=2ec51047">
 <style>
   /* układ v2 (decyzja 25.11.2026): lewa = galeria + „Więcej o przedmiocie”, prawa = zakup, wyróżniki, metryczka, historia */
@@ -277,19 +277,21 @@ svg.addEventListener('pointerup', e => {
 svg.addEventListener('pointercancel', () => drag = null);
 
 function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+// 10.12: kropka-duch rusza dopiero, gdy suwak widać (na telefonie był pod ekranem albo pod banerem zgód)
+let ghostSeen = null; const ghostPeek = setInterval(() => { const r = range.getBoundingClientRect(); if (document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) !== range) return; clearInterval(ghostPeek); ghostSeen = performance.now(); kick(); }, 400);
 function tick(now) {
   raf = 0; if (t0 === null) t0 = now;
   const it = reduce ? 9 : (now - t0) / 1000;
   let moving = it < 2.3;
   // kropka-duch na suwaku: 2 przejazdy + 1 przypomnienie po 6 s bezczynności (decyzja 22.11)
-  if (!hintDone && !reduce) {
-    const c0 = it - 1.85, W = range.clientWidth - 26, T = 1.2, PER = T + .2 + .25 + .15;
+  if (!hintDone && !reduce && ghostSeen !== null) {
+    const c0 = Math.min(it - 1.85, (performance.now() - ghostSeen) / 1000 - .3), W = range.clientWidth - 26, T = 1.2, PER = T + .2 + .25 + .15;
     const starts = [0, PER, 2 * PER + 6], cur = starts.find(st => c0 >= st && c0 < st + PER), end = starts.at(-1) + PER;
     if (c0 < 0 || (cur === undefined && c0 < end)) { ghost.style.opacity = 0; moving = true; }
     else if (cur !== undefined) {
       const c = c0 - cur;
       ghost.style.transform = `translateX(${(GHOST_EASE(c / T) * W).toFixed(1)}px)`;
-      ghost.style.opacity = c < .1 ? c / .1 * .55 : c < T + .2 ? .55 : c < T + .45 ? .55 * (1 - (c - T - .2) / .25) : 0;
+      ghost.style.opacity = c < T + .45 ? 1 : 0;
       moving = true;
     } else { ghost.style.opacity = 0; hintDone = true; }
   }
@@ -373,6 +375,6 @@ document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"
 </script>
 <script src="/assets/formularze.js?v=87920fd0"></script>
 <script src="/assets/stripe/kupuje.js?v=0f123100"></script>
-<script src="/assets/menu.js?v=f2ba4e0a"></script>
+<script src="/assets/menu.js?v=a130dd2f"></script>
 </body>
 </html>

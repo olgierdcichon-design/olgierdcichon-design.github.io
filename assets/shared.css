@@ -534,3 +534,44 @@ main b,main strong,main th,article .tldr h2{font-weight:600!important}
 .pback{display:inline-block;min-height:24px}
 @media(max-width:430px){.claim>span{white-space:normal!important}}
 @media(max-width:340px){#pgo{font-size:var(--t-m)!important;padding-inline:8px!important}}
+
+/* 10.12 właściciel (przyjęta zasada kolorów): kolor dekady tylko przy przedmiotach (linijka, kafle, karty, wpisy z kolorem dekady = styl z „#”);
+   aple pod słowami w nagłówkach h1/h2: pomarańczowe; przyciski: zakup pomarańczowy, pozostałe granatowe, drugi wybór biały z granatową ramką */
+:is(h1,h2) .k:not([style*="#"]),.claim .hl{--c:var(--k70)!important}
+.btn.kv:not([style*="#"]){--b:var(--navy)!important;background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+.send{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+.send .ar{background:#fff!important}.send .ar::after{background:none!important;border-color:#fff!important}
+/* 10.12 audyt + zasada właściciela „wszystko nieprzezroczyste”: wyciszone teksty pełne (stan = kolor/etykieta, nie półprzezroczystość) */
+#hbig.yr,.wrap>span.mono,.chip>span.mono,.track>span.lab,.sec-h>span.mono,label>i,legend>i,#vmag,#vsold,nav.crumb>span,.tab dt,.tab dd,.tab .head dt,.tab .head dd,.meta>span.mono,small.note,span.no,li>b,dd.empty,.opts>span.sub,p.pr>small{opacity:1!important}
+.pg-b:disabled,.pg-b[disabled]{opacity:1!important;color:#9aa0ab!important;border-color:#c9ccd2!important}
+/* 10.12 audyt: koszyk w nagłówku jeszcze nie działa (przyjdzie po starcie) — ukryty, żeby nie był martwym przyciskiem */
+header .ic button[aria-label="Koszyk"],header .ic button[aria-label="Cart"]{display:none!important}
+/* 10.12 regresja: pojedynczy przycisk na karcie (sprzedane „Zapytaj o podobny”, „wkrótce”) na pełną szerokość, napis się nie ucina */
+#mainCta>.btn.main:only-child{grid-column:1/-1}
+.budget input[type=range].unset{opacity:1!important}
+/* 10.12: kontakt — Imię i Telefon obok siebie, E-mail na całą szerokość (był granatowy pusty blok) */
+#cform .cells>.c:has(#f-mail){grid-column:1/-1;order:1}
+#cform .cells>.c.w{order:2}
+/* 10.12: Dziennik — zdjęcia zewnętrzne (z podpisem Fot.) wypełniają kwadrat, bez białych pasów */
+.card .pic img.print.foto{object-fit:cover!important}
+/* 10.12 przeglad: koszyk EN (Basket); linijka Kolekcji bez przezroczystosci (stan = szary kolor) */
+header .ic button[aria-label="Basket"]{display:none!important}
+.seg .ticks,.seg .ticks i.sold,.segs.has .seg[aria-pressed=false] .ticks,.segs.has .seg[aria-pressed=false] .band{opacity:1!important}
+.segs.has .seg[aria-pressed=false] .ticks i{background:#c9ccd2!important}
+@media(min-width:901px){#cform .cells{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* 10.12 wlasciciel: przyciski bez strzalek */
+.send .ar,.btn .ar,button .ar{display:none!important}
+/* 10.12 testy: wejscie klawiatura na przelaczniku PL/EN i walucie; focus w briefie; rowne zdjecia w Dzienniku */
+.top .cur.swap button:focus-visible{translate:0 0!important;position:relative;z-index:1;background:#fff!important;outline:3px solid var(--navy);outline-offset:-3px}
+.top .cur.swap button[aria-pressed=false]{visibility:visible!important}
+@media(prefers-reduced-motion:reduce){.top .cur.swap button[aria-pressed=false]{clip-path:inset(100%)}.top .cur.swap button[aria-pressed=false]:focus-visible{clip-path:none}}
+.amt:focus-within,.c input[type=file]:focus-visible{outline:3px solid var(--navy)}
+@media(min-width:901px){a.card .meta{min-height:54px!important}}
+/* 10.12 testy telefonow */
+.mc .pic img.print{transform:none!important;border:0!important;box-shadow:none!important}
+.res{flex-wrap:wrap}
+@media(max-width:340px){#mainCta.ctas{grid-template-columns:1fr}}
+@media(max-width:374px){#pgo{font-size:13px!important}.segs .seg{font-size:14px}nav.letters .w{font-size:13px}}
+@media(max-width:600px){.txt .gal{grid-template-columns:1fr}}
+/* 10.12 wlasciciel: tekst pod naglowkiem szerzej */
+.ohead>p{max-width:60em!important}

@@ -6,7 +6,7 @@
 <meta name="description" content="Podaj markę, model, projektanta, kolor i budżet, a poszukamy. To może potrwać od kilku tygodni do kilku miesięcy. Umowa i zadatek.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=6dcc2c4c">
+<link rel="stylesheet" href="/assets/shared.css?v=b0b94e70">
 <style>
 /* NA ZAMÓWIENIE — wariant A „arkusz + karta zlecenia” (wybór właściciela 23.11.2026)
    Treść i pola z sloy.pl/na-zamowienie. Formularz = arkusz rysunkowy (jak formularz kontaktowy na głównej),
@@ -333,14 +333,15 @@ const GR=[['A','Jak nowy','bez widocznych śladów'],['B','Dobry','ślady użytk
 const WHEN=['Bez pośpiechu, do 3 miesięcy','Do 6 tygodni','Pilne, do 2 tygodni'];
 const SERV=['Zakup przedmiotu','Nowa tapicerka','Odbiór osobisty w Krakowie','Dowóz z wniesieniem'];
 const opt=(type,name,val,txt,on,dot)=>`<label class="opt${type==='checkbox'&&name!=='period'?' box':''}"><input type="${type}" name="${name}" value="${val}"${on?' checked':''}>${dot?`<i class="dot" style="background:${dot}"></i>`:''}${txt}</label>`;
-$('o-cat').innerHTML=CATS.map((c,i)=>opt('radio','cat',c,c,i===0)).join('');
-$('o-per').innerHTML=PER.map(([v,t,c],i)=>opt('checkbox','period',v,t,i===0,c)).join('');
-$('o-when').innerHTML=WHEN.map((w,i)=>opt('radio','when',w,w,i===0)).join('');
+$('o-cat').innerHTML=CATS.map((c,i)=>opt('radio','cat',c,c,false)).join('');
+$('o-per').innerHTML=PER.map(([v,t,c],i)=>opt('checkbox','period',v,t,false,c)).join('');
+$('o-when').innerHTML=WHEN.map((w,i)=>opt('radio','when',w,w,false)).join('');
 $('o-serv').innerHTML=SERV.map((s,i)=>opt('checkbox','serv',s,s,i===0)).join('');
-$('o-grade').innerHTML=GR.map(([L,t,s],i)=>`<label class="gopt"><input type="radio" name="grade" value="${L}"${i===1?' checked':''}><span class="L" aria-hidden="true">${L}</span><b>${t}</b><small>${s}</small></label>`).join('');
+{const z=$('o-serv').querySelector('input');z.setAttribute('aria-disabled','true');z.onclick=e=>e.preventDefault();z.parentNode.style.cursor='default'}
+$('o-grade').innerHTML=GR.map(([L,t,s],i)=>`<label class="gopt"><input type="radio" name="grade" value="${L}"><span class="L" aria-hidden="true">${L}</span><b>${t}</b><small>${s}</small></label>`).join('');
 // „Obojętne” wyklucza konkretne dekady i odwrotnie
 $('o-per').addEventListener('change',e=>{const b=[...F.period];if(e.target.value==='any'&&e.target.checked)b.slice(1).forEach(x=>x.checked=false);
-  else if(e.target.checked)b[0].checked=false;if(!b.some(x=>x.checked))b[0].checked=true;sync()});
+  else if(e.target.checked)b[0].checked=false;sync()});
 // budżet: suwak i pole z kwotą chodzą razem
 const br=$('f-bud-r'),bn=$('f-bud'),fmt=n=>(+n||0).toLocaleString('pl-PL');
 br.addEventListener('input',()=>{br.classList.remove('unset');bn.value=br.value;sync()}); /* 3.12 właściciel: bez domyślnego budżetu (3000 zł wprowadzało w błąd) */
@@ -364,21 +365,21 @@ function sync(){
   br.setAttribute('aria-valuetext',bn.value?fmt(br.value)+' zł':'nie podano');
   const cat=chk('cat')[0]?.value||'',who=[val('designer'),val('model')].filter(Boolean).join(', ');
   const per=chk('period').map(c=>{const p=PER.find(x=>x[0]===c.value);return (p[2]?`<i class="dot" style="background:${p[2]}"></i>`:'')+p[1]}).join('<br>');
-  const g=GR.find(x=>x[0]===chk('grade')[0]?.value)||GR[1];
+  const g=GR.find(x=>x[0]===chk('grade')[0]?.value);
   const links=val('links').split('\n').filter(s=>s.trim()).length,files=$('f-files').files.length;
   const serv=chk('serv').map(c=>c.value);
   $('t-dl').innerHTML=
-    row('Szukam',cat+(who?`<br><span style="font-weight:400">${who}</span>`:''))+
-    row('Okres',per)+
+    row('Szukam',(cat||(who?'':'nie wybrano'))+(who?`<br><span style="font-weight:400">${who}</span>`:''))+
+    row('Okres',per||'nie wybrano',!per)+
     row('Materiał',val('material')||'nie podano',!val('material'))+
     row('Wymiary',val('dims')||'nie podano',!val('dims'))+
-    row('Stan',`${g[0]} · ${g[1]}`)+
+    row('Stan',g?`${g[0]} · ${g[1]}`:'nie wybrano',!g)+
     row('Budżet',`${bn.value?`<span class="big">${fmt(bn.value)}<small>zł</small></span>`:'nie podano'}${$('f-plus').checked?'<span class="plus">+ do 20% za wyjątkowy egzemplarz</span>':''}`)+
-    row('Termin',chk('when')[0]?.value||'')+
+    row('Termin',chk('when')[0]?.value||'nie wybrano',!chk('when')[0])+
     row('Dostawa',val('zip')?'kod '+val('zip'):'nie podano',!val('zip'))+
     row('Wzory',(src?'sprzedany przedmiot<br>':'')+(links||files||!src?`${links} ${pl(links,'link','linki','linków')}, ${files} ${pl(files,'plik','pliki','plików')}`:'')+(!hasWz()?'<br><span style="font-weight:600;color:#B3261E">wymagany co najmniej jeden</span>':''),!hasWz())+
     row('Usługi',serv.length?serv.join('<br>'):'nie wybrano',!serv.length);
-  $('m-s').textContent=`${cat} · ${bn.value?fmt(bn.value)+' zł':'budżet do ustalenia'} · stan ${g[0]}`}
+  $('m-s').textContent=`${cat?cat+' · ':''}${bn.value?fmt(bn.value)+' zł':'budżet do ustalenia'}${g?' · stan '+g[0]:''}`}
 F.addEventListener('input',sync);F.addEventListener('change',sync);sync();
 
 // pasek na telefonie znika, gdy karta jest widoczna (i po wysłaniu)
@@ -389,13 +390,14 @@ function bad(el,errId,isBad){$(errId).hidden=!isBad;el.closest('.c').classList.t
 F.addEventListener('submit',e=>{e.preventDefault();
   const m=$('f-mail'),a=$('f-acc'),z=$('f-zip'),fl=$('f-files');
   const lk=$('f-links'),noWz=!hasWz();$('e-wz').hidden=!noWz;[lk,fl].forEach(x=>{x.closest('.c').classList.toggle('bad',noWz);x.setAttribute('aria-invalid',String(noWz))});
-  const errs=[noWz&&lk,bad(m,'e-mail',!(m.value.trim()&&m.checkValidity()))&&m,bad(z,'e-zip',!!z.value.trim()&&!/^\d{2}-\d{3}$/.test(z.value.trim()))&&z,
+  const brak=[['cat','o-cat','Wybierz kategorię.'],['grade','o-grade','Wybierz stan.'],['budget','f-bud','Wpisz budżet.']].map(([n,id,txt])=>{const el=$(id);let q=$('e-'+n);if(!q){q=document.createElement('p');q.className='err';q.id='e-'+n;q.setAttribute('role','alert');q.textContent=txt;(el.closest('.amt')||el).after(q)}q.hidden=!!F[n].value;return !F[n].value&&(el.querySelector('input')||el)}).filter(Boolean);
+  const errs=[...brak,noWz&&lk,bad(m,'e-mail',!(m.value.trim()&&m.checkValidity()))&&m,bad(z,'e-zip',!!z.value.trim()&&!/^\d{2}-\d{3}$/.test(z.value.trim()))&&z,
     bad(fl,'e-files',fl.files.length>10)&&fl,bad(a,'e-acc',!a.checked)&&a].filter(Boolean);
   if(errs.length){errs.sort((x,y)=>x.compareDocumentPosition(y)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1)[0].focus();return}
   if(!window.sloySend){location.href='mailto:hello@sloy.pl';return}
   sloySend(F,'brief',$('send-row').querySelector('.send'),()=>{$('send-row').hidden=true;$('ok').hidden=false;$('mbar').classList.add('off');$('ok').focus()},src?{similar:P}:{})});
 </script>
 <script src="/assets/formularze.js?v=87920fd0"></script>
-<script src="/assets/menu.js?v=f2ba4e0a"></script>
+<script src="/assets/menu.js?v=a130dd2f"></script>
 </body>
 </html>

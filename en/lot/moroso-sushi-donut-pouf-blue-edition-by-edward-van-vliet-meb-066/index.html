@@ -7,7 +7,7 @@
 <meta name="description" content="Large Moroso Sushi Donut pouf (140 cm) by Edward van Vliet, Blue Edition in Febrik fabric patchwork. Professionally cleaned, frame checked. Italy.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=6dcc2c4c">
+<link rel="stylesheet" href="/assets/shared.css?v=b0b94e70">
 <link rel="stylesheet" href="/assets/produkt.css?v=2ec51047">
 <style>
   /* układ v2 (decyzja 25.11.2026): lewa = galeria + „Więcej o przedmiocie”, prawa = zakup, wyróżniki, metryczka, historia */
@@ -53,7 +53,7 @@
 </div></header>
 
 <main id="tresc" class="wrap">
-<nav class="pnav" aria-label="Browse"><a class="pback" href="/en/kolekcja/">← Continue browsing</a><span class="pk"><a class="pchip on" href="/en/kolekcja/vintage-furniture/">Furniture</a><a class="pchip" href="/en/kolekcja/vintage-lighting/">Lighting</a><a class="pchip" href="/en/kolekcja/?kat=dodatki">Objects</a></span><span class="ppn"><a class="pprev" href="/en/lot/blue-cassina-veranda-three-seater-sofa-by-vico-magistretti-meb-060/">‹ Previous</a><a class="pnext" href="/en/lot/blue-ligne-roset-zen-armchair-by-claude-brisson-meb-068/">Next ›</a></span></nav><script>(function(){try{var n=JSON.parse(sessionStorage.getItem('sloyNav')||'null');if(!n)return;var p=location.pathname,i=n.list.indexOf(p);if(i<0)return;var q=function(c){return document.querySelector('.pnav .'+c)};q('pback').href=n.back;var L=n.list.length;[['pprev',(i-1+L)%L],['pnext',(i+1)%L]].forEach(function(x){var a=q(x[0]),h=L>1&&n.list[x[1]];if(h){a.href=h;a.hidden=false}else{a.hidden=true;a.removeAttribute('href')}})}catch(e){}})()</script><nav class="crumb" aria-label="Breadcrumb"><a href="/en/kolekcja/">Collection</a><span aria-hidden="true">/</span><a href="/en/kolekcja/?dekada=2000">Proj. 2008</a><span aria-hidden="true">/</span><span aria-current="page">Moroso Sushi Donut pouf</span></nav>
+<nav class="pnav" aria-label="Browse"><a class="pback" href="/en/kolekcja/">← Continue browsing</a><span class="pk"><a class="pchip on" href="/en/kolekcja/vintage-furniture/">Furniture</a><a class="pchip" href="/en/kolekcja/vintage-lighting/">Lighting</a><a class="pchip" href="/en/kolekcja/?kat=dodatki">Objects</a></span><span class="ppn"><a class="pprev" href="/en/lot/blue-cassina-veranda-three-seater-sofa-by-vico-magistretti-meb-060/">‹ Previous</a><a class="pnext" href="/en/lot/blue-ligne-roset-zen-armchair-by-claude-brisson-meb-068/">Next ›</a></span></nav><script>(function(){try{var n=JSON.parse(sessionStorage.getItem('sloyNav')||'null');if(!n)return;var p=location.pathname,i=n.list.indexOf(p);if(i<0)return;var q=function(c){return document.querySelector('.pnav .'+c)};q('pback').href=n.back;var L=n.list.length;[['pprev',(i-1+L)%L],['pnext',(i+1)%L]].forEach(function(x){var a=q(x[0]),h=L>1&&n.list[x[1]];if(h){a.href=h;a.hidden=false}else{a.hidden=true;a.removeAttribute('href')}})}catch(e){}})()</script><nav class="crumb" aria-label="Breadcrumb"><a href="/en/kolekcja/">Collection</a><span aria-hidden="true">/</span><a href="/en/kolekcja/?dekada=2000">Designed 2008</a><span aria-hidden="true">/</span><span aria-current="page">Moroso Sushi Donut pouf</span></nav>
 
 <div class="pp pp2">
   <section class="gal" aria-label="Gallery">
@@ -65,7 +65,7 @@
   </section>
 
   <section class="buycol" id="kup" aria-labelledby="nazwa" tabindex="-1">
-    <div class="meta"><span class="mono">MEB-066</span><span class="mono"><span class="dot" style="--c:var(--k00)" aria-hidden="true"></span>Proj. 2008</span><span class="mono">Italy</span></div><p class="kat-links">See also: <a href="/en/kolekcja/vintage-furniture/">Vintage furniture</a> · <a href="/en/kolekcja/italian-design/">Italian design</a></p>
+    <div class="meta"><span class="mono">MEB-066</span><span class="mono"><span class="dot" style="--c:var(--k00)" aria-hidden="true"></span>Designed 2008</span><span class="mono">Italy</span></div><p class="kat-links">See also: <a href="/en/kolekcja/vintage-furniture/">Vintage furniture</a> · <a href="/en/kolekcja/italian-design/">Italian design</a></p>
     <h1 id="nazwa">Moroso Sushi Donut pouf by Edward van Vliet</h1>
     <p class="lead">A giant patchwork ring that seats people in a circle.</p>
     <p class="price"><b data-pln="9000">9000 zł</b><span>VAT margin scheme invoice</span></p>
@@ -279,19 +279,21 @@ svg.addEventListener('pointerup', e => {
 svg.addEventListener('pointercancel', () => drag = null);
 
 function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+// 10.12: kropka-duch rusza dopiero, gdy suwak widać (na telefonie był pod ekranem albo pod banerem zgód)
+let ghostSeen = null; const ghostPeek = setInterval(() => { const r = range.getBoundingClientRect(); if (document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) !== range) return; clearInterval(ghostPeek); ghostSeen = performance.now(); kick(); }, 400);
 function tick(now) {
   raf = 0; if (t0 === null) t0 = now;
   const it = reduce ? 9 : (now - t0) / 1000;
   let moving = it < 2.3;
   // kropka-duch na suwaku: 2 przejazdy + 1 przypomnienie po 6 s bezczynności (decyzja 22.11)
-  if (!hintDone && !reduce) {
-    const c0 = it - 1.85, W = range.clientWidth - 26, T = 1.2, PER = T + .2 + .25 + .15;
+  if (!hintDone && !reduce && ghostSeen !== null) {
+    const c0 = Math.min(it - 1.85, (performance.now() - ghostSeen) / 1000 - .3), W = range.clientWidth - 26, T = 1.2, PER = T + .2 + .25 + .15;
     const starts = [0, PER, 2 * PER + 6], cur = starts.find(st => c0 >= st && c0 < st + PER), end = starts.at(-1) + PER;
     if (c0 < 0 || (cur === undefined && c0 < end)) { ghost.style.opacity = 0; moving = true; }
     else if (cur !== undefined) {
       const c = c0 - cur;
       ghost.style.transform = `translateX(${(GHOST_EASE(c / T) * W).toFixed(1)}px)`;
-      ghost.style.opacity = c < .1 ? c / .1 * .55 : c < T + .2 ? .55 : c < T + .45 ? .55 * (1 - (c - T - .2) / .25) : 0;
+      ghost.style.opacity = c < T + .45 ? 1 : 0;
       moving = true;
     } else { ghost.style.opacity = 0; hintDone = true; }
   }
@@ -375,6 +377,6 @@ document.getElementById('rel').innerHTML = rel.map(i => `<li><a href="${i.href}"
 </script>
 <script src="/assets/formularze.js?v=87920fd0"></script>
 <script src="/assets/stripe/kupuje.js?v=0f123100"></script>
-<script src="/assets/en/menu.js?v=814bf187"></script>
+<script src="/assets/en/menu.js?v=21dcdcd7"></script>
 </body>
 </html>

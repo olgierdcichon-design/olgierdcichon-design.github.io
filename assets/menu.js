@@ -81,7 +81,7 @@
     window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
     top.addEventListener('focusin', () => top.classList.remove('is-hid'));
   })();  // 9.12: „Kontakt” w menu na każdej stronie (formularz i dane są w sekcji 07 na głównej)
-  if (nav && !nav.querySelector('[data-kontakt]')) {
+  if (nav && !nav.querySelector('[data-kontakt],a[href$="/kontakt/"]')) {  // 10.12: na /kontakt/ link już jest w HTML (był podwójny)
     const en = (document.documentElement.lang || '').startsWith('en'), k = document.createElement('a');
     k.setAttribute('data-kontakt', ''); k.href = (en ? '/en/' : '/') + '#kontakt'; k.textContent = en ? 'Contact' : 'Kontakt';
     nav.append(k);

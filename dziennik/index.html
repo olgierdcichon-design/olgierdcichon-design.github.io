@@ -6,7 +6,7 @@
 <meta name="description" content="Dziennik SLOY: historie przedmiotów vintage, filmy z YouTube, relacje z pchlich targów i współprace. Projektanci, marki i techniki w jednym miejscu.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=6dcc2c4c">
+<link rel="stylesheet" href="/assets/shared.css?v=b0b94e70">
 <style>
 /* DZIENNIK — hub marki (wybór właściciela 24.11.2026): plakat + serie, kolor = dekada, typ = znak.
    Hub = wejście do wszystkich treści: historie, filmy z YouTube (fasada, nie ciężki iframe), targi, współprace, leksykon haseł.
@@ -259,7 +259,7 @@ const big=p=>p.it?(p.it.approx?String(p.dec).slice(0,3)+'X':String(p.it.year)):'
 const card=(p,i)=>p.fmt==='film'
  ?`<a class="film" href="${p.href}"><span class="fr">${p.cut?`<img src="${p.cut}" alt="${(p.title||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`:`<span class="bigdisc">${disc(p.series,120)}</span>`}<span class="play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z"/></svg></span><span class="dur">${p.dur}</span></span>
    ${meta(p)}<h3>${p.title}</h3><span class="rd">Obejrzyj i&nbsp;przeczytaj →</span>${p.real?'':'<span class="demo">przykład</span>'}</a>`
- :`<a class="card" href="${p.href}" style="--r:${R[i%4]}">${meta(p)}<span class="pic"><img class="print" src="${p.mini||p.photo}" alt="${(p.title||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">${p.mfot?`<span class="fot">${p.mfot}</span>`:''}</span>
+ :`<a class="card" href="${p.href}" style="--r:${R[i%4]}">${meta(p)}<span class="pic"><img class="print${p.mfot?' foto':''}" src="${p.mini||p.photo}" alt="${(p.title||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">${p.mfot?`<span class="fot">${p.mfot}</span>`:''}</span>
    <h3>${p.title}</h3><span class="rd">Czytaj →</span>${p.real?'':'<span class="demo">przykład</span>'}</a>`;
 
 // plakat
@@ -307,6 +307,6 @@ const ld={'@context':'https://schema.org','@type':'Blog','name':'Dziennik SLOY',
 const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ld);document.head.appendChild(s);
 })();
 </script>
-<script src="/assets/menu.js?v=f2ba4e0a"></script>
+<script src="/assets/menu.js?v=a130dd2f"></script>
 </body>
 </html>
