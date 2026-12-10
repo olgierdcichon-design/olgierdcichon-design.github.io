@@ -537,7 +537,7 @@ main b,main strong,main th,article .tldr h2{font-weight:600!important}
 
 /* 10.12 właściciel (przyjęta zasada kolorów): kolor dekady tylko przy przedmiotach (linijka, kafle, karty, wpisy z kolorem dekady = styl z „#”);
    aple pod słowami w nagłówkach h1/h2: pomarańczowe; przyciski: zakup pomarańczowy, pozostałe granatowe, drugi wybór biały z granatową ramką */
-:is(h1,h2) .k:not([style*="#"]),.claim .hl{--c:var(--k70)!important}
+:is(h1,h2) .k:not([style*="#"]),article .k,.claim .hl{--c:var(--k70)!important}
 .btn.kv:not([style*="#"]){--b:var(--navy)!important;background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
 .send{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
 .send .ar{background:#fff!important}.send .ar::after{background:none!important;border-color:#fff!important}
