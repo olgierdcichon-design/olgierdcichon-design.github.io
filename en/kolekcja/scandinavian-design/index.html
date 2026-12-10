@@ -299,7 +299,7 @@ function sorts(){const ok=SORTS.filter(([v])=>S.v==='mag'||!v.startsWith('cena')
 const DOM=new Map();CATS.forEach((c,ci)=>ALL.filter(i=>i.cat===c).sort((a,b)=>(b.price||0)-(a.price||0)||a.n-b.n).forEach((it,k)=>DOM.set(it,k*CATS.length+ci)));
 const dpos=i=>DOM.has(i)?DOM.get(i):1e6+i.n;
 const cmp={dom:(a,b)=>dpos(a)-dpos(b),rok:(a,b)=>a.yearSort-b.yearSort||a.n-b.n,'rok-':(a,b)=>(b.yearSort===9999?-1:b.yearSort)-(a.yearSort===9999?-1:a.yearSort)||a.n-b.n,
-  cena:(a,b)=>a.priceNum-b.priceNum,'cena-':(a,b)=>b.priceNum-a.priceNum};
+  cena:(a,b)=>!a.priceNum-!b.priceNum||a.priceNum-b.priceNum,'cena-':(a,b)=>!a.priceNum-!b.priceNum||b.priceNum-a.priceNum};
 
 // widok
 document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;S.shown=PAGE;render()});

@@ -26,8 +26,8 @@
 .film .bigdisc{position:absolute;inset:0;display:grid;place-items:center}
 
 /* nagłówek */
-.intro{padding:34px 0 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;border-bottom:1.5px solid var(--navy)}
-.intro h1{font-weight:300;font-size:clamp(48px,7vw,104px);letter-spacing:-.03em;line-height:.95}
+.intro{padding:40px 0 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;border-bottom:1.5px solid var(--navy)}
+/*h1-spojne*/.intro h1{font-weight:300;font-size:clamp(34px,4.6vw,60px);letter-spacing:-.02em;line-height:1.08}
 .intro p{font-size:19px;max-width:30em}
 .intro .links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px}
 .intro .links a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:13px;font-weight:600;text-underline-offset:5px}
@@ -200,7 +200,7 @@ addEventListener('DOMContentLoaded',()=>{
 <main id="tresc">
 <div class="wrap">
   <section class="intro" aria-labelledby="h1">
-    <div><span class="mono">Dziennik SLOY</span><h1 id="h1">Dziennik</h1></div>
+    <div><h1 id="h1"><span class="k" style="--c:var(--k60)">Dziennik</span></h1></div>
     <div>
       <!-- lead z sloy.pl/dziennik (bez zmian) -->
       <p>Odkrywamy historie przedmiotów,<br>a&nbsp;Ty dopisujesz <span class="k" style="--c:var(--k70)">ciąg dalszy</span>.</p>

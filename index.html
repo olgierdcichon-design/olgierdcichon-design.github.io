@@ -845,7 +845,7 @@ function run(){const raw=q.value.trim(),w=norm(raw).split(' ').filter(Boolean).m
   // najpierw trafienia w nazwie/kategorii/dekadzie, potem te tylko z opisu
   const hit=IDX.filter(r=>w.every(x=>r.s.includes(x))).map((r,i)=>[r,(r.b&&!w.every(x=>r.b.includes(x)))?1:0,i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(a=>a[0]);
   if(!hit.length){res.innerHTML=`<p class="s-none">Brak wyników dla „${esc(raw)}”. <a href="/na-zamowienie/">Wypełnij brief</a> i&nbsp;zamów wymarzony produkt!</p>`;st.textContent='Brak wyników';return}
-  st.textContent=hit.length===1?'1 wynik':hit.length+' wyników';
+  st.textContent=hit.length===1?'1 wynik':hit.length+(hit.length%10>1&&hit.length%10<5&&(hit.length%100<12||hit.length%100>14)?' wyniki':' wyników');
   res.innerHTML=ORDER.map(g=>{const L=hit.filter(r=>r.g===g);if(!L.length)return'';
     return `<section class="s-grp"><h2>${g} · ${L.length}</h2><ul>${L.slice(0,MAX).map(r=>`<li><a href="${r.h}">${r.img?`<img src="${r.img}" alt="${(r.t||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}" loading="lazy">`:''}<span class="t">${esc(r.t)}</span>${r.ob?'<span class="obb">Twoje obicie</span>':''}${r.d?`<span class="d" style="--c:${r.c}">${esc(r.d)}</span>`:''}${r.p?`<span class="p">${plnTag(r.n,esc(r.p))}</span>`:''}</a></li>`).join('')}</ul>${L.length>MAX&&g!=='Pytania'?`<p class="s-none"><a href="${g==='Dziennik'?'/dziennik/':'/kolekcja/'}">Pokaż wszystkie (${L.length}) →</a></p>`:''}</section>`}).join('')}
 function open(){S.hidden=false;btn.setAttribute('aria-expanded','true');q.focus();loadFaq()}

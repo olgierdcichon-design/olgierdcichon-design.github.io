@@ -18,8 +18,8 @@
 .top nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 
 /* ---------- hero: S L Ø Y jako spis rozdziałów ---------- */
-.hero{padding:34px var(--gut) 46px}
-.eyebrow{display:block;margin-bottom:18px}
+.hero{padding:40px var(--gut) 46px}
+/*h1-spojne*/.hero h1{font-weight:300;font-size:clamp(34px,4.6vw,60px);letter-spacing:-.02em;line-height:1.08;margin-bottom:26px}
 .letters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy)}
 .letters a{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:22px 0 14px 18px;text-decoration:none;border-left:1px solid var(--line);min-height:44px}
 .letters a:first-child{border-left:0;padding-left:0}
@@ -188,8 +188,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 
 <main id="tresc">
 <section class="hero wrap" aria-labelledby="h1">
-  <span class="mono eyebrow">Our story</span>
-  <h1 id="h1" class="vh">Our story: Seems Like Only Yesterday</h1>
+  <h1 id="h1">Our <span class="k" style="--c:var(--k60)">story</span><span class="vh">: Seems Like Only Yesterday</span></h1>
   <!-- litery logo = spis rozdziałów; Ø rysowane na żywo (rysik), pierwszy dotyk kończy animację -->
   <nav class="letters" aria-label="Chapters of our story">
     <a href="#s"><span class="g" aria-hidden="true"><span>S</span></span><span class="w">Seems</span></a>
