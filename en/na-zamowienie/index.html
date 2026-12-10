@@ -6,7 +6,7 @@
 <meta name="description" content="Looking for a specific mid-century chair, sofa or lamp? Send SLOY a brief with the designer, model, colour and budget, and we’ll track it down. Vintage furniture sourcing from Kraków.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=d87ab9fa">
+<link rel="stylesheet" href="/assets/shared.css?v=64763505">
 <style>
 /* NA ZAMÓWIENIE — wariant A „arkusz + karta zlecenia” (wybór właściciela 23.11.2026)
    Treść i pola z sloy.pl/na-zamowienie. Formularz = arkusz rysunkowy (jak formularz kontaktowy na głównej),
@@ -203,7 +203,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <meta property="og:description" content="Looking for a specific mid-century chair, sofa or lamp? Send SLOY a brief with the designer, model, colour and budget, and we’ll track it down. Vintage furniture sourcing from Kraków.">
 <meta property="og:image" content="https://sloy.pl/assets/strona-glowna/photo/sofa-veranda-vico-magistretti-cassina-wlochy-1983.webp">
 <link rel="stylesheet" href="/assets/zgody/zgody.css?v=bd3f0815">
-<script defer src="/assets/zgody/zgody.js?v=2f528080" data-polityka="/en/polityka-prywatnosci/#cookies"></script>
+<script defer src="/assets/zgody/zgody.js?v=2f6a849f" data-polityka="/en/polityka-prywatnosci/#cookies"></script>
 </head>
 <body>
 <a class="skip" href="#brief-start">Skip to the form</a>
@@ -234,7 +234,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 
   <fieldset class="blk" id="brief-start" tabindex="-1"><legend>The piece</legend>
     <div class="cells">
-      <fieldset class="c w"><legend>Category</legend><div class="opts" id="o-cat"></div></fieldset>
+      <fieldset class="c w"><legend>Category<i>required</i></legend><div class="opts" id="o-cat"></div></fieldset>
       <fieldset class="c w"><legend>Period<i>choose any</i></legend><div class="opts" id="o-per"></div></fieldset>
       <p class="c"><label for="f-des">Designer or maker</label><input type="text" id="f-des" name="designer" placeholder="e.g. Vico Magistretti, Cassina"></p>
       <p class="c"><label for="f-mod">Model</label><input type="text" id="f-mod" name="model" placeholder="e.g. Veranda"></p>
@@ -249,7 +249,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 
   <fieldset class="blk"><legend>Budget and timing</legend>
     <div class="cells">
-      <div class="c w"><label for="f-bud" id="l-bud">Budget for the piece, excluding delivery (PLN)</label>
+      <div class="c w"><label for="f-bud" id="l-bud">Budget for the piece, excluding delivery (PLN)<i>required</i></label>
         <div class="budget"><input type="range" id="f-bud-r" min="500" max="30000" step="250" value="500" class="unset" aria-labelledby="l-bud" aria-valuetext="not given">
           <span class="amt"><input type="number" id="f-bud" name="budget" aria-describedby="bud-n" min="500" step="50" value="" placeholder="?" inputmode="numeric"><span class="zl">PLN</span></span></div>
         <div class="opts"><label class="opt box"><input type="checkbox" id="f-plus" name="plus20">I can go up to 20% higher for an exceptional piece</label></div><p class="note" id="bud-n" style="padding:10px 0 0">Your budget should cover the piece and the work of finding it. If it’s too low, we’ll tell you straight away.</p></div>
@@ -318,7 +318,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   <div><a class="fmap" href="https://maps.google.com/?cid=6932175115155097903" target="_blank" rel="noopener">
     <img src="/assets/mapa-przewoz-biala.svg" width="720" height="400" loading="lazy" alt="How to find us: SLOY warehouse, ul. Przewóz 34, Kraków">
     <span class="mono">ul.&nbsp;Przewóz 34 (entrance from ul.&nbsp;Myśliwska), Kraków · visits by appointment · navigate to the pin, not the address: Google Maps ↗</span></a></div>
-</div><nav class="wrap flegal" aria-label="Legal"><a href="/en/regulamin/">Terms and conditions</a><a href="/en/polityka-prywatnosci/">Privacy and cookies</a><a href="/en/zwroty/">Returns and complaints</a><button type="button" class="zgody-otworz" data-cookie-settings>Cookie settings</button></nav></footer>
+</div><nav class="wrap flegal" aria-label="Legal"><a href="/en/regulamin/">Terms and conditions</a><a href="/en/polityka-prywatnosci/">Privacy and cookies</a><a href="/en/zwroty/">Returns and complaints</a><a href="/en/dostepnosc/">Accessibility</a><button type="button" class="zgody-otworz" data-cookie-settings>Cookie settings</button></nav></footer>
 
 <script src="/assets/data-glowna-en.js?v=491b3493"></script>
 <script src="/assets/lots-en.js?v=af357d36"></script>
@@ -397,7 +397,7 @@ F.addEventListener('submit',e=>{e.preventDefault();
   sloySend(F,'brief',$('send-row').querySelector('.send'),()=>{$('send-row').hidden=true;$('ok').hidden=false;$('mbar').classList.add('off');$('ok').focus()},src?{similar:P}:{})});
 </script>
 <script src="/assets/formularze.js?v=87920fd0"></script>
-<script src="/assets/en/menu.js?v=a88b0bed"></script>
+<script src="/assets/en/menu.js?v=21dcdcd7"></script>
 <script>
 // 10.12: budżet w walucie z nagłówka; do wysyłki zawsze złote (kurs jak w menu.js)
 (()=>{const R=4.25,r=$('f-bud-r'),n=$('f-bud'),l=$('l-bud'),z=n.parentNode.querySelector('.zl'),en=document.documentElement.lang==='en',base=l.textContent.replace(/\s*\((PLN|EUR|zł)\)/,''),h=document.createElement('input');

@@ -6,7 +6,7 @@
 <meta name="description" content="Podaj markę, model, projektanta, kolor i budżet, a poszukamy. To może potrwać od kilku tygodni do kilku miesięcy. Umowa i zadatek.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=d87ab9fa">
+<link rel="stylesheet" href="/assets/shared.css?v=64763505">
 <style>
 /* NA ZAMÓWIENIE — wariant A „arkusz + karta zlecenia” (wybór właściciela 23.11.2026)
    Treść i pola z sloy.pl/na-zamowienie. Formularz = arkusz rysunkowy (jak formularz kontaktowy na głównej),
@@ -203,7 +203,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <meta property="og:description" content="Podaj markę, model, projektanta, kolor i budżet, a poszukamy. To może potrwać od kilku tygodni do kilku miesięcy. Umowa i zadatek.">
 <meta property="og:image" content="https://sloy.pl/assets/strona-glowna/photo/sofa-veranda-vico-magistretti-cassina-wlochy-1983.webp">
 <link rel="stylesheet" href="/assets/zgody/zgody.css?v=bd3f0815">
-<script defer src="/assets/zgody/zgody.js?v=2f528080" data-polityka="/polityka-prywatnosci/#cookies"></script>
+<script defer src="/assets/zgody/zgody.js?v=2f6a849f" data-polityka="/polityka-prywatnosci/#cookies"></script>
 </head>
 <body>
 <a class="skip" href="#brief-start">Przejdź do formularza</a>
@@ -234,7 +234,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 
   <fieldset class="blk" id="brief-start" tabindex="-1"><legend>Przedmiot</legend>
     <div class="cells">
-      <fieldset class="c w"><legend>Kategoria</legend><div class="opts" id="o-cat"></div></fieldset>
+      <fieldset class="c w"><legend>Kategoria<i>wymagane</i></legend><div class="opts" id="o-cat"></div></fieldset>
       <fieldset class="c w"><legend>Okres<i>można kilka</i></legend><div class="opts" id="o-per"></div></fieldset>
       <p class="c"><label for="f-des">Projektant lub producent</label><input type="text" id="f-des" name="designer" placeholder="np. Vico Magistretti, Cassina"></p>
       <p class="c"><label for="f-mod">Model</label><input type="text" id="f-mod" name="model" placeholder="np. Veranda"></p>
@@ -249,7 +249,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 
   <fieldset class="blk"><legend>Budżet i termin</legend>
     <div class="cells">
-      <div class="c w"><label for="f-bud" id="l-bud">Budżet za przedmiot, bez transportu</label>
+      <div class="c w"><label for="f-bud" id="l-bud">Budżet za przedmiot, bez transportu<i>wymagane</i></label>
         <div class="budget"><input type="range" id="f-bud-r" min="500" max="30000" step="250" value="500" class="unset" aria-labelledby="l-bud" aria-valuetext="nie podano">
           <span class="amt"><input type="number" id="f-bud" name="budget" aria-describedby="bud-n" min="500" step="50" value="" placeholder="?" inputmode="numeric"><span class="zl">zł</span></span></div>
         <div class="opts"><label class="opt box"><input type="checkbox" id="f-plus" name="plus20">Mogę dołożyć do 20%, jeśli egzemplarz będzie wyjątkowy</label></div><p class="note" id="bud-n" style="padding:10px 0 0">Budżet ma pokryć przedmiot i&nbsp;pracę przy szukaniu. Jeśli kwota jest za niska, od&nbsp;razu to powiemy.</p></div>
@@ -319,7 +319,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   <div><a class="fmap" href="https://maps.google.com/?cid=6932175115155097903" target="_blank" rel="noopener">
     <img src="/assets/mapa-przewoz-biala.svg" width="720" height="400" loading="lazy" alt="Plan dojazdu: magazyn SLOY, ul. Przewóz 34, Kraków">
     <span class="mono">ul.&nbsp;Przewóz 34 (wjazd od ul.&nbsp;Myśliwskiej), Kraków · wizyty po umówieniu · prowadź z pinezki, nie z adresu: Mapy Google ↗</span></a></div>
-</div><nav class="wrap flegal" aria-label="Dokumenty"><a href="/regulamin/">Regulamin</a><a href="/polityka-prywatnosci/">Polityka prywatności i&nbsp;cookies</a><a href="/zwroty/">Odstąpienie i&nbsp;reklamacje</a><button type="button" class="zgody-otworz" data-cookie-settings>Ustawienia cookies</button></nav></footer>
+</div><nav class="wrap flegal" aria-label="Dokumenty"><a href="/regulamin/">Regulamin</a><a href="/polityka-prywatnosci/">Polityka prywatności i&nbsp;cookies</a><a href="/zwroty/">Odstąpienie i&nbsp;reklamacje</a><a href="/dostepnosc/">Dostępność</a><button type="button" class="zgody-otworz" data-cookie-settings>Ustawienia cookies</button></nav></footer>
 
 <script src="/assets/data-glowna.js?v=4f2a50c7"></script>
 <script src="/assets/lots.js?v=548a1d14"></script>
@@ -398,7 +398,7 @@ F.addEventListener('submit',e=>{e.preventDefault();
   sloySend(F,'brief',$('send-row').querySelector('.send'),()=>{$('send-row').hidden=true;$('ok').hidden=false;$('mbar').classList.add('off');$('ok').focus()},src?{similar:P}:{})});
 </script>
 <script src="/assets/formularze.js?v=87920fd0"></script>
-<script src="/assets/menu.js?v=178d2d75"></script>
+<script src="/assets/menu.js?v=a130dd2f"></script>
 <script>
 // 10.12: budżet w walucie z nagłówka; do wysyłki zawsze złote (kurs jak w menu.js)
 (()=>{const R=4.25,r=$('f-bud-r'),n=$('f-bud'),l=$('l-bud'),z=n.parentNode.querySelector('.zl'),en=document.documentElement.lang==='en',base=l.textContent.replace(/\s*\((PLN|EUR|zł)\)/,''),h=document.createElement('input');

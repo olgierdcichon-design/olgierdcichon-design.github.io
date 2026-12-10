@@ -108,15 +108,3 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !p.hidden) { set(false); btn.focus(); } });
   matchMedia('(min-width:960px)').addEventListener('change', e => { if (e.matches) set(false); });
 })();
-<script>
-// 10.12: budżet w walucie z nagłówka; do wysyłki zawsze złote (kurs jak w menu.js)
-(()=>{const R=4.25,r=$('f-bud-r'),n=$('f-bud'),l=$('l-bud'),z=n.parentNode.querySelector('.zl'),en=document.documentElement.lang==='en',base=l.textContent.replace(/\s*\((PLN|EUR|zł)\)/,''),h=document.createElement('input');
-h.type='hidden';h.name='budget';n.removeAttribute('name');n.after(h);let c='PLN';
-const pln=()=>{h.value=n.value?(c==='EUR'?Math.round(n.value*R):n.value):''};
-const set=()=>{const nc=document.querySelector('[data-cur][aria-pressed=true]')?.dataset.cur||'PLN',e=nc==='EUR';
- if(nc!==c){const v=n.value;c=nc;r.min=e?100:500;r.max=e?7000:30000;r.step=e?50:250;n.min=r.min;n.step=e?10:50;if(v)n.value=e?Math.round(v/R/10)*10:Math.round(v*R/50)*50;r.value=n.value||r.min}
- n.dataset.s=z.textContent=e?'€':(en?'PLN':'zł');if(en)l.textContent=base+' ('+(e?'EUR':'PLN')+')';pln();sync()};
-n.addEventListener('input',pln);r.addEventListener('input',pln);
-document.addEventListener('click',e=>{if(e.target.closest('[data-cur]'))setTimeout(set)});set()})();
-</script>
-</body>

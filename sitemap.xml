@@ -2670,4 +2670,12 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/zwroty/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/zwroty/"/>
 </url>
-</urlset>
+<url><loc>https://sloy.pl/dostepnosc/</loc><lastmod>2026-12-10</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dostepnosc/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/dostepnosc/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dostepnosc/"/>
+</url><url><loc>https://sloy.pl/en/dostepnosc/</loc><lastmod>2026-12-10</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dostepnosc/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/dostepnosc/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dostepnosc/"/>
+</url></urlset>

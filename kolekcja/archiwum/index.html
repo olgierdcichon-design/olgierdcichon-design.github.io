@@ -6,7 +6,7 @@
 <meta name="description" content="Lampy, meble i dodatki vintage z lat 50.–2000, które mają już nowe domy. Szukasz podobnego przedmiotu? Zamów poszukiwania w SLOY.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shared.css?v=d87ab9fa">
+<link rel="stylesheet" href="/assets/shared.css?v=64763505">
 <style>
 /* STRONA KOLEKCJI — wariant A „linijka jako filtr” (wybór właściciela 23.11.2026)
    Linijka dekad z głównej (sekcja 01) w niskiej wersji = filtr dekad; pod nią kategorie, dostawa, sortowanie;
@@ -178,7 +178,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <meta property="og:description" content="Lampy, meble i dodatki vintage z lat 50.–2000, które mają już nowe domy. Szukasz podobnego przedmiotu? Zamów poszukiwania w SLOY.">
 <meta property="og:image" content="https://sloy.pl/assets/strona-glowna/photo/sofa-veranda-vico-magistretti-cassina-wlochy-1983.webp">
 <link rel="stylesheet" href="/assets/zgody/zgody.css?v=bd3f0815">
-<script defer src="/assets/zgody/zgody.js?v=2f528080" data-polityka="/polityka-prywatnosci/#cookies"></script>
+<script defer src="/assets/zgody/zgody.js?v=2f6a849f" data-polityka="/polityka-prywatnosci/#cookies"></script>
 </head>
 <body>
 <a class="skip" href="#lista">Przejdź do listy przedmiotów</a>
@@ -238,7 +238,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   <div><a class="fmap" href="https://maps.google.com/?cid=6932175115155097903" target="_blank" rel="noopener">
     <img src="/assets/mapa-przewoz-biala.svg" width="720" height="400" loading="lazy" alt="Plan dojazdu: magazyn SLOY, ul. Przewóz 34, Kraków">
     <span class="mono">ul.&nbsp;Przewóz 34 (wjazd od ul.&nbsp;Myśliwskiej), Kraków · wizyty po umówieniu · prowadź z pinezki, nie z adresu: Mapy Google ↗</span></a></div>
-</div><nav class="wrap flegal" aria-label="Dokumenty"><a href="/regulamin/">Regulamin</a><a href="/polityka-prywatnosci/">Polityka prywatności i&nbsp;cookies</a><a href="/zwroty/">Odstąpienie i&nbsp;reklamacje</a><button type="button" class="zgody-otworz" data-cookie-settings>Ustawienia cookies</button></nav></footer>
+</div><nav class="wrap flegal" aria-label="Dokumenty"><a href="/regulamin/">Regulamin</a><a href="/polityka-prywatnosci/">Polityka prywatności i&nbsp;cookies</a><a href="/zwroty/">Odstąpienie i&nbsp;reklamacje</a><a href="/dostepnosc/">Dostępność</a><button type="button" class="zgody-otworz" data-cookie-settings>Ustawienia cookies</button></nav></footer>
 
 <script src="/assets/lots.js?v=548a1d14"></script>
 <script src="/assets/shared.js?v=bc7a8d63"></script>
@@ -275,10 +275,9 @@ DECS.forEach(d=>{const b=document.createElement('button');b.type='button';b.clas
   b.onclick=()=>{if(b.dataset.go){location.href=b.dataset.go;return}if(b.getAttribute('aria-disabled')==='true')return;S.dec=S.dec===d?null:d;S.shown=PAGE;render()};segs.appendChild(b)});
 // kategorie i dostawa
 const chip=(txt,on)=>`<button type="button" class="chip" aria-pressed="${on}">${txt}<span class="x" aria-hidden="true">×</span></button>`; /* 3.12 właściciel: wybrany filtr z „×”, jak styl */
-function szare(){if(!/(design-|wloski-design|scandinavian-design|italian-design|polish-design|german-design)/.test(location.pathname))return;[...$('gcat').querySelectorAll('.chip')].forEach((b,i)=>{const ob=b.id==='gob';if(b.getAttribute('aria-pressed')==='true'||ALL.some(x=>x.sold===(S.v==='sold')&&(ob?!!x.obicie:x.cat===CATS[i])))return;b.disabled=true;b.setAttribute('aria-disabled','true');b.title=document.documentElement.lang.startsWith('en')?'None in this style':'Brak w tym stylu';b.querySelector('.x').remove()})}
 function groups(){
   $('gcat').innerHTML='<legend>Kategoria</legend>'+CATS.map(c=>chip(c,S.cat===slug(c))).join('');
-  [...$('gcat').querySelectorAll('.chip')].forEach((b,i)=>b.onclick=()=>{const v=slug(CATS[i]);S.cat=S.cat===v?null:v;S.shown=PAGE;render();refocus('gcat',i)});if(/(design-|wloski-design|scandinavian-design|italian-design|polish-design|german-design)/.test(location.pathname)||ALL.some(i=>i.obicie&&!i.sold)){$('gcat').insertAdjacentHTML('beforeend',chip('Twoje obicie',S.ob).replace('class="chip"','class="chip" id="gob"'));$('gob').onclick=()=>{S.ob=!S.ob;S.shown=PAGE;render();$('gob').focus()}}szare()}
+  [...$('gcat').querySelectorAll('.chip')].forEach((b,i)=>b.onclick=()=>{const v=slug(CATS[i]);S.cat=S.cat===v?null:v;S.shown=PAGE;render();refocus('gcat',i)});if(ALL.some(i=>i.obicie&&!i.sold)){$('gcat').insertAdjacentHTML('beforeend',chip('Twoje obicie',S.ob).replace('class="chip"','class="chip" id="gob"'));$('gob').onclick=()=>{S.ob=!S.ob;S.shown=PAGE;render();$('gob').focus()}}}
 /* Dostawa (23.11.2026): bez filtra i bez „Transport: …” na kartach — na liście wybiera się oczami (przedmiot, dekada, cena);
    pełna informacja o dostawie jest na stronie produktu, przy cenie i „Kupuję”. Jeśli wróci, to jako jeden przełącznik „Wyślemy paczką”. */
 // przyciski grup są rysowane od nowa — fokus wraca na ten sam przycisk (klawiatura nie gubi miejsca)
@@ -345,6 +344,6 @@ addEventListener('keydown',e=>{if(!panel.classList.contains('open'))return;if(e.
 matchMedia('(min-width:901px)').addEventListener('change',e=>{if(!e.matches||!panel.classList.contains('open'))return;closeP();$('gcat').querySelector('.chip').focus()});
 render();
 </script>
-<script src="/assets/menu.js?v=178d2d75"></script>
+<script src="/assets/menu.js?v=a130dd2f"></script>
 </body>
 </html>
