@@ -497,3 +497,6 @@ a:hover>.roll>span+span,button:hover>.roll>span+span,a:focus-visible>.roll>span+
 @media(prefers-reduced-motion:reduce){.filters,.kside,.side,.card-col,.buycol,.toc{transition:none}}
 /* 9.12 wlasciciel: przelacznik W magazynie / Sprzedane, plakietki i pasek informacji tez prostokatne (bez pigulki wokol prostokata) */
 .views,.pchip,.infobar{border-radius:0!important}
+
+/* 10.12 właściciel: na dużych ekranach pasek USP o krok większy (22 px); poniżej 1600 px zostaje 17 px, bo się łamie */
+@media(min-width:1600px){main .strip li>span,main .strip li .k{font-size:var(--t-l)!important}}
