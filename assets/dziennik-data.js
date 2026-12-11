@@ -92,7 +92,7 @@
       title: 'Tufting na krześle Labofa: SLOY × Kasia Sobala z „Meble z Powrotem”',
       lead: 'Krzesło obrotowe Labofa z lat 60. w ręcznie tuftowanym obiciu Kasi Sobali. Jak powstało obicie i co zostało z duńskiego oryginału.',
       img: '/assets/meb-164/labofa-swivel-chair-with-hand-tufted-upholstery-by-kasia-sobala-meb-164-1.webp', tags: ['Tufting', 'Labofa', 'Kasia Sobala', 'Meble z Powrotem'] },
-    { slug: 'fat-lava-jak-rozpoznac', mini: '/assets/dziennik-foto/miniatura-roth-keramik-dzbanek.webp', mfot: 'Fot. Joostik, CC0', series: 'design', real: true, date: '2026-12-02', min: 7, href: '/dziennik/fat-lava-jak-rozpoznac/',
+    { slug: 'fat-lava-jak-rozpoznac', mini: '/assets/dziennik-foto/miniatura-swiecznik-fat-lava-dek-100.webp', series: 'design', real: true, date: '2026-12-02', min: 7, href: '/dziennik/fat-lava-jak-rozpoznac/',
       title: 'Fat lava: jak rozpoznać zachodnioniemiecką ceramikę?',
       lead: 'Fat lava to ceramika z RFN o grubym, chropowatym szkliwie. Szkliwo, spód, numer wzoru i stan.',
       item: 'kinkiet-ceramiczny-pan-leuchten-fat-lava', tags: ['Fat lava', 'Ceramika RFN', 'Pan Leuchten'] },

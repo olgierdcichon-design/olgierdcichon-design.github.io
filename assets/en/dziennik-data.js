@@ -93,7 +93,7 @@
       title: 'A hand-tufted Labofa chair: SLOY × Kasia Sobala of “Meble z Powrotem”',
       lead: 'A 1960s Labofa swivel chair in a hand-tufted cover by artist Kasia Sobala. How the upholstery was made, and what’s left of the Danish original.',
       img: '/assets/meb-164/labofa-swivel-chair-with-hand-tufted-upholstery-by-kasia-sobala-meb-164-1.webp', tags: ['Tufting', 'Labofa', 'Kasia Sobala', 'Meble z Powrotem'] },
-    { slug: 'fat-lava-how-to-identify', mini: '/assets/dziennik-foto/miniatura-roth-keramik-dzbanek.webp', mfot: 'Photo: Joostik, CC0', series: 'design', real: true, date: '2026-12-02', min: 7, href: '/en/journal/fat-lava-how-to-identify/',
+    { slug: 'fat-lava-how-to-identify', mini: '/assets/dziennik-foto/miniatura-swiecznik-fat-lava-dek-100.webp',series: 'design', real: true, date: '2026-12-02', min: 7, href: '/en/journal/fat-lava-how-to-identify/',
       title: 'Fat lava: how to identify West German pottery',
       lead: 'Fat lava is West German pottery with a thick, crusty glaze. The glaze, the base, the shape number and the condition.',
       item: 'kinkiet-ceramiczny-pan-leuchten-fat-lava', tags: ['Fat lava', 'West German pottery', 'Pan Leuchten'] },
