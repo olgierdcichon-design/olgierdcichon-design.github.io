@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'formy-zastane-maciej-czarnecki', mini: '/assets/dziennik-foto/czarnecki-album.webp', series: 'formy', real: true, date: '2026-12-11', min: 7, href: '/en/journal/found-forms-maciej-czarnecki/',
+      title: 'Maciej Czarnecki: photographing Polish modernism before it disappears',
+      lead: 'He arrived at a paper mill to find a pile of rubble. A conversation about vanishing modernism and his new book.',
+      img: '/assets/dziennik-foto/czarnecki-album.webp', tags: ['Found forms', 'Modernism'] },
     { slug: 'pinterest-predicts-2027-interior-trends', mini: '/assets/dziennik-foto/pinterest-murano-zyrandol.webp', mfot: 'Photo: Didier Descouens, CC BY-SA 4.0', series: 'design', real: true, date: '2026-12-08', min: 6, href: '/en/journal/pinterest-predicts-2027-interior-trends/',
       title: 'Pinterest Predicts 2027: interior trends with a past',
       lead: 'Five interior trends from Pinterest’s report: Murano glass, patina, records on the shelf, purple with red and the hotel at home. Plus how to read the percentages. I cover them in the film too.',

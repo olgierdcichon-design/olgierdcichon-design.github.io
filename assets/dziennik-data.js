@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'formy-zastane-maciej-czarnecki', mini: '/assets/dziennik-foto/czarnecki-album.webp', series: 'formy', real: true, date: '2026-12-11', min: 7, href: '/dziennik/formy-zastane-maciej-czarnecki/',
+      title: 'Maciej Czarnecki i „Turysta futurysta”: zanim modernizm zniknie',
+      lead: 'Do papierni w Bystrzycy Kłodzkiej przyjechał na kupę gruzu. Rozmowa o modernizmie, który znika, i o nowej książce.',
+      img: '/assets/dziennik-foto/czarnecki-album.webp', tags: ['Formy zastane', 'Modernizm'] },
     { slug: 'pinterest-predicts-2027-trendy-wnetrza', mini: '/assets/dziennik-foto/pinterest-murano-zyrandol.webp', mfot: 'Fot. Didier Descouens, CC BY-SA 4.0', series: 'design', real: true, date: '2026-12-08', min: 7, href: '/dziennik/pinterest-predicts-2027-trendy-wnetrza/',
       title: 'Pinterest Predicts 2027: trendy we wnętrzach, które mają przeszłość',
       lead: 'Pięć trendów wnętrzarskich z raportu Pinteresta: szkło z Murano, patyna, płyty na półce, fiolet z czerwienią i hotel w domu. Do tego, jak czytać procenty. Omawiam je też w filmie.',

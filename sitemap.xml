@@ -2678,4 +2678,14 @@
   <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dostepnosc/"/>
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/dostepnosc/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dostepnosc/"/>
-</url></urlset>
+</url><url><loc>https://sloy.pl/dziennik/formy-zastane-maciej-czarnecki/</loc><lastmod>2026-12-11</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/formy-zastane-maciej-czarnecki/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/found-forms-maciej-czarnecki/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/formy-zastane-maciej-czarnecki/"/>
+</url>
+<url><loc>https://sloy.pl/en/journal/found-forms-maciej-czarnecki/</loc><lastmod>2026-12-11</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/formy-zastane-maciej-czarnecki/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/found-forms-maciej-czarnecki/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/formy-zastane-maciej-czarnecki/"/>
+</url>
+</urlset>
