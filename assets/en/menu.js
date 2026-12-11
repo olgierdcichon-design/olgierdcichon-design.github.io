@@ -117,6 +117,7 @@
   }
   const sel = 'main h1,main h2,main h3,main p,main li,main figcaption,main dd,footer p';
   const fix = () => document.querySelectorAll(sel).forEach(e => {
+    if (e.closest('.usp')) return; // 11.12: podpisy USP w wąskich kafelkach muszą się zawijać
     const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), nodes = [];
     let n; while ((n = w.nextNode())) nodes.push(n);
     nodes.forEach((t, i) => {
