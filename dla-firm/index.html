@@ -256,5 +256,17 @@ F.addEventListener('submit',e=>{e.preventDefault();const m=$('f-mail'),noType=!F
 </script>
 <script src="/assets/formularze.js?v=87920fd0"></script>
 <script src="/assets/menu.js?v=93a944e9"></script>
+<script id="bud-firmy">
+// 11.12: budżet w walucie z nagłówka; do wysyłki zawsze złote (kurs jak w menu.js)
+(()=>{const R=4.25,n=document.getElementById('f-bud'),l=n.closest('.c').querySelector('label'),z=n.parentNode.querySelector('.zl'),en=document.documentElement.lang==='en',h=document.createElement('input');
+h.type='hidden';h.name='budget';n.removeAttribute('name');n.after(h);let c='PLN';
+const pln=()=>{h.value=n.value&&!n.disabled?Math.round(c==='EUR'?n.value*R:n.value):''};
+const set=()=>{const nc=document.querySelector('[data-cur][aria-pressed=true]')?.dataset.cur||'PLN',e=nc==='EUR';
+ if(nc!==c){const v=n.value;c=nc;if(v)n.value=Math.round((e?v/R:v*R)/100)*100}
+ z.textContent=e?'€':(en?'PLN':'zł');n.placeholder=(en?'e.g. ':'np. ')+(e?'5000':'20000');
+ if(en)l.firstChild.textContent=l.firstChild.textContent.replace(/\((PLN|EUR)\)/,e?'(EUR)':'(PLN)');pln()};
+n.addEventListener('input',pln);document.addEventListener('change',()=>setTimeout(pln));
+document.addEventListener('click',e=>{if(e.target.closest('[data-cur]'))setTimeout(set)});addEventListener('load',set);set()})();
+</script>
 </body>
 </html>
