@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'wspolczesni-polscy-projektanci', mini: '/assets/dziennik-foto/projektanci-jeglinska.webp', series: 'design', real: true, date: '2026-12-12', min: 8, href: '/dziennik/wspolczesni-polscy-projektanci/',
+      title: 'Współcześni polscy projektanci: 14 nazwisk, które warto znać',
+      lead: 'Kanapa przecięta na pół, fotel z plasteliny i frędzle z drukarki 3D. 14 projektantów i studiów, od których dobrze zacząć. Z filmem.',
+      img: '/assets/dziennik-foto/projektanci-jeglinska.webp', tags: ['Polski design', 'Projektanci'] },
     { slug: 'formy-zastane-maciej-czarnecki', mini: '/assets/dziennik-foto/czarnecki-album.webp', series: 'formy', real: true, date: '2026-12-11', min: 7, href: '/dziennik/formy-zastane-maciej-czarnecki/',
       title: 'Maciej Czarnecki i „Turysta futurysta”: zanim modernizm zniknie',
       lead: 'Do papierni w Bystrzycy Kłodzkiej przyjechał na kupę gruzu. Rozmowa o modernizmie, który znika, i o nowej książce.',

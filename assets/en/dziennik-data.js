@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'contemporary-polish-designers', mini: '/assets/dziennik-foto/projektanci-jeglinska.webp', series: 'design', real: true, date: '2026-12-12', min: 8, href: '/en/journal/contemporary-polish-designers/',
+      title: 'Contemporary Polish designers: 14 names worth knowing',
+      lead: 'A sofa cut in half, an armchair made in plasticine and fringes from a 3D printer. 14 designers and studios to start with. With a film.',
+      img: '/assets/dziennik-foto/projektanci-jeglinska.webp', tags: ['Polish design', 'Designers'] },
     { slug: 'formy-zastane-maciej-czarnecki', mini: '/assets/dziennik-foto/czarnecki-album.webp', series: 'formy', real: true, date: '2026-12-11', min: 7, href: '/en/journal/found-forms-maciej-czarnecki/',
       title: 'Maciej Czarnecki: photographing Polish modernism before it disappears',
       lead: 'He arrived at a paper mill to find a pile of rubble. A conversation about vanishing modernism and his new book.',

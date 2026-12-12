@@ -2688,4 +2688,14 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/found-forms-maciej-czarnecki/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/formy-zastane-maciej-czarnecki/"/>
 </url>
+<url><loc>https://sloy.pl/dziennik/wspolczesni-polscy-projektanci/</loc><lastmod>2026-12-12</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/wspolczesni-polscy-projektanci/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/contemporary-polish-designers/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/wspolczesni-polscy-projektanci/"/>
+</url>
+<url><loc>https://sloy.pl/en/journal/contemporary-polish-designers/</loc><lastmod>2026-12-12</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/wspolczesni-polscy-projektanci/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/contemporary-polish-designers/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/wspolczesni-polscy-projektanci/"/>
+</url>
 </urlset>
