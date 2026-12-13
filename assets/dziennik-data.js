@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'stol-wigilijny-vintage', series: 'sloy', real: true, date: '2026-12-13', min: 5, href: '/dziennik/stol-wigilijny-vintage/',
+      title: 'Stół wigilijny z vintage: patery, kamionka, świeczniki, zastawa',
+      lead: 'Jak połączyć zastawę z różnych kompletów, patery, kamionkę i świeczniki, żeby świąteczny stół grał jak całość.',
+      img: '/assets/dziennik-foto/miniatura-stol-wigilijny.webp', tags: ['Stół wigilijny', 'Zastawa vintage', 'Święta'] },
     { slug: 'wspolczesni-polscy-projektanci', mini: '/assets/dziennik-foto/projektanci-pani-jurek-2.webp', series: 'design', real: true, date: '2026-12-12', min: 8, href: '/dziennik/wspolczesni-polscy-projektanci/',
       title: 'Współcześni polscy projektanci: 14 nazwisk, które warto znać',
       lead: 'Kanapa przecięta na pół, fotel z plasteliny i frędzle z drukarki 3D. 14 projektantów i studiów, od których dobrze zacząć. Z filmem.',

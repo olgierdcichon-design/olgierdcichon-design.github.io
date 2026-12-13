@@ -2698,4 +2698,14 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/contemporary-polish-designers/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/wspolczesni-polscy-projektanci/"/>
 </url>
+<url><loc>https://sloy.pl/dziennik/stol-wigilijny-vintage/</loc><lastmod>2026-12-13</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/stol-wigilijny-vintage/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/vintage-christmas-table/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/stol-wigilijny-vintage/"/>
+</url>
+<url><loc>https://sloy.pl/en/journal/vintage-christmas-table/</loc><lastmod>2026-12-13</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/stol-wigilijny-vintage/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/vintage-christmas-table/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/stol-wigilijny-vintage/"/>
+</url>
 </urlset>

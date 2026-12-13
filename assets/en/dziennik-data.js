@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'vintage-christmas-table', series: 'sloy', real: true, date: '2026-12-13', min: 5, href: '/en/journal/vintage-christmas-table/',
+      title: 'A vintage Christmas table: serving dishes, stoneware, candlesticks, tableware',
+      lead: 'How to mix tableware from different sets, serving dishes, stoneware and candlesticks so a festive table works as a whole.',
+      img: '/assets/dziennik-foto/miniatura-stol-wigilijny.webp', tags: ['Christmas table', 'Vintage tableware', 'Christmas'] },
     { slug: 'contemporary-polish-designers', mini: '/assets/dziennik-foto/projektanci-pani-jurek-2.webp', series: 'design', real: true, date: '2026-12-12', min: 8, href: '/en/journal/contemporary-polish-designers/',
       title: 'Contemporary Polish designers: 14 names worth knowing',
       lead: 'A sofa cut in half, an armchair made in plasticine and fringes from a 3D printer. 14 designers and studios to start with. With a film.',
