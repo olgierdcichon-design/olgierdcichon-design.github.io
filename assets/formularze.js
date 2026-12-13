@@ -113,8 +113,14 @@
     btn.disabled = false;
     btn.removeAttribute('aria-busy');
     form.sloyBusy = false;
-    if (res.ok) onOk(res); else showError(form, btn, res);
+    if (res.ok) { onOk(res); mierz(kind); } else showError(form, btn, res);
   };
+
+  /* GA4: samo „wysłano zapytanie” i rodzaj formularza, bez treści i danych osoby. gtag istnieje dopiero po zgodzie (zgody.js). */
+  function mierz(kind) {
+    if (kind === 'zwrot' || typeof window.gtag !== 'function') return; // zwrot to nie zapytanie
+    try { window.gtag('event', 'generate_lead', { form_type: kind }); } catch (e) { /* pomiar nie może zepsuć formularza */ }
+  }
 
   /* zwrot: numer i data pod „Dziękujemy”; bez potwierdzenia e-mail prosimy je zapisać. Tylko textContent. */
   window.sloyRef = function (box, res) {
