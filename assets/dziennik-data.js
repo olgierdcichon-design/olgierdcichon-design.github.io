@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'hotel-cracovia-dom-aukcyjny-cracoviac', mini: '/assets/dziennik-foto/cracoviac-szezlong-colani.webp', series: 'sloy', real: true, date: '2026-12-14', min: 3, href: '/dziennik/hotel-cracovia-dom-aukcyjny-cracoviac/',
+      title: 'Hotel Cracovia: co jest w nim dzisiaj?',
+      lead: 'Dawny hotel w Krakowie, dom aukcyjny Cracoviac i pierwsza aukcja: Mehoffer, Weiss i Luigi Colani.',
+      img: '/assets/dziennik-foto/cracoviac-szezlong-colani.webp', tags: ['Architektura', 'Kraków', 'Luigi Colani'] },
     { slug: 'stol-wigilijny-vintage', series: 'sloy', real: true, date: '2026-12-13', min: 5, href: '/dziennik/stol-wigilijny-vintage/',
       title: 'Stół wigilijny z vintage: patery, kamionka, świeczniki, zastawa',
       lead: 'Jak połączyć zastawę z różnych kompletów, patery, kamionkę i świeczniki, żeby świąteczny stół grał jak całość.',

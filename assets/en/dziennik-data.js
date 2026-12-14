@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'hotel-cracovia-krakow-auction-house', mini: '/assets/dziennik-foto/cracoviac-szezlong-colani.webp', series: 'sloy', real: true, date: '2026-12-14', min: 3, href: '/en/journal/hotel-cracovia-krakow-auction-house/',
+      title: 'Hotel Cracovia in Kraków: what is inside today?',
+      lead: 'A former modernist hotel, the Cracoviac auction house and its first sale: Mehoffer, Weiss and Luigi Colani.',
+      img: '/assets/dziennik-foto/cracoviac-szezlong-colani.webp', tags: ['Architecture', 'Kraków', 'Luigi Colani'] },
     { slug: 'vintage-christmas-table', series: 'sloy', real: true, date: '2026-12-13', min: 5, href: '/en/journal/vintage-christmas-table/',
       title: 'A vintage Christmas table: serving dishes, stoneware, candlesticks, tableware',
       lead: 'How to mix tableware from different sets, serving dishes, stoneware and candlesticks so a festive table works as a whole.',

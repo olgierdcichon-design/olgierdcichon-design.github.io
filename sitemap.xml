@@ -2708,4 +2708,14 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/vintage-christmas-table/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/stol-wigilijny-vintage/"/>
 </url>
+<url><loc>https://sloy.pl/dziennik/hotel-cracovia-dom-aukcyjny-cracoviac/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/hotel-cracovia-dom-aukcyjny-cracoviac/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/hotel-cracovia-krakow-auction-house/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/hotel-cracovia-dom-aukcyjny-cracoviac/"/>
+</url>
+<url><loc>https://sloy.pl/en/journal/hotel-cracovia-krakow-auction-house/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/hotel-cracovia-dom-aukcyjny-cracoviac/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/hotel-cracovia-krakow-auction-house/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/hotel-cracovia-dom-aukcyjny-cracoviac/"/>
+</url>
 </urlset>
