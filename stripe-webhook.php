@@ -180,6 +180,7 @@ if ($smtpOk) {
             $m = mailer($cfg);
             $m->addAddress($email);
             $m->addReplyTo($cfg['recipient']);
+            $m->addBCC($cfg['recipient']); // 15.12: ukryta kopia dla właściciela, żeby widział, co dostaje klient
             $m->Subject = 'SLOY: dziękujemy za zakup';
             $m->Body = $body;
             // trwały nośnik (ustawa o prawach konsumenta): regulamin + wzory formularzy, PDF z build (dokumenty/)
