@@ -5,6 +5,16 @@
 })(function () {
   var en = (document.documentElement.lang || '').slice(0, 2) === 'en';
   function ok(u) { return /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_\-\/?=&.]+$/.test(u || ''); }
+  /* 15.12: GA4 begin_checkout (tylko SKU, po zgodzie: gtag jest dopiero po zgodzie). Przejście do Stripe nigdy nie czeka dłużej niż 800 ms. */
+  function idz(link) {
+    var done = false, go = function () { if (!done) { done = true; location.href = link; } };
+    var m = document.querySelector('#kup .meta .mono, .ask-it .mono'), sku = m ? m.textContent.trim() : '';
+    if (typeof window.gtag !== 'function') { go(); return; }
+    try {
+      window.gtag('event', 'begin_checkout', { currency: 'PLN', items: [{ item_id: /^[A-Z0-9-]{3,30}$/.test(sku) ? sku : '(brak)' }], transport_type: 'beacon', event_callback: go });
+    } catch (e) { /* pomiar nie może zablokować zakupu */ }
+    setTimeout(go, 800);
+  }
   function ask(prefix) {
     var dlg = document.getElementById('ask'), msg = document.getElementById('a-msg');
     if (!dlg || !dlg.showModal) return;
@@ -24,7 +34,7 @@
       p.addEventListener('click', function () {
         obw.close();
         if (p.getAttribute('data-pick') === 'own') {
-          if (ok(link0)) { location.href = link0; return; }
+          if (ok(link0)) { idz(link0); return; }
           ask(en ? "I'd like to buy the piece and upholster it myself: " : 'Chcę kupić i obić samodzielnie: ');
         } else {
           ask(en ? "I'd like to buy it with SLOY upholstery: " : 'Chcę kupić i obić w SLOY: ');
@@ -36,7 +46,7 @@
     b.addEventListener('click', function () {
       var link = (b.getAttribute('data-stripe') || '').trim();
       if (obw && obw.showModal && b.hasAttribute('data-obicie')) { link0 = link; obw.showModal(); return; }
-      if (ok(link)) { location.href = link; return; }
+      if (ok(link)) { idz(link); return; }
       ask(b.getAttribute('data-msg'));
     });
   });
