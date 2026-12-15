@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'historia-bombek-ozdob-choinkowych', mini: '/assets/dziennik-foto/miniatura-historia-bombek.webp', mfot: 'Fot. LadyDragonflyCC, CC BY 2.0 (kadr)', series: 'design', real: true, date: '2026-12-15', min: 5, href: '/dziennik/historia-bombek-ozdob-choinkowych/',
+      title: 'Historia bombek i ozdób choinkowych: skąd się wzięły?',
+      lead: 'Lauscha w Turyngii, srebrzenie szkła, eksport przez Woolwortha, ozdoby w PRL i drewniane ozdoby z kręgu Bauhausu.',
+      img: '/assets/dziennik-foto/miniatura-historia-bombek.webp', tags: ['Święta', 'Historia przedmiotu'] },
     { slug: 'hotel-cracovia-dom-aukcyjny-cracoviac', mini: '/assets/dziennik-foto/cracoviac-szezlong-colani.webp', series: 'sloy', real: true, date: '2026-12-14', min: 3, href: '/dziennik/hotel-cracovia-dom-aukcyjny-cracoviac/',
       title: 'Hotel Cracovia: co jest w nim dzisiaj?',
       lead: 'Dawny hotel w Krakowie, dom aukcyjny Cracoviac i pierwsza aukcja: Mehoffer, Weiss i Luigi Colani.',

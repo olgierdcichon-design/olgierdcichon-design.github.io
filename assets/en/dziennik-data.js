@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'history-of-christmas-baubles', mini: '/assets/dziennik-foto/miniatura-historia-bombek.webp', mfot: 'Photo: LadyDragonflyCC, CC BY 2.0 (cropped)', series: 'design', real: true, date: '2026-12-15', min: 5, href: '/en/journal/history-of-christmas-baubles/',
+      title: 'The History of Christmas Baubles: Where Did They Come From?',
+      lead: 'Lauscha in Thuringia, silvered glass, Woolworth\'s exports, ornaments in communist-era Poland and a wooden Bauhaus-era set.',
+      img: '/assets/dziennik-foto/miniatura-historia-bombek.webp', tags: ['Christmas', 'Object history'] },
     { slug: 'hotel-cracovia-krakow-auction-house', mini: '/assets/dziennik-foto/cracoviac-szezlong-colani.webp', series: 'sloy', real: true, date: '2026-12-14', min: 3, href: '/en/journal/hotel-cracovia-krakow-auction-house/',
       title: 'Hotel Cracovia in Kraków: what is inside today?',
       lead: 'A former modernist hotel, the Cracoviac auction house and its first sale: Mehoffer, Weiss and Luigi Colani.',
