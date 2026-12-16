@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'meble-w-ksztalcie-zwierzat', mini: '/assets/dziennik-foto/zwierze-mebel-owce-lalanne-kadr.webp', mfot: 'Fot. Jippee, CC0 (kadr)', series: 'design', real: true, date: '2026-12-16', min: 6, href: '/dziennik/meble-w-ksztalcie-zwierzat/',
+      title: 'Kiedy zwierzę staje się meblem: od lwich łap do owiec Lalanne’a',
+      lead: 'Egipskie krzesło na lwich łapach, słoń Eamesów, owce do siedzenia i niedźwiedzia ławka. Skąd się wzięły meble w kształcie zwierząt.',
+      img: '/assets/dziennik-foto/zwierze-mebel-owce-lalanne-kadr.webp', tags: ['Meble w kształcie zwierząt', 'François-Xavier Lalanne', 'Historia designu'] },
     { slug: 'historia-bombek-ozdob-choinkowych', mini: '/assets/dziennik-foto/miniatura-historia-bombek.webp', mfot: 'Fot. LadyDragonflyCC, CC BY 2.0 (kadr)', series: 'design', real: true, date: '2026-12-15', min: 5, href: '/dziennik/historia-bombek-ozdob-choinkowych/',
       title: 'Historia bombek i ozdób choinkowych: skąd się wzięły?',
       lead: 'Lauscha w Turyngii, srebrzenie szkła, eksport przez Woolwortha, ozdoby w PRL i drewniane ozdoby z kręgu Bauhausu.',

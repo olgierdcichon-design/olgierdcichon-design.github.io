@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'animal-shaped-furniture', mini: '/assets/dziennik-foto/zwierze-mebel-owce-lalanne-kadr.webp', mfot: 'Photo: Jippee, CC0 (cropped)', series: 'design', real: true, date: '2026-12-16', min: 6, href: '/en/journal/animal-shaped-furniture/',
+      title: 'When an animal becomes furniture: from lion paws to Lalanne sheep',
+      lead: 'An Egyptian chair on lion paws, the Eames Elephant, sheep to sit on and a bear bench. Where animal-shaped furniture comes from.',
+      img: '/assets/dziennik-foto/zwierze-mebel-owce-lalanne-kadr.webp', tags: ['Animal-shaped furniture', 'François-Xavier Lalanne', 'Design history'] },
     { slug: 'history-of-christmas-baubles', mini: '/assets/dziennik-foto/miniatura-historia-bombek.webp', mfot: 'Photo: LadyDragonflyCC, CC BY 2.0 (cropped)', series: 'design', real: true, date: '2026-12-15', min: 5, href: '/en/journal/history-of-christmas-baubles/',
       title: 'The History of Christmas Baubles: Where Did They Come From?',
       lead: 'Lauscha in Thuringia, silvered glass, Woolworth\'s exports, ornaments in communist-era Poland and a wooden Bauhaus-era set.',
