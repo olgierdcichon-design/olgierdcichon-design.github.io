@@ -204,6 +204,14 @@
     otwieracz = t;
     pokaz(true);
   });
+  // GA4: stuknięcie w numer telefonu albo adres e-mail (zdarzenie kluczowe contact_click), tylko po zgodzie; bez numeru i adresu
+  document.addEventListener('click', function (e) {
+    var a = zaladowane && cfg.ga && e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (!a) return;
+    try {
+      window.gtag('event', 'contact_click', { method: a.getAttribute('href').indexOf('tel:') === 0 ? 'phone' : 'email', transport_type: 'beacon' });
+    } catch (err) { /* pomiar nie może zepsuć linku */ }
+  });
   // wycofanie zgody w innej karcie zatrzymuje narzędzia także tutaj
   window.addEventListener('storage', function (e) {
     if (e.key !== KLUCZ || !zaladowane) return;
