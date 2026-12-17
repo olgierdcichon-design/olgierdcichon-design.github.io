@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'w-germany-na-spodzie', mini: '/assets/dziennik-foto/miniatura-w-germany.webp', series: 'design', real: true, date: '2026-12-17', min: 4, href: '/dziennik/w-germany-na-spodzie/',
+      title: 'Napis „W. Germany” na spodzie: co mówi o wieku?',
+      lead: 'Napis W. Germany wskazuje Niemcy Zachodnie i lata 1949–1990. Pokazujemy, jak zawęzić tę datę i czego z samego napisu nie da się odczytać.',
+      img: '/assets/dziennik-foto/miniatura-w-germany.webp', tags: ['W. Germany', 'Jak rozpoznać', 'Ceramika RFN'] },
     { slug: 'meble-w-ksztalcie-zwierzat', mini: '/assets/dziennik-foto/zwierze-mebel-owce-lalanne-kadr.webp', mfot: 'Fot. Jippee, CC0 (kadr)', series: 'design', real: true, date: '2026-12-16', min: 6, href: '/dziennik/meble-w-ksztalcie-zwierzat/',
       title: 'Kiedy zwierzę staje się meblem: od lwich łap do owiec Lalanne’a',
       lead: 'Egipskie krzesło na lwich łapach, słoń Eamesów, owce do siedzenia i niedźwiedzia ławka. Skąd się wzięły meble w kształcie zwierząt.',

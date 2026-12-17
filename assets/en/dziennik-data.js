@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'w-germany-on-the-base', mini: '/assets/dziennik-foto/miniatura-w-germany.webp', series: 'design', real: true, date: '2026-12-17', min: 4, href: '/en/journal/w-germany-on-the-base/',
+      title: 'W. Germany on the base: how old is the piece?',
+      lead: 'W. Germany points to West Germany and the years 1949–1990. Here is how to narrow that down, and what the mark cannot tell you.',
+      img: '/assets/dziennik-foto/miniatura-w-germany.webp', tags: ['W. Germany', 'How to identify', 'West German pottery'] },
     { slug: 'animal-shaped-furniture', mini: '/assets/dziennik-foto/zwierze-mebel-owce-lalanne-kadr.webp', mfot: 'Photo: Jippee, CC0 (cropped)', series: 'design', real: true, date: '2026-12-16', min: 6, href: '/en/journal/animal-shaped-furniture/',
       title: 'When an animal becomes furniture: from lion paws to Lalanne sheep',
       lead: 'An Egyptian chair on lion paws, the Eames Elephant, sheep to sit on and a bear bench. Where animal-shaped furniture comes from.',
