@@ -36,7 +36,7 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
-    { slug: 'luigi-colani-dwa-manifesty', mini: '/assets/dziennik-foto/colani-manifesty-rattan-bok.webp', series: 'design', real: true, date: '2026-12-18', min: 5, href: '/dziennik/luigi-colani-dwa-manifesty/',
+    { slug: 'luigi-colani-dwa-manifesty', mini: '/assets/dziennik-foto/colani-manifesty-szezlong-caly.webp', series: 'design', real: true, date: '2026-12-18', min: 5, href: '/dziennik/luigi-colani-dwa-manifesty/',
       title: 'Manifesty: Luigi Colani, od plastiku do rattanu',
       lead: 'Pierwszy manifest wydał w plastikowej walizce, a w drugim oskarżył plastik. Dwa teksty Colaniego, które dzieli około 35 lat.',
       img: '/assets/dziennik-foto/colani-manifesty-rattan-bok.webp', tags: ['Luigi Colani', 'Manifesty', 'Rattan'] },

@@ -37,7 +37,7 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
-    { slug: 'luigi-colani-two-manifestos', mini: '/assets/dziennik-foto/colani-manifesty-rattan-bok.webp', series: 'design', real: true, date: '2026-12-18', min: 5, href: '/en/journal/luigi-colani-two-manifestos/',
+    { slug: 'luigi-colani-two-manifestos', mini: '/assets/dziennik-foto/colani-manifesty-szezlong-caly.webp', series: 'design', real: true, date: '2026-12-18', min: 5, href: '/en/journal/luigi-colani-two-manifestos/',
       title: 'Manifestos: Luigi Colani, from plastic to rattan',
       lead: 'His first manifesto came in a plastic case, and the second put plastic on trial. Two texts by Colani, some 35 years apart.',
       img: '/assets/dziennik-foto/colani-manifesty-rattan-bok.webp', tags: ['Luigi Colani', 'Manifestos', 'Rattan'] },
