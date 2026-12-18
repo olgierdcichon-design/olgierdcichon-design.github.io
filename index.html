@@ -539,7 +539,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   <div class="in">
     <div><div class="yr" id="hbig" aria-hidden="true"></div><h1>Historie, które trwają</h1><p class="nm" id="hnm"></p><p class="pr" id="hpr"></p>
       <div class="hbtns"><a class="btn p" id="hgo" href="/kolekcja/">Poznaj historię</a><a class="btn" id="hall" href="/kolekcja/">Zobacz kolekcję</a></div></div>
-    <a class="ph" id="hph" href="/kolekcja/" tabindex="-1" aria-hidden="true"><img id="himg" alt=""></a>
+    <a class="ph" id="hph" href="/kolekcja/" tabindex="-1" aria-hidden="true"><img id="himg" src="/img/meb-105/raspberry-cassina-portovenere-sofa-by-vico-magistretti-meb-105-cut.webp?v=1796916103" fetchpriority="high" alt=""></a>
   </div>
   <div class="ctl" role="group" aria-label="Wybierz przedmiot"><button type="button" class="pl" id="hplay"></button><span class="nav" id="hthumbs" style="display:contents"></span></div>
 </section>
@@ -680,7 +680,7 @@ let rollT=0;function rollYear(lbl){const el=$('hbig'),num=s=>parseInt(String(s).
 function hshow(k){hc=(k+H.length)%H.length;const it=H[hc];hero.style.setProperty('--hc',it.kv);rollYear(it.yearLabel);
   $('hnm').textContent=it.short;$('hpr').innerHTML=plnTag(it.priceNum,it.price);
   const lot=(window.LOTS||[]).find(l=>l.sku===HK[hc]);if(lot){$('hgo').href=lot.href;$('hph').href=lot.href}
-  const im=$('himg');if(reduce||!im.src){im.src=it.cut;im.alt=it.short}else{im.classList.add('out');setTimeout(()=>{im.src=it.cut;im.alt=it.short;im.classList.remove('out')},350)}
+  const im=$('himg'),cur=(im.getAttribute('src')||'').split('?')[0];if(reduce||!cur||cur===it.cut.split('?')[0]){im.src=it.cut;im.alt=it.short}else{im.classList.add('out');setTimeout(()=>{im.src=it.cut;im.alt=it.short;im.classList.remove('out')},350)}
   [...$('hthumbs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===hc))}
 $('hthumbs').innerHTML=H.map(it=>`<button type="button" class="th" aria-label="${it.short}"><img src="${it.cut}" alt="${(it.alt||it.short||it.name||'').replace(/<[^>]*>/g,'').replace(/"/g,'″')}"></button>`).join('');
 function syncPlay(){const b=$('hplay');b.setAttribute('aria-label',playing?'Zatrzymaj automatyczne przewijanie':'Wznów automatyczne przewijanie');b.innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>'}
