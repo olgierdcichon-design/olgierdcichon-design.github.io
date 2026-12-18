@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'luigi-colani-dwa-manifesty', mini: '/assets/dziennik-foto/colani-manifesty-rattan-bok.webp', series: 'design', real: true, date: '2026-12-18', min: 5, href: '/dziennik/luigi-colani-dwa-manifesty/',
+      title: 'Manifesty: Luigi Colani, od plastiku do rattanu',
+      lead: 'Pierwszy manifest wydał w plastikowej walizce, a w drugim oskarżył plastik. Dwa teksty Colaniego, które dzieli około 35 lat.',
+      img: '/assets/dziennik-foto/colani-manifesty-rattan-bok.webp', tags: ['Luigi Colani', 'Manifesty', 'Rattan'] },
     { slug: 'w-germany-na-spodzie', mini: '/assets/dziennik-foto/miniatura-w-germany.webp', series: 'design', real: true, date: '2026-12-17', min: 4, href: '/dziennik/w-germany-na-spodzie/',
       title: 'Napis „W. Germany” na spodzie: co mówi o wieku?',
       lead: 'Napis W. Germany wskazuje Niemcy Zachodnie i lata 1949–1990. Pokazujemy, jak zawęzić tę datę i czego z samego napisu nie da się odczytać.',
