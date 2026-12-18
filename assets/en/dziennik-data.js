@@ -40,7 +40,7 @@
     { slug: 'luigi-colani-two-manifestos', mini: '/assets/dziennik-foto/colani-manifesty-szezlong-bok.webp', series: 'design', real: true, date: '2026-12-18', min: 5, href: '/en/journal/luigi-colani-two-manifestos/',
       title: 'Manifestos: Luigi Colani, from plastic to rattan',
       lead: 'His first manifesto came in a plastic case, and the second put plastic on trial. Two texts by Colani, some 35 years apart.',
-      img: '/assets/dziennik-foto/colani-manifesty-rattan-bok.webp', tags: ['Luigi Colani', 'Manifestos', 'Rattan'] },
+      img: '/assets/dziennik-foto/colani-manifesty-szezlong-bok.webp', tags: ['Luigi Colani', 'Manifestos', 'Rattan'] },
     { slug: 'w-germany-on-the-base', mini: '/assets/dziennik-foto/miniatura-w-germany.webp', series: 'design', real: true, date: '2026-12-17', min: 4, href: '/en/journal/w-germany-on-the-base/',
       title: 'W. Germany on the base: how old is the piece?',
       lead: 'W. Germany points to West Germany and the years 1949–1990. Here is how to narrow that down, and what the mark cannot tell you.',
