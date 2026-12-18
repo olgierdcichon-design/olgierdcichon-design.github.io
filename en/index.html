@@ -670,7 +670,7 @@ H.forEach(it=>{const i=new Image();i.src=it.cut});
 let rollT=0;function rollYear(lbl){const el=$('hbig'),num=s=>parseInt(String(s).replace(/X/g,'0'),10),a=num(el.textContent),b=num(lbl);cancelAnimationFrame(rollT);
   if(reduce||!a||!b||a===b){el.textContent=lbl;return}let t0=null;const f=now=>{if(!t0)t0=now;const p=Math.min(1,(now-t0)/900),e=1-Math.pow(1-p,3);el.textContent=p<1?String(Math.round(a+(b-a)*e)):lbl;if(p<1)rollT=requestAnimationFrame(f)};rollT=requestAnimationFrame(f)}
 function hshow(k){hc=(k+H.length)%H.length;const it=H[hc];hero.style.setProperty('--hc',it.kv);rollYear(it.yearLabel);
-  $('hnm').textContent=it.short;$('hpr').innerHTML=plnTag(it.priceNum,it.price);
+  const nm=$('hnm'),pr=$('hpr');if(nm.textContent.replace(/\u00a0/g,' ')!==it.short)nm.textContent=it.short;if(!pr.querySelector('[data-pln="'+it.priceNum+'"]'))pr.innerHTML=plnTag(it.priceNum,it.price);
   const lot=(window.LOTS||[]).find(l=>l.sku===HK[hc]);if(lot){$('hgo').href=lot.href;$('hph').href=lot.href}
   const im=$('himg'),cur=(im.getAttribute('src')||'').split('?')[0];if(reduce||!cur||cur===it.cut.split('?')[0]){im.src=it.cut;im.alt=it.short}else{im.classList.add('out');setTimeout(()=>{im.src=it.cut;im.alt=it.short;im.classList.remove('out')},350)}
   [...$('hthumbs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===hc))}
