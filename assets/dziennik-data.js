@@ -171,4 +171,20 @@
   const tags = {};
   POSTS.forEach(p => p.tags.forEach(t => (tags[t] = (tags[t] || 0) + 1)));
   window.DZ = { SERIES, disc, POSTS, KV, DEC, tags };
+  // 18.12 właściciel: czytanie po kolei. Na dole wpisu Poprzedni/Następny wpis (wg daty); aktualizuje się samo z tych danych
+  (() => {
+    const today = new Date().toLocaleDateString('sv'), L = POSTS.filter(p => !p.date || p.date <= today);
+    const i = L.findIndex(p => p.slug && location.pathname.includes('/' + p.slug + '/'));
+    if (i < 0 || !document.body) return;
+    const older = L[i + 1], newer = L[i - 1];
+    if (!older && !newer) return;
+    const lk = (p, lb, cl) => p ? `<a class="${cl}" href="${p.href}"><span class="lb">${lb}</span><span class="t">${p.title}</span></a>` : '<span></span>';
+    const n = document.createElement('nav'); n.className = 'kolejno'; n.setAttribute('aria-label', 'Kolejne wpisy');
+    n.innerHTML = lk(older, 'Poprzedni wpis', 'pv') + lk(newer, 'Następny wpis', 'nx');
+    const st = document.createElement('style');
+    st.textContent = '.kolejno{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:48px 0}.kolejno a{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1.5px solid #18243E;border-radius:4px;background:#fff;color:#18243E;text-decoration:none}.kolejno a:hover .t{text-decoration:underline}.kolejno .nx{text-align:right}.kolejno .lb{font-size:12px;letter-spacing:.08em;text-transform:uppercase}.kolejno .t{font-weight:600;font-size:17px;line-height:1.3}@media(max-width:600px){.kolejno{grid-template-columns:1fr}.kolejno .nx{text-align:left}}';
+    document.head.append(st);
+    const c = document.getElementById('czytaj-dalej');
+    if (c) c.before(n); else (document.querySelector('main article') || document.querySelector('main') || document.body).append(n);
+  })();
 })();

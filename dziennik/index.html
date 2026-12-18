@@ -188,6 +188,11 @@ addEventListener('DOMContentLoaded',()=>{
 <meta property="og:image" content="https://sloy.pl/assets/strona-glowna/photo/sofa-veranda-vico-magistretti-cassina-wlochy-1983.webp">
 <link rel="stylesheet" href="/assets/zgody/zgody.css?v=bd3f0815">
 <script defer src="/assets/zgody/zgody.js?v=1a695147" data-polityka="/polityka-prywatnosci/#cookies"></script>
+<style>/* 18.12: numerowane strony Dziennika */
+.pager{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:44px 0 8px}
+.pager a,.pager span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 14px;box-sizing:border-box;border-radius:4px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:600 15px M,sans-serif;text-decoration:none}
+.pager a:hover{text-decoration:underline}.pager span[aria-current]{background:var(--navy);color:#fff}
+</style>
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -249,7 +254,7 @@ addEventListener('DOMContentLoaded',()=>{
 <script src="/assets/data-glowna.js?v=4f2a50c7"></script>
 <script src="/assets/lots.js?v=548a1d14"></script>
 <script src="/assets/shared.js?v=bc7a8d63"></script>
-<script src="/assets/dziennik-data.js?v=7a61517e"></script>
+<script src="/assets/dziennik-data.js?v=8e2086fa"></script>
 <script>
 (()=>{const {SERIES,disc,KV,DEC,tags}=DZ,POSTS=DZ.POSTS.filter(p=>!p.date||p.date<=new Date().toLocaleDateString('sv')),/* 8.12: wpisy zaplanowane na później nie pokazują się przed swoją datą */$=id=>document.getElementById(id),R=['-1.4deg','1.1deg','-.8deg','1.3deg'];
 const sil=p=>p.it&&p.it.path?`<span class="sk" aria-hidden="true">${SLOY.silhouette(p.it,'#18243E',1.6)}</span>`:'';
@@ -273,23 +278,29 @@ let fT='all',fD='all',fF=false;
 // tylko opcje, które mają wpis; gdy jest sam plakat, nie ma czego filtrować i pasek znika (wraca z kolejnymi wpisami)
 document.querySelector('.filters').hidden=POSTS.length<2;$('f-fmt').hidden=!POSTS.some(p=>p.fmt==='film');
 $('f-type').insertAdjacentHTML('beforeend',`<button class="chip" data-t="all" aria-pressed="true">Wszystkie</button>`+Object.entries(SERIES).filter(([k])=>POSTS.some(p=>p.series===k)).map(([k,t])=>`<button class="chip" data-t="${k}" aria-pressed="false">${disc(k,22)}${t.name}</button>`).join(''));
-$('onlyfilm').addEventListener('click',e=>{fF=!fF;e.currentTarget.setAttribute('aria-pressed',fF);render()});
+$('onlyfilm').addEventListener('click',e=>{fF=!fF;e.currentTarget.setAttribute('aria-pressed',fF);pg=1;hs();render()});
 $('f-dec').insertAdjacentHTML('beforeend',[1960,1970,1980,1990,2000].filter(d=>POSTS.some(p=>p.dec===d)).map(d=>`<button class="chip" data-d="${d}" aria-pressed="false"><span class="dot" style="--c:${KV[d]}"></span>${DEC[d]}</button>`).join(''));
 const press=(g,a,v)=>g.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset[a]===v));
-$('f-type').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fT=b.dataset.t;press($('f-type'),'t',fT);render()});
-$('f-dec').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fD=fD===b.dataset.d?'all':b.dataset.d;press($('f-dec'),'d',fD);render()});
+$('f-type').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fT=b.dataset.t;press($('f-type'),'t',fT);pg=1;hs();render()});
+$('f-dec').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fD=fD===b.dataset.d?'all':b.dataset.d;press($('f-dec'),'d',fD);pg=1;hs();render()});
 const pl=n=>n===1?'wpis':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'wpisy':'wpisów';
 
+// 18.12 właściciel: numerowane strony po 12 wpisów; przy filtrze strony liczone z przefiltrowanej listy
+const PER=12,QP='strona',getPg=()=>Math.max(1,parseInt(new URLSearchParams(location.search).get(QP))||1);let pg=getPg();
+const u=k=>k>1?location.pathname+'?'+QP+'='+k:location.pathname,hs=()=>{if(location.search)history.replaceState(null,'',location.pathname+location.hash)};
+const pager=n=>n<2?'':`<nav class="pager" aria-label="Strony wpisów">`+(pg>1?`<a href="${u(pg-1)}" data-pg="${pg-1}">Poprzednia</a>`:'')+Array.from({length:n},(_,i)=>i+1).map(k=>k===pg?`<span aria-current="page">${k}</span>`:`<a href="${u(k)}" data-pg="${k}">${k}</a>`).join('')+(pg<n?`<a href="${u(pg+1)}" data-pg="${pg+1}">Następna</a>`:'')+'</nav>';
+addEventListener('popstate',()=>{pg=getPg();render()});
 function render(){
   const list=POSTS.filter(p=>(fT==='all'||p.series===fT)&&(fD==='all'||String(p.dec)===fD)&&(!fF||p.fmt==='film'));
   $('count').textContent=list.length+' '+pl(list.length);
   // po kolei, najnowsze pierwsze; seria = znak na karcie i filtr; plakatu bez filtrów nie powtarzamy
   const wid=fT==='all'&&fD==='all'&&!fF?list.filter(p=>p!==F):list;
-  $('view').innerHTML=list.length?`<div class=\"grid\">${wid.map(card).join('')}</div>`:`<p style="padding:40px 0;font-size:18px">Brak wpisów dla tego wyboru. <button class="all" data-reset style="font:inherit;font-weight:600;background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px">Pokaż wszystkie</button></p>`;
+  const pages=Math.max(1,Math.ceil(wid.length/PER));if(pg>pages)pg=pages;
+  $('view').innerHTML=list.length?`<div class=\"grid\">${wid.slice((pg-1)*PER,pg*PER).map(card).join('')}</div>${pager(pages)}`:`<p style="padding:40px 0;font-size:18px">Brak wpisów dla tego wyboru. <button class="all" data-reset style="font:inherit;font-weight:600;background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px">Pokaż wszystkie</button></p>`;
 }
-$('view').addEventListener('click',e=>{const g=e.target.closest('[data-go]'),r=e.target.closest('[data-reset]');
-  if(g){fT=g.dataset.go;press($('f-type'),'t',fT);render();$('count').scrollIntoView({block:'nearest'});$('f-type').querySelector(`[data-t="${fT}"]`).focus()}
-  if(r){fT='all';fD='all';fF=false;$('onlyfilm').setAttribute('aria-pressed','false');press($('f-type'),'t','all');press($('f-dec'),'d','');render();$('f-type').querySelector('[data-t="all"]').focus()}});
+$('view').addEventListener('click',e=>{const a=e.target.closest('[data-pg]');if(a){e.preventDefault();pg=+a.dataset.pg;history.pushState(null,'',a.href);render();$('view').scrollIntoView({block:'start'});return}const g=e.target.closest('[data-go]'),r=e.target.closest('[data-reset]');
+  if(g){fT=g.dataset.go;press($('f-type'),'t',fT);pg=1;hs();render();$('count').scrollIntoView({block:'nearest'});$('f-type').querySelector(`[data-t="${fT}"]`).focus()}
+  if(r){fT='all';fD='all';fF=false;$('onlyfilm').setAttribute('aria-pressed','false');press($('f-type'),'t','all');press($('f-dec'),'d','');pg=1;hs();render();$('f-type').querySelector('[data-t="all"]').focus()}});
 render();
 
 // przyklejone filtry nie zasłaniają fokusu (WCAG 2.4.11): odstęp liczony z ich wysokości
