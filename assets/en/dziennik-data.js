@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'krakow-szopka-wigilia-unesco', mini: '/assets/dziennik-foto/szopka-gillert-2019-cala.webp', mfot: 'Photo: JagaKRA, CC BY-SA 4.0 (cropped, background extended)', series: 'design', real: true, date: '2026-12-19', min: 6, href: '/en/journal/krakow-szopka-wigilia-unesco/',
+      title: 'Kraków Szopka and Wigilia on the UNESCO List',
+      lead: 'Kraków szopka-making joined the UNESCO list in 2018, and Wigilia, the Polish Christmas Eve, in December 2026. Here is what exactly was inscribed and where to see szopkas.',
+      img: '/assets/dziennik-foto/szopka-gillert-2019-cala.webp', tags: ['Kraków szopka', 'Wigilia', 'UNESCO'] },
     { slug: 'luigi-colani-two-manifestos', mini: '/assets/dziennik-foto/colani-manifesty-szezlong-bok.webp', series: 'design', real: true, date: '2026-12-18', min: 5, href: '/en/journal/luigi-colani-two-manifestos/',
       title: 'Manifestos: Luigi Colani, from plastic to rattan',
       lead: 'His first manifesto came in a plastic case, and the second put plastic on trial. Two texts by Colani, some 35 years apart.',

@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'szopka-krakowska-wigilia-unesco', mini: '/assets/dziennik-foto/szopka-gillert-2019-cala.webp', mfot: 'Fot. JagaKRA, CC BY-SA 4.0 (kadr, tło dopełnione)', series: 'design', real: true, date: '2026-12-19', min: 6, href: '/dziennik/szopka-krakowska-wigilia-unesco/',
+      title: 'Szopka krakowska i Wigilia na liście UNESCO',
+      lead: 'Szopka krakowska trafiła na listę UNESCO w 2018 roku, a Wigilia w grudniu 2026. Sprawdzamy, co dokładnie wpisano i gdzie zobaczyć szopki.',
+      img: '/assets/dziennik-foto/szopka-gillert-2019-cala.webp', tags: ['Szopka krakowska', 'Wigilia', 'UNESCO'] },
     { slug: 'luigi-colani-dwa-manifesty', mini: '/assets/dziennik-foto/colani-manifesty-szezlong-bok.webp', series: 'design', real: true, date: '2026-12-18', min: 5, href: '/dziennik/luigi-colani-dwa-manifesty/',
       title: 'Manifesty: Luigi Colani, od plastiku do rattanu',
       lead: 'Pierwszy manifest wydał w plastikowej walizce, a w drugim oskarżył plastik. Dwa teksty Colaniego, które dzieli około 35 lat.',
