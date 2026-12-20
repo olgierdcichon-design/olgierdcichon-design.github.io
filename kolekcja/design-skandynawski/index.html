@@ -271,6 +271,7 @@ const SORTS=[['dom','Domyślnie'],['rok','Rok: od najstarszych'],['rok-','Rok: o
 const PAGE=matchMedia('(max-width:900px)').matches?12:24;
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').toLowerCase();
 const S={v:Q.get('widok')==='sprzedane'?'sold':'mag',dec:Q.get('dekada'),cat:Q.get('kat'),sort:Q.get('sort')||'dom',shown:PAGE,ob:Q.get('obicie')==='1'};
+let WROC=null;try{const n=JSON.parse(sessionStorage.getItem('sloyNav')||'null'),h=location.hash==='#wroc',t=(performance.getEntriesByType('navigation')[0]||{}).type;if(n&&n.shown&&(h||t==='back_forward')&&n.back.split('#')[0]===location.pathname+location.search){S.shown=n.shown;if(h){const i=n.list.indexOf(new URL(document.referrer).pathname);if(i>=0){WROC=i;S.shown=Math.max(S.shown,Math.ceil((i+1)/PAGE)*PAGE)}}}}catch(e){} /* 20.12: powrót z karty pamięta rozwiniętą listę; #wroc dokleja link „Przeglądaj dalej” */
 if(S.dec&&S.dec!=='bd')S.dec=+S.dec;if(S.dec==='bd')S.dec='none';
 const pl=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c;
 const keyOf=d=>d==='none'?'bd':d;
@@ -340,7 +341,7 @@ function render(){
   $('fshow').textContent=`Pokaż ${n} ${pl(n,'przedmiot','przedmioty','przedmiotów')}`;
   // adres = stan (da się podlinkować, „wstecz” z karty produktu wraca do tych samych filtrów)
   const u=new URLSearchParams();if(S.v==='sold')u.set('widok','sprzedane');if(S.dec!=null)u.set('dekada',keyOf(S.dec));if(S.cat)u.set('kat',S.cat);if(S.ob)u.set('obicie','1');if(S.sort!=='dom')u.set('sort',S.sort);
-  if(Q.get('skala'))u.set('skala',1);history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));try{sessionStorage.setItem('sloyNav',JSON.stringify({back:location.pathname+location.search,list:list.map(i=>new URL(i.href,location.href).pathname)}))}catch(e){} /* 4.12: karta produktu bierze stąd poprzedni/następny i powrót z filtrami */
+  if(Q.get('skala'))u.set('skala',1);history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));try{sessionStorage.setItem('sloyNav',JSON.stringify({back:location.pathname+location.search+'#wroc',shown:S.shown,list:list.map(i=>new URL(i.href,location.href).pathname)}))}catch(e){} /* 4.12: karta produktu bierze stąd poprzedni/następny i powrót z filtrami */
 }
 const clear=()=>{if(window.KAT){location.href=window.KOLURL||'/kolekcja/';return}S.dec=S.cat=null;S.ob=false;S.shown=PAGE;render();$('lista').focus({preventScroll:true})}; /* 3.12 właściciel: bez skoku w dół; na stronie stylu/kategorii powrót do całej kolekcji (nic nie podświetlone) */$('clear').onclick=clear;$('clear2').onclick=clear;
 $('morebtn').onclick=()=>{const first=S.shown;S.shown+=PAGE;render();const li=$('lista').children[first];if(li){const f=li.querySelector('a,button');f&&f.focus()}};
@@ -353,7 +354,7 @@ function closeP(){panel.classList.remove('open');panel.parentElement.classList.r
 fo.onclick=openP;$('fclose').onclick=closeP;$('fshow').onclick=()=>{closeP();$('lista').focus()};
 addEventListener('keydown',e=>{if(!panel.classList.contains('open'))return;if(e.key==='Escape')return closeP();if(e.key!=='Tab')return;const f=panel.querySelectorAll('button'),a=f[0],z=f[f.length-1],d=document.activeElement;if(!panel.contains(d)||(e.shiftKey?d===a:d===z)){e.preventDefault();(e.shiftKey?z:a).focus()}});
 matchMedia('(min-width:901px)').addEventListener('change',e=>{if(!e.matches||!panel.classList.contains('open'))return;closeP();$('gcat').querySelector('.chip').focus()});
-render();
+render();if(WROC!=null){const li=$('lista').children[WROC];if(li)li.scrollIntoView({block:'center'})}
 </script>
 <script src="/assets/menu.js?v=93a944e9"></script>
 </body>
