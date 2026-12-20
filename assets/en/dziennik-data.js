@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'mid-century-modern-explained', series: 'design', real: true, date: '2026-12-20', min: 4, href: '/en/journal/mid-century-modern-explained/',
+      title: 'Mid-century modern explained: dates, features, how to spot it',
+      lead: 'Which years the style covers, how to recognise it and how it differs from things that merely look similar.',
+      img: '/assets/meb-164/labofa-swivel-chair-with-hand-tufted-upholstery-by-kasia-sobala-meb-164-1.webp', tags: ['Mid-century modern', 'Danish design', 'Style'] },
     { slug: 'krakow-szopka-wigilia-unesco', mini: '/assets/dziennik-foto/szopka-gillert-2019-cala.webp', mfot: 'Photo: JagaKRA, CC BY-SA 4.0 (cropped, background extended)', series: 'design', real: true, date: '2026-12-19', min: 6, href: '/en/journal/krakow-szopka-wigilia-unesco/',
       title: 'Kraków Szopka and Wigilia on the UNESCO List',
       lead: 'Kraków szopka-making joined the UNESCO list in 2018, and Wigilia, the Polish Christmas Eve, in December 2026. Here is what exactly was inscribed and where to see szopkas.',

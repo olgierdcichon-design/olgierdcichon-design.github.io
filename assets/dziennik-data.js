@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'mid-century-modern', series: 'design', real: true, date: '2026-12-20', min: 4, href: '/dziennik/mid-century-modern/',
+      title: 'Mid-century modern: co to znaczy i jak rozpoznać ten styl?',
+      lead: 'Z jakich lat jest ten styl, po czym go poznać i czym różni się od rzeczy tylko do niego podobnych.',
+      img: '/assets/meb-164/labofa-swivel-chair-with-hand-tufted-upholstery-by-kasia-sobala-meb-164-1.webp', tags: ['Mid-century modern', 'Design duński', 'Styl'] },
     { slug: 'szopka-krakowska-wigilia-unesco', mini: '/assets/dziennik-foto/szopka-gillert-2019-cala.webp', mfot: 'Fot. JagaKRA, CC BY-SA 4.0 (kadr, tło dopełnione)', series: 'design', real: true, date: '2026-12-19', min: 6, href: '/dziennik/szopka-krakowska-wigilia-unesco/',
       title: 'Szopka krakowska i Wigilia na liście UNESCO',
       lead: 'Szopka krakowska trafiła na listę UNESCO w 2018 roku, a Wigilia w grudniu 2026. Sprawdzamy, co dokładnie wpisano i gdzie zobaczyć szopki.',
