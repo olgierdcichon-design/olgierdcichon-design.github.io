@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'leksykon-louis-poulsen', mini: '/assets/dziennik-foto/miniatura-leksykon-louis-poulsen.webp', series: 'design', real: true, date: '2026-12-21', min: 2, href: '/dziennik/leksykon-louis-poulsen/',
+      title: 'Louis Poulsen: od firmy importowej do duńskich lamp PH',
+      lead: 'Leksykon: firma importowa z 1874 roku, Poul Henningsen i lampy PH.',
+      item: 'para-lamp-louis-poulsen-unispot', tags: ['Leksykon', 'Louis Poulsen', 'Design duński'] },
     { slug: 'mid-century-modern', series: 'design', real: true, date: '2026-12-20', min: 4, href: '/dziennik/mid-century-modern/',
       title: 'Mid-century modern: co to znaczy i jak rozpoznać ten styl?',
       lead: 'Z jakich lat jest ten styl, po czym go poznać i czym różni się od rzeczy tylko do niego podobnych.',

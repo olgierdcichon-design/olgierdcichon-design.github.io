@@ -2778,4 +2778,14 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/mid-century-modern-explained/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/mid-century-modern/"/>
 </url>
+<url><loc>https://sloy.pl/dziennik/leksykon-louis-poulsen/</loc><lastmod>2026-12-12</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/leksykon-louis-poulsen/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-louis-poulsen/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-louis-poulsen/"/>
+</url>
+<url><loc>https://sloy.pl/en/journal/lexicon-louis-poulsen/</loc><lastmod>2026-12-12</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/leksykon-louis-poulsen/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-louis-poulsen/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-louis-poulsen/"/>
+</url>
 </urlset>
