@@ -661,7 +661,7 @@ const by=p=>items.find(i=>i.slug.startsWith(p));
 // cena z liczbą w data-pln: menu.js przelicza ją na EUR tak jak w kolekcji
 const plnTag=(n,label)=>n!=null?`<span data-pln="${n}">${label}</span>`:label;
 /* ---- 01 WIELKI GEST ---- */
-const H=['sofa-vico','bialy-kinkiet-ufo','czarna-misa-rigon'].map(by).filter(Boolean);
+const H=['sofa-vico','bialy-kinkiet-ufo','czarna-misa-rigon'].map(by).filter(Boolean);if(H[0])H[0]={...H[0],cut:$('himg').getAttribute('src')};
 const HK=['MEB-105','LMP-216','DEK-249']; // karta produktu pod „Poznaj historię”; kolejność jak w H
 // 8.12 właściciel: hero jak na starej stronie — tło w kolorze dekady, wielki rok, zdjęcie od razu (bez siatki i rysowania szkicu).
 // Jeden przebieg przez trzy przedmioty co 6 s i powrót do pierwszego, potem stop; pauza (WCAG 2.2.2); przy „ogranicz ruch” bez autoprzewijania.
