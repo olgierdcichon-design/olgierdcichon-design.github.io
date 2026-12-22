@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'danish-christmas-plates', series: 'design', real: true, date: '2026-12-22', min: 4, href: '/en/journal/danish-christmas-plates/',
+      title: 'Danish Christmas plates: how to read the year and the maker',
+      lead: 'A blue plate with a winter scene and a year on the rim. How to read the year, the maker and the base.',
+      img: '/assets/dziennik-foto/talerze-swiateczne-miniatura.webp', tags: ['Danish pottery', 'Royal Copenhagen', 'How to identify'] },
     { slug: 'vinyl-record-stand', mini: '/assets/dziennik-foto/miniatura-stojak-na-plyty-winylowe.webp', series: 'sloy', real: true, date: '2026-12-22', min: 4, href: '/en/journal/vinyl-record-stand/',
       title: 'Vinyl record stand: how to choose one and how many records it holds',
       lead: 'Dimensions and capacity of the stands on our shelf, from a Plattofix for 50 LPs to Veritas modules.',

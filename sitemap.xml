@@ -2798,4 +2798,14 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/vinyl-record-stand/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/stojak-na-plyty-winylowe/"/>
 </url>
+<url><loc>https://sloy.pl/dziennik/dunskie-talerze-swiateczne/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/dunskie-talerze-swiateczne/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/danish-christmas-plates/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/dunskie-talerze-swiateczne/"/>
+</url>
+<url><loc>https://sloy.pl/en/journal/danish-christmas-plates/</loc><lastmod>2026-12-14</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/dunskie-talerze-swiateczne/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/danish-christmas-plates/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/dunskie-talerze-swiateczne/"/>
+</url>
 </urlset>
