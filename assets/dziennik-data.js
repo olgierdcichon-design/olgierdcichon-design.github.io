@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'stojak-na-plyty-winylowe', mini: '/assets/dziennik-foto/miniatura-stojak-na-plyty-winylowe.webp', series: 'sloy', real: true, date: '2026-12-22', min: 4, href: '/dziennik/stojak-na-plyty-winylowe/',
+      title: 'Stojak na płyty winylowe: jak wybrać i ile płyt zmieści?',
+      lead: 'Wymiary i pojemność stojaków z naszej półki, od Plattofixa na 50 LP po moduły Veritas.',
+      img: '/assets/dziennik-foto/miniatura-stojak-na-plyty-winylowe.webp', tags: ['Stojak na płyty', 'Winyle', 'Poradnik'] },
     { slug: 'leksykon-louis-poulsen', mini: '/assets/dziennik-foto/miniatura-leksykon-louis-poulsen.webp', series: 'design', real: true, date: '2026-12-21', min: 2, href: '/dziennik/leksykon-louis-poulsen/',
       title: 'Louis Poulsen: od firmy importowej do duńskich lamp PH',
       lead: 'Leksykon: firma importowa z 1874 roku, Poul Henningsen i lampy PH.',

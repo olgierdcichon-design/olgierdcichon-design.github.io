@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'vinyl-record-stand', mini: '/assets/dziennik-foto/miniatura-stojak-na-plyty-winylowe.webp', series: 'sloy', real: true, date: '2026-12-22', min: 4, href: '/en/journal/vinyl-record-stand/',
+      title: 'Vinyl record stand: how to choose one and how many records it holds',
+      lead: 'Dimensions and capacity of the stands on our shelf, from a Plattofix for 50 LPs to Veritas modules.',
+      img: '/assets/dziennik-foto/miniatura-stojak-na-plyty-winylowe.webp', tags: ['Record stand', 'Vinyl', 'Guide'] },
     { slug: 'lexicon-louis-poulsen', mini: '/assets/dziennik-foto/miniatura-leksykon-louis-poulsen.webp', series: 'design', real: true, date: '2026-12-21', min: 2, href: '/en/journal/lexicon-louis-poulsen/',
       title: 'Louis Poulsen: from an import business to Danish PH lamps',
       lead: 'Lexicon: an import business from 1874, Poul Henningsen and the PH lamps.',

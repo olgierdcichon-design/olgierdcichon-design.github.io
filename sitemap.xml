@@ -2788,4 +2788,14 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-louis-poulsen/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-louis-poulsen/"/>
 </url>
+<url><loc>https://sloy.pl/dziennik/stojak-na-plyty-winylowe/</loc><lastmod>2026-12-21</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/stojak-na-plyty-winylowe/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/vinyl-record-stand/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/stojak-na-plyty-winylowe/"/>
+</url>
+<url><loc>https://sloy.pl/en/journal/vinyl-record-stand/</loc><lastmod>2026-12-21</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/stojak-na-plyty-winylowe/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/vinyl-record-stand/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/stojak-na-plyty-winylowe/"/>
+</url>
 </urlset>
