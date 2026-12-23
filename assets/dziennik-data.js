@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'gwiazda-herrnhut', series: 'design', real: true, date: '2026-12-23', min: 3, href: '/dziennik/gwiazda-herrnhut/',
+      title: 'Gwiazda herrnhucka: świąteczny design z geometrii',
+      lead: '25 ramion, 17 czworokątnych i 8 trójkątnych, w środku żarówka. Skąd się wzięła gwiazda z Herrnhut i jak jest zbudowana.',
+      img: '/assets/dziennik-foto/gwiazda-herrnhut-miniatura.webp', tags: ['Gwiazda herrnhucka', 'Ozdoby świąteczne', 'Geometria'] },
     { slug: 'dunskie-talerze-swiateczne', series: 'design', real: true, date: '2026-12-22', min: 4, href: '/dziennik/dunskie-talerze-swiateczne/',
       title: 'Duńskie talerze świąteczne: jak czytać rok i wytwórnię',
       lead: 'Niebieski talerz z zimowym obrazkiem i rokiem na rancie. Jak odczytać rok, wytwórnię i to, co mówi spód.',
