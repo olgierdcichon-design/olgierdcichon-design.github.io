@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'swieta-we-wnetrzu-prl', mini: '/assets/dziennik-foto/swieta-prl-miniatura.webp', series: 'design', real: true, date: '2026-12-24', min: 5, href: '/dziennik/swieta-we-wnetrzu-prl/',
+      title: 'Święta w mieszkaniu z PRL: choinka, ozdoby, stół',
+      lead: 'Meblościanka, łańcuch z pazłotka i szkło prasowane: co z obrazu świąt w PRL potwierdzają muzea.',
+      img: '/assets/dziennik-foto/swieta-prl-miniatura.webp', tags: ['Święta w PRL', 'Meblościanka', 'Szkło prasowane'] },
     { slug: 'gwiazda-herrnhut', series: 'design', real: true, date: '2026-12-23', min: 3, href: '/dziennik/gwiazda-herrnhut/',
       title: 'Gwiazda herrnhucka: świąteczny design z geometrii',
       lead: '25 ramion, 17 czworokątnych i 8 trójkątnych, w środku żarówka. Skąd się wzięła gwiazda z Herrnhut i jak jest zbudowana.',

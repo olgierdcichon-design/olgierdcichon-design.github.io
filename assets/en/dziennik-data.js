@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'christmas-in-polish-1970s-interiors', mini: '/assets/dziennik-foto/swieta-prl-miniatura.webp', series: 'design', real: true, date: '2026-12-24', min: 5, href: '/en/journal/christmas-in-polish-1970s-interiors/',
+      title: 'Christmas in a Polish Communist-Era Flat: Tree, Ornaments, Table',
+      lead: 'A wall unit, a foil chain and pressed glass: what museums confirm about Christmas in communist-era Poland.',
+      img: '/assets/dziennik-foto/swieta-prl-miniatura.webp', tags: ['Christmas in communist Poland', 'Wall unit', 'Pressed glass'] },
     { slug: 'herrnhut-star-paper-stars', series: 'design', real: true, date: '2026-12-23', min: 3, href: '/en/journal/herrnhut-star-paper-stars/',
       title: 'The Herrnhut Star: Christmas design made of geometry',
       lead: '25 points, 17 square and 8 triangular, with a bulb inside. Where the Herrnhut star came from and how it is built.',
