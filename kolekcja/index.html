@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SLOY · Kolekcja</title>
-<meta name="description" content="Kolekcja SLOY: przedmioty w magazynie i sprzedane, z filtrami i podziałem na dekady. Nie ma tego, czego szukasz? Wypełnij brief na zamówienie.">
+<meta name="description" content="Kolekcja SLOY: meble, lampy i dodatki vintage z krakowskiego magazynu, z filtrami i podziałem na dekady. Nie ma tego, czego szukasz? Wypełnij brief na zamówienie.">
 
 <link rel="preload" href="/assets/fonts/IBMPlexMono-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Montserrat-300.woff2" as="font" type="font/woff2" crossorigin>
@@ -178,7 +178,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
 <meta property="og:title" content="SLOY · Kolekcja">
 <meta property="og:url" content="https://sloy.pl/kolekcja/">
 <meta property="og:locale" content="pl_PL">
-<meta property="og:description" content="Kolekcja SLOY: przedmioty w magazynie i sprzedane, z filtrami i podziałem na dekady. Nie ma tego, czego szukasz? Wypełnij brief na zamówienie.">
+<meta property="og:description" content="Kolekcja SLOY: meble, lampy i dodatki vintage z krakowskiego magazynu, z filtrami i podziałem na dekady. Nie ma tego, czego szukasz? Wypełnij brief na zamówienie.">
 <meta property="og:image" content="https://sloy.pl/assets/strona-glowna/photo/sofa-veranda-vico-magistretti-cassina-wlochy-1983.webp">
 <link rel="stylesheet" href="/assets/zgody/zgody.css?v=bd3f0815">
 <script defer src="/assets/zgody/zgody.js?v=1a695147" data-polityka="/polityka-prywatnosci/#cookies"></script>
@@ -245,7 +245,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
     <span class="mono">ul.&nbsp;Przewóz 34 (wjazd od ul.&nbsp;Myśliwskiej), Kraków · wizyty po umówieniu · prowadź z pinezki, nie z adresu: Mapy Google ↗</span></a></div>
 </div><nav class="wrap flegal" aria-label="Dokumenty"><a href="/regulamin/">Regulamin</a><a href="/polityka-prywatnosci/">Polityka prywatności i&nbsp;cookies</a><a href="/zwroty/">Odstąpienie i&nbsp;reklamacje</a><a href="/dostepnosc/">Dostępność</a><button type="button" class="zgody-otworz" data-cookie-settings>Ustawienia cookies</button></nav></footer>
 
-<script src="/assets/lots.js?v=548a1d14"></script><script>window.KATPAGE={"meble": ["/kolekcja/meble-vintage/", "Więcej o meblach vintage →"], "oswietlenie": ["/kolekcja/lampy-vintage/", "Więcej o lampach vintage →"]}</script>
+<script src="/assets/lots.js?v=a7b96451"></script><script>window.KATPAGE={"meble": ["/kolekcja/meble-vintage/", "Więcej o meblach vintage →"], "oswietlenie": ["/kolekcja/lampy-vintage/", "Więcej o lampach vintage →"]}</script>
 <script src="/assets/shared.js?v=bc7a8d63"></script>
 <script>
 const {KV,DECN,silhouette}=SLOY,$=id=>document.getElementById(id);
@@ -315,7 +315,7 @@ function render(){
   document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.v));
   $('vmag').textContent=ALL.filter(i=>!i.sold).length;$('vsold').textContent=ALL.filter(i=>i.sold).length;
   $('lead').textContent=S.v==='mag'?'Wszystko, co teraz stoi w krakowskim magazynie. Większość rzeczy mamy w pojedynczych egzemplarzach.'
-    :'Te rzeczy mają już nowe domy. Szukasz podobnej? Kliknij „Znajdź podobne” przy przedmiocie.';
+    :'Te rzeczy mają już nowe domy. Szukasz podobnej? Otwórz przedmiot i&nbsp;kliknij „Zapytaj o&nbsp;podobny”.';
   sorts();groups();
   // linijka: szerokość odcinka rośnie z liczbą przedmiotów, kreska = przedmiot
   segs.classList.toggle('has',S.dec!=null);

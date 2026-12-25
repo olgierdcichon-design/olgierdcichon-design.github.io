@@ -246,7 +246,7 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
     <span class="mono">ul.&nbsp;Przewóz 34 (entrance from ul.&nbsp;Myśliwska), Kraków · visits by appointment · navigate to the pin, not the address: Google Maps ↗</span></a></div>
 </div><nav class="wrap flegal" aria-label="Legal"><a href="/en/regulamin/">Terms and conditions</a><a href="/en/polityka-prywatnosci/">Privacy and cookies</a><a href="/en/zwroty/">Returns and complaints</a><a href="/en/dostepnosc/">Accessibility</a><button type="button" class="zgody-otworz" data-cookie-settings>Cookie settings</button></nav></footer>
 
-<script src="/assets/lots-en.js?v=af357d36"></script><script>window.KATPAGE={"meble": ["/en/kolekcja/vintage-furniture/", "More about vintage furniture →"], "oswietlenie": ["/en/kolekcja/vintage-lighting/", "More about vintage lamps →"]}</script>
+<script src="/assets/lots-en.js?v=a3132030"></script><script>window.KATPAGE={"meble": ["/en/kolekcja/vintage-furniture/", "More about vintage furniture →"], "oswietlenie": ["/en/kolekcja/vintage-lighting/", "More about vintage lamps →"]}</script>
 <script src="/assets/en/shared.js?v=67a20c35"></script>
 <script>
 const {KV,DECN,silhouette}=SLOY,$=id=>document.getElementById(id);
@@ -317,7 +317,7 @@ function render(){
   document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.v));
   $('vmag').textContent=ALL.filter(i=>!i.sold).length;$('vsold').textContent=ALL.filter(i=>i.sold).length;
   $('lead').textContent=S.v==='mag'?'Everything currently in our Kraków warehouse. Most pieces are one of a kind.'
-    :'These pieces have found their homes. Want something similar? Choose “Find similar” on any of them.';
+    :'These pieces have found their homes. Want something similar? Open any of them and choose “Ask about a similar one”.';
   sorts();groups();
   // linijka: szerokość odcinka rośnie z liczbą przedmiotów, kreska = przedmiot
   segs.classList.toggle('has',S.dec!=null);

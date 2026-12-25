@@ -174,7 +174,7 @@
       lead: 'Lexicon: the Eclisse and Atollo lamps and the Veranda sofa.',
       item: 'sofa-veranda-vico-magistretti-cassina', tags: ['Lexicon', 'Vico Magistretti', 'Cassina'] },
     { slug: 'lexicon-cassina', mini: '/assets/dziennik-foto/miniatura-sofa-veranda-1983-tlo.webp', series: 'design', real: true, date: '2026-12-03', min: 2, href: '/en/journal/lexicon-cassina/',
-      title: 'Cassina: the Italian maker of Le Corbusier and Magistretti',
+      title: 'Cassina: the Italian maker of Le Corbusier and Magistretti furniture',
       lead: 'Lexicon: a furniture maker from Meda founded in 1927, the I Maestri collection and the Veranda sofas.',
       item: 'sofa-vico-magistretti-veranda-3-osobowa', tags: ['Lexicon', 'Cassina', 'Le Corbusier'] },
     { slug: 'lexicon-heico-messow', mini: '/assets/dziennik-foto/miniatura-lampka-mis-heico.webp', series: 'design', real: true, date: '2026-12-03', min: 2, href: '/en/journal/lexicon-heico-messow/',
