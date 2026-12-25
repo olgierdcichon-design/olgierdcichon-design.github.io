@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'lexicon-moroso', mini: '/assets/dziennik-foto/miniatura-leksykon-moroso.webp', series: 'design', real: true, date: '2026-12-26', min: 3, href: '/en/journal/lexicon-moroso/',
+      title: 'Moroso: an Italian family that makes seats for designers',
+      lead: 'A family firm from Udine makes seating you look at first. In brief: where Moroso came from and which designers gave it its face.',
+      img: '/assets/dziennik-foto/miniatura-leksykon-moroso.webp', tags: ['Lexicon', 'Moroso', 'Italian design'] },
     { slug: 'lexicon-artemide', mini: '/assets/dziennik-foto/miniatura-leksykon-artemide.webp', series: 'design', real: true, date: '2026-12-25', min: 3, href: '/en/journal/lexicon-artemide/',
       title: 'Artemide: the Italian lamp maker, from Eclisse to Tolomeo',
       lead: 'An Italian lighting company founded in 1960 by an aeronautical engineer. In brief: who designed for Artemide and which lamps ended up in museums.',

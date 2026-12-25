@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'leksykon-moroso', mini: '/assets/dziennik-foto/miniatura-leksykon-moroso.webp', series: 'design', real: true, date: '2026-12-26', min: 3, href: '/dziennik/leksykon-moroso/',
+      title: 'Moroso: włoska rodzina, która robi siedziska dla projektantów',
+      lead: 'Rodzinna firma z Udine robi siedziska, na które najpierw się patrzy. Krótko: skąd wzięło się Moroso i którzy projektanci nadali mu twarz.',
+      img: '/assets/dziennik-foto/miniatura-leksykon-moroso.webp', tags: ['Leksykon', 'Moroso', 'Design włoski'] },
     { slug: 'leksykon-artemide', mini: '/assets/dziennik-foto/miniatura-leksykon-artemide.webp', series: 'design', real: true, date: '2026-12-25', min: 3, href: '/dziennik/leksykon-artemide/',
       title: 'Artemide: włoska marka lamp, od Eclisse po Tolomeo',
       lead: 'Włoska firma oświetleniowa, którą w 1960 roku założył inżynier lotnictwa. Krótko: kto projektował dla Artemide i które lampy trafiły do muzeów.',

@@ -2838,4 +2838,14 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-artemide/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-artemide/"/>
 </url>
+<url><loc>https://sloy.pl/dziennik/leksykon-moroso/</loc><lastmod>2026-12-23</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/leksykon-moroso/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-moroso/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-moroso/"/>
+</url>
+<url><loc>https://sloy.pl/en/journal/lexicon-moroso/</loc><lastmod>2026-12-23</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/leksykon-moroso/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-moroso/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-moroso/"/>
+</url>
 </urlset>
