@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'leksykon-artemide', mini: '/assets/dziennik-foto/miniatura-leksykon-artemide.webp', series: 'design', real: true, date: '2026-12-25', min: 3, href: '/dziennik/leksykon-artemide/',
+      title: 'Artemide: włoska marka lamp, od Eclisse po Tolomeo',
+      lead: 'Włoska firma oświetleniowa, którą w 1960 roku założył inżynier lotnictwa. Krótko: kto projektował dla Artemide i które lampy trafiły do muzeów.',
+      img: '/assets/dziennik-foto/miniatura-leksykon-artemide.webp', tags: ['Leksykon', 'Artemide', 'Design włoski'] },
     { slug: 'swieta-we-wnetrzu-prl', mini: '/assets/dziennik-foto/swieta-prl-miniatura.webp', series: 'design', real: true, date: '2026-12-24', min: 5, href: '/dziennik/swieta-we-wnetrzu-prl/',
       title: 'Święta w mieszkaniu z PRL: choinka, ozdoby, stół',
       lead: 'Meblościanka, łańcuch z pazłotka i szkło prasowane: co z obrazu świąt w PRL potwierdzają muzea.',

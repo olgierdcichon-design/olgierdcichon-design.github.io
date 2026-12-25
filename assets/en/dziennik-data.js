@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'lexicon-artemide', mini: '/assets/dziennik-foto/miniatura-leksykon-artemide.webp', series: 'design', real: true, date: '2026-12-25', min: 3, href: '/en/journal/lexicon-artemide/',
+      title: 'Artemide: the Italian lamp maker, from Eclisse to Tolomeo',
+      lead: 'An Italian lighting company founded in 1960 by an aeronautical engineer. In brief: who designed for Artemide and which lamps ended up in museums.',
+      img: '/assets/dziennik-foto/miniatura-leksykon-artemide.webp', tags: ['Lexicon', 'Artemide', 'Italian design'] },
     { slug: 'christmas-in-polish-1970s-interiors', mini: '/assets/dziennik-foto/swieta-prl-miniatura.webp', series: 'design', real: true, date: '2026-12-24', min: 5, href: '/en/journal/christmas-in-polish-1970s-interiors/',
       title: 'Christmas in a Polish Communist-Era Flat: Tree, Ornaments, Table',
       lead: 'A wall unit, a foil chain and pressed glass: what museums confirm about Christmas in communist-era Poland.',
