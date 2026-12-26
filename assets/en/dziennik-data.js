@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'lexicon-philippe-starck', mini: '/assets/dziennik-foto/miniatura-leksykon-philippe-starck.webp', series: 'design', real: true, date: '2027-01-02', min: 2, href: '/en/journal/lexicon-philippe-starck/',
+      title: 'Philippe Starck: from Café Costes to Juicy Salif',
+      lead: 'Lexicon: the Café Costes, Juicy Salif for Alessi and a plastic club chair for Driade.',
+      item: 'zestaw-krzesla-lord-yo', tags: ['Lexicon', 'Philippe Starck', 'Driade'] },
     { slug: 'lexicon-ligne-roset', mini: '/assets/dziennik-foto/miniatura-leksykon-ligne-roset.webp', series: 'design', real: true, date: '2026-12-31', min: 3, href: '/en/journal/lexicon-ligne-roset/',
       title: 'Ligne Roset: from parasol canes to the Togo sofa',
       lead: 'The French furniture maker started with parasol canes and is now known for soft, low seating. In brief: Ligne Roset and the designers worth knowing.',

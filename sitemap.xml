@@ -2898,4 +2898,14 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-ligne-roset/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-ligne-roset/"/>
 </url>
+<url><loc>https://sloy.pl/dziennik/leksykon-philippe-starck/</loc><lastmod>2026-12-26</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/leksykon-philippe-starck/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-philippe-starck/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-philippe-starck/"/>
+</url>
+<url><loc>https://sloy.pl/en/journal/lexicon-philippe-starck/</loc><lastmod>2026-12-26</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/leksykon-philippe-starck/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-philippe-starck/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-philippe-starck/"/>
+</url>
 </urlset>

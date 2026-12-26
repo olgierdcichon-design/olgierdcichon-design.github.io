@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'leksykon-philippe-starck', mini: '/assets/dziennik-foto/miniatura-leksykon-philippe-starck.webp', series: 'design', real: true, date: '2027-01-02', min: 2, href: '/dziennik/leksykon-philippe-starck/',
+      title: 'Philippe Starck: od Café Costes do Juicy Salif',
+      lead: 'Leksykon: Café Costes, Juicy Salif dla Alessi i fotel klubowy z tworzywa dla Driade.',
+      item: 'zestaw-krzesla-lord-yo', tags: ['Leksykon', 'Philippe Starck', 'Driade'] },
     { slug: 'leksykon-ligne-roset', mini: '/assets/dziennik-foto/miniatura-leksykon-ligne-roset.webp', series: 'design', real: true, date: '2026-12-31', min: 3, href: '/dziennik/leksykon-ligne-roset/',
       title: 'Ligne Roset: od parasoli do sofy Togo',
       lead: 'Francuska firma meblowa zaczynała od lasek do parasoli, a dziś kojarzy się z miękkimi, niskimi siedziskami. Krótko o Ligne Roset i projektantach, których warto znać.',
