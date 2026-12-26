@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'lexicon-knabstrup', mini: '/assets/dziennik-foto/nasza-misa-knabstrup-ser-189.webp', series: 'design', real: true, date: '2026-12-29', min: 3, href: '/en/journal/lexicon-knabstrup/',
+      title: 'Knabstrup Keramik: from flowerpots to everyday Danish ceramics',
+      lead: 'A Danish pottery in Zealand that began with bricks and flowerpots and went on to make stoneware and spice jars that still sit in summer houses across the country. A short history of Knabstrup.',
+      img: '/assets/dziennik-foto/nasza-misa-knabstrup-ser-189.webp', tags: ['Lexicon', 'Knabstrup', 'Danish ceramics'] },
     { slug: 'space-age-design', mini: '/assets/lmp-029/pan-leuchten-ceramic-ufo-wall-light-white-and-grey-lmp-029-1.webp', series: 'design', real: true, date: '2026-12-28', min: 10, href: '/en/journal/space-age-design/',
       title: 'Space age style: how space came into the living room',
       lead: 'After Sputnik, designers began to think of the home as the deck of a spaceship. Armchairs turned into capsules, lamps into saucers, and plastic furniture lost its corners.',

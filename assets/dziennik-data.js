@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'leksykon-knabstrup', mini: '/assets/dziennik-foto/nasza-misa-knabstrup-ser-189.webp', series: 'design', real: true, date: '2026-12-29', min: 3, href: '/dziennik/leksykon-knabstrup/',
+      title: 'Knabstrup Keramik: od doniczek do duńskiej ceramiki na co dzień',
+      lead: 'Duńska wytwórnia z Zelandii zaczynała od cegieł i doniczek, a po latach robiła kamionkę i słoiki, które stoją w domach letniskowych w całym kraju. Krótko o historii Knabstrup.',
+      img: '/assets/dziennik-foto/nasza-misa-knabstrup-ser-189.webp', tags: ['Leksykon', 'Knabstrup', 'Duńska ceramika'] },
     { slug: 'styl-space-age', mini: '/assets/lmp-029/pan-leuchten-ceramic-ufo-wall-light-white-and-grey-lmp-029-1.webp', series: 'design', real: true, date: '2026-12-28', min: 9, href: '/dziennik/styl-space-age/',
       title: 'Styl space age: jak kosmos trafił do salonu',
       lead: 'Po locie Sputnika projektanci zaczęli myśleć o domu jak o pokładzie statku. Fotele zamieniły się w kapsuły, lampy w spodki, a meble z tworzyw przestały mieć kanty.',

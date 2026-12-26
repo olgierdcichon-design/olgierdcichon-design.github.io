@@ -2868,4 +2868,14 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/space-age-design/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/styl-space-age/"/>
 </url>
+<url><loc>https://sloy.pl/dziennik/leksykon-knabstrup/</loc><lastmod>2026-12-26</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/leksykon-knabstrup/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-knabstrup/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-knabstrup/"/>
+</url>
+<url><loc>https://sloy.pl/en/journal/lexicon-knabstrup/</loc><lastmod>2026-12-26</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/leksykon-knabstrup/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-knabstrup/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-knabstrup/"/>
+</url>
 </urlset>
