@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'leksykon-ligne-roset', mini: '/assets/dziennik-foto/miniatura-leksykon-ligne-roset.webp', series: 'design', real: true, date: '2026-12-31', min: 3, href: '/dziennik/leksykon-ligne-roset/',
+      title: 'Ligne Roset: od parasoli do sofy Togo',
+      lead: 'Francuska firma meblowa zaczynała od lasek do parasoli, a dziś kojarzy się z miękkimi, niskimi siedziskami. Krótko o Ligne Roset i projektantach, których warto znać.',
+      img: '/assets/dziennik-foto/miniatura-leksykon-ligne-roset.webp', tags: ['Leksykon', 'Ligne Roset', 'Design francuski'] },
     { slug: 'leksykon-ettore-sottsass', mini: '/assets/dziennik-foto/miniatura-leksykon-ettore-sottsass.webp', series: 'design', real: true, date: '2026-12-30', min: 2, href: '/dziennik/leksykon-ettore-sottsass/',
       title: 'Ettore Sottsass: od maszyny Valentine do grupy Memphis',
       lead: 'Leksykon: czerwona Valentine dla Olivetti, pracownia Sottsass Associati i grupa Memphis.',

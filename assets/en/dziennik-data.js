@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'lexicon-ligne-roset', mini: '/assets/dziennik-foto/miniatura-leksykon-ligne-roset.webp', series: 'design', real: true, date: '2026-12-31', min: 3, href: '/en/journal/lexicon-ligne-roset/',
+      title: 'Ligne Roset: from parasol canes to the Togo sofa',
+      lead: 'The French furniture maker started with parasol canes and is now known for soft, low seating. In brief: Ligne Roset and the designers worth knowing.',
+      img: '/assets/dziennik-foto/miniatura-leksykon-ligne-roset.webp', tags: ['Lexicon', 'Ligne Roset', 'French design'] },
     { slug: 'lexicon-ettore-sottsass', mini: '/assets/dziennik-foto/miniatura-leksykon-ettore-sottsass.webp', series: 'design', real: true, date: '2026-12-30', min: 2, href: '/en/journal/lexicon-ettore-sottsass/',
       title: 'Ettore Sottsass: from the Valentine typewriter to Memphis',
       lead: 'Lexicon: the red Valentine for Olivetti, the Sottsass Associati studio and the Memphis group.',
