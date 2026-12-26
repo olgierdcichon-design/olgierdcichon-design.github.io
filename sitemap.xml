@@ -2858,4 +2858,14 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/new-years-eve-architecture-icons/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/sylwester-pod-ikonami-architektury/"/>
 </url>
+<url><loc>https://sloy.pl/dziennik/styl-space-age/</loc><lastmod>2026-12-26</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/styl-space-age/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/space-age-design/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/styl-space-age/"/>
+</url>
+<url><loc>https://sloy.pl/en/journal/space-age-design/</loc><lastmod>2026-12-26</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/styl-space-age/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/space-age-design/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/styl-space-age/"/>
+</url>
 </urlset>

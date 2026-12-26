@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'styl-space-age', mini: '/assets/lmp-029/pan-leuchten-ceramic-ufo-wall-light-white-and-grey-lmp-029-1.webp', series: 'design', real: true, date: '2026-12-28', min: 9, href: '/dziennik/styl-space-age/',
+      title: 'Styl space age: jak kosmos trafił do salonu',
+      lead: 'Po locie Sputnika projektanci zaczęli myśleć o domu jak o pokładzie statku. Fotele zamieniły się w kapsuły, lampy w spodki, a meble z tworzyw przestały mieć kanty.',
+      img: '/assets/lmp-029/pan-leuchten-ceramic-ufo-wall-light-white-and-grey-lmp-029-1.webp', tags: ['Space age', 'Design lat 60. i 70.', 'Meble z tworzyw'] },
     { slug: 'sylwester-pod-ikonami-architektury', mini: '/assets/dziennik-foto/sylwester-miniatura.webp', mfot: 'Fot. Rob Chandler, CC BY-SA 2.0 (kadr)', series: 'design', real: true, date: '2026-12-27', min: 8, href: '/dziennik/sylwester-pod-ikonami-architektury/',
       title: 'Sylwester pod ikonami architektury: od Spodka po Operę w Sydney',
       lead: 'Dziesięć budynków na sześciu kontynentach, pod którymi miasta witają Nowy Rok, i place, które przed nimi zostawiono.',

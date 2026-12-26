@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'space-age-design', mini: '/assets/lmp-029/pan-leuchten-ceramic-ufo-wall-light-white-and-grey-lmp-029-1.webp', series: 'design', real: true, date: '2026-12-28', min: 10, href: '/en/journal/space-age-design/',
+      title: 'Space age style: how space came into the living room',
+      lead: 'After Sputnik, designers began to think of the home as the deck of a spaceship. Armchairs turned into capsules, lamps into saucers, and plastic furniture lost its corners.',
+      img: '/assets/lmp-029/pan-leuchten-ceramic-ufo-wall-light-white-and-grey-lmp-029-1.webp', tags: ['Space age', 'Design of the 1960s and 70s', 'Plastic furniture'] },
     { slug: 'new-years-eve-architecture-icons', mini: '/assets/dziennik-foto/sylwester-miniatura.webp', mfot: 'Photo: Rob Chandler, CC BY-SA 2.0 (cropped)', series: 'design', real: true, date: '2026-12-27', min: 8, href: '/en/journal/new-years-eve-architecture-icons/',
       title: 'New Year’s Eve under architecture icons: from Katowice to Sydney',
       lead: 'Ten buildings on six continents where cities welcome the New Year, and the squares left open in front of them.',
