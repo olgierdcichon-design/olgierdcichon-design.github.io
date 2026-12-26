@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'new-years-eve-architecture-icons', mini: '/assets/dziennik-foto/sylwester-miniatura.webp', mfot: 'Photo: Rob Chandler, CC BY-SA 2.0 (cropped)', series: 'design', real: true, date: '2026-12-27', min: 8, href: '/en/journal/new-years-eve-architecture-icons/',
+      title: 'New Year’s Eve under architecture icons: from Katowice to Sydney',
+      lead: 'Ten buildings on six continents where cities welcome the New Year, and the squares left open in front of them.',
+      img: '/assets/dziennik-foto/sylwester-sydney.webp', tags: ['Architecture', 'Modernism', 'New Year’s Eve'] },
     { slug: 'lexicon-moroso', mini: '/assets/dziennik-foto/miniatura-leksykon-moroso.webp', series: 'design', real: true, date: '2026-12-26', min: 3, href: '/en/journal/lexicon-moroso/',
       title: 'Moroso: an Italian family that makes seats for designers',
       lead: 'A family firm from Udine makes seating you look at first. In brief: where Moroso came from and which designers gave it its face.',

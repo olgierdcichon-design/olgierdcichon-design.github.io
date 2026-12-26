@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'sylwester-pod-ikonami-architektury', mini: '/assets/dziennik-foto/sylwester-miniatura.webp', mfot: 'Fot. Rob Chandler, CC BY-SA 2.0 (kadr)', series: 'design', real: true, date: '2026-12-27', min: 8, href: '/dziennik/sylwester-pod-ikonami-architektury/',
+      title: 'Sylwester pod ikonami architektury: od Spodka po Operę w Sydney',
+      lead: 'Dziesięć budynków na sześciu kontynentach, pod którymi miasta witają Nowy Rok, i place, które przed nimi zostawiono.',
+      img: '/assets/dziennik-foto/sylwester-sydney.webp', tags: ['Architektura', 'Modernizm', 'Sylwester'] },
     { slug: 'leksykon-moroso', mini: '/assets/dziennik-foto/miniatura-leksykon-moroso.webp', series: 'design', real: true, date: '2026-12-26', min: 3, href: '/dziennik/leksykon-moroso/',
       title: 'Moroso: włoska rodzina, która robi siedziska dla projektantów',
       lead: 'Rodzinna firma z Udine robi siedziska, na które najpierw się patrzy. Krótko: skąd wzięło się Moroso i którzy projektanci nadali mu twarz.',
