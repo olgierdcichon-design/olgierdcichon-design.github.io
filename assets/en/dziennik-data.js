@@ -37,6 +37,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'lexicon-ettore-sottsass', mini: '/assets/dziennik-foto/miniatura-leksykon-ettore-sottsass.webp', series: 'design', real: true, date: '2026-12-30', min: 2, href: '/en/journal/lexicon-ettore-sottsass/',
+      title: 'Ettore Sottsass: from the Valentine typewriter to Memphis',
+      lead: 'Lexicon: the red Valentine for Olivetti, the Sottsass Associati studio and the Memphis group.',
+      img: '/assets/lmp-034/white-zumtobel-staff-id-s-floor-lamp-by-ettore-sottsass-lmp-034-1.webp', tags: ['Lexicon', 'Ettore Sottsass', 'Memphis'] },
     { slug: 'lexicon-knabstrup', mini: '/assets/dziennik-foto/nasza-misa-knabstrup-ser-189.webp', series: 'design', real: true, date: '2026-12-29', min: 3, href: '/en/journal/lexicon-knabstrup/',
       title: 'Knabstrup Keramik: from flowerpots to everyday Danish ceramics',
       lead: 'A Danish pottery in Zealand that began with bricks and flowerpots and went on to make stoneware and spice jars that still sit in summer houses across the country. A short history of Knabstrup.',

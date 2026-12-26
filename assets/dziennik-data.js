@@ -36,6 +36,10 @@
     return `<svg class="disc" width="${size}" height="${size}" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><circle r="1" fill="${s.kv}"/>${ink}</svg>`;
   }
   const POSTS = [
+    { slug: 'leksykon-ettore-sottsass', mini: '/assets/dziennik-foto/miniatura-leksykon-ettore-sottsass.webp', series: 'design', real: true, date: '2026-12-30', min: 2, href: '/dziennik/leksykon-ettore-sottsass/',
+      title: 'Ettore Sottsass: od maszyny Valentine do grupy Memphis',
+      lead: 'Leksykon: czerwona Valentine dla Olivetti, pracownia Sottsass Associati i grupa Memphis.',
+      img: '/assets/lmp-034/white-zumtobel-staff-id-s-floor-lamp-by-ettore-sottsass-lmp-034-1.webp', tags: ['Leksykon', 'Ettore Sottsass', 'Memphis'] },
     { slug: 'leksykon-knabstrup', mini: '/assets/dziennik-foto/nasza-misa-knabstrup-ser-189.webp', series: 'design', real: true, date: '2026-12-29', min: 3, href: '/dziennik/leksykon-knabstrup/',
       title: 'Knabstrup Keramik: od doniczek do duńskiej ceramiki na co dzień',
       lead: 'Duńska wytwórnia z Zelandii zaczynała od cegieł i doniczek, a po latach robiła kamionkę i słoiki, które stoją w domach letniskowych w całym kraju. Krótko o historii Knabstrup.',

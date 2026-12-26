@@ -2878,4 +2878,14 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-knabstrup/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-knabstrup/"/>
 </url>
+<url><loc>https://sloy.pl/dziennik/leksykon-ettore-sottsass/</loc><lastmod>2026-12-26</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/leksykon-ettore-sottsass/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-ettore-sottsass/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-ettore-sottsass/"/>
+</url>
+<url><loc>https://sloy.pl/en/journal/lexicon-ettore-sottsass/</loc><lastmod>2026-12-26</lastmod>
+  <xhtml:link rel="alternate" hreflang="pl" href="https://sloy.pl/dziennik/leksykon-ettore-sottsass/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://sloy.pl/en/journal/lexicon-ettore-sottsass/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://sloy.pl/dziennik/leksykon-ettore-sottsass/"/>
+</url>
 </urlset>
