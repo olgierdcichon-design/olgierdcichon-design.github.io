@@ -132,6 +132,18 @@ figcaption{font-family:var(--mono);font-size:12px;line-height:1.5;margin-top:8px
   .kat .dl{margin-left:0;width:100%}
 }
 
+/* marki: Optiwriting i Giessy, linki do stron założyciela (właściciel 26.12.2026; wzór: giessy.com/pl/o-nas) */
+.marki{border-top:1.5px solid var(--navy);padding:44px 0 72px}
+.marki h2{font-weight:300;font-size:clamp(28px,3.4vw,46px);letter-spacing:-.02em;line-height:1.1}
+.marki .wstep{font-size:17px;margin-top:18px;max-width:44em}
+.mks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:34px}
+.mk{display:grid;grid-template-rows:subgrid;grid-row:span 4;justify-items:start;border-top:1px solid var(--navy);padding-top:24px}
+.mk .zn{height:44px;display:flex;align-items:flex-end}.mk .zn img{display:block;width:auto;height:26px;margin-bottom:10px}.mk .zn img.gi{height:44px;margin-bottom:0} /* litery obu nazw ok. 26 px, wspólna linia pisma */
+.mk h3{font-weight:600;font-size:20px;line-height:1.25;margin:20px 0 8px}
+.mk p{font-size:17px}
+.mk .btn{margin-top:22px}
+@media(max-width:900px){.marki{padding:32px 0 52px}.mks{grid-template-columns:minmax(0,1fr);gap:36px 0}.mk{display:block}}
+
 /* kontakt */
 .contact{border-top:1.5px solid var(--navy);padding:44px 0 72px}
 .contact h2{font-weight:300;font-size:clamp(28px,3.4vw,46px);letter-spacing:-.02em;line-height:1.1}
@@ -310,6 +322,26 @@ footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;fo
   </div>
 </section>
 </div>
+
+<!-- marki: Optiwriting i Giessy -->
+<section class="marki" id="marki" aria-labelledby="m-h"><div class="wrap">
+  <h2 id="m-h">Jeden założyciel, <span class="k" style="--c:var(--k70)">trzy</span> marki</h2>
+  <p class="wstep">Za SLOY, Optiwriting i&nbsp;Giessy stoi Olgierd Cichoń, a&nbsp;formalnie spółka Optiwriting Sp.&nbsp;z&nbsp;o.o.</p>
+  <div class="mks">
+    <div class="mk">
+      <div class="zn"><img src="/assets/strona-glowna/znak-optiwriting.webp" width="669" height="93" loading="lazy" alt="Optiwriting"></div>
+      <h3>Język dla marek</h3>
+      <p>Od strategii i&nbsp;identyfikacji marki po PR i&nbsp;tłumaczenia. Projektantom, pracowniom oraz producentom mebli i&nbsp;lamp Optiwriting może wymyślić nazwę kolekcji, napisać treści na stronę, poprowadzić bloga i&nbsp;media społecznościowe oraz przygotować filmy.</p>
+      <a class="btn kv" href="https://optiwriting.com/">Poznaj Optiwriting</a>
+    </div>
+    <div class="mk">
+      <div class="zn"><img class="gi" src="/assets/strona-glowna/znak-giessy.svg" width="574" height="200" loading="lazy" alt="Giessy"></div>
+      <h3>Design, architektura i&nbsp;wnętrza</h3>
+      <p>Portal z&nbsp;Krakowa, wydawany po polsku i&nbsp;angielsku. Piszemy w&nbsp;nim o&nbsp;wystawach oraz o&nbsp;historiach przedmiotów i&nbsp;budynków. Projektanci wnętrz mogą tam bezpłatnie pokazać swoje realizacje.</p>
+      <a class="btn kv" href="https://giessy.com/pl/">Czytaj Giessy</a>
+    </div>
+  </div>
+</div></section>
 
 <section class="contact" id="kontakt" aria-labelledby="k-h"><div class="wrap">
   <h2 id="k-h">Kontakt</h2>
